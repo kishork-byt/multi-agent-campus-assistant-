@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal — AI Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <script src="college-data.js"></script>
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f3f4fa;
+      color: #0f172a;
+      height: 100vh;
+      min-height: 100vh;
+      display: flex;
+      padding: 16px;
+      gap: 16px;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ========================================================
+       SIDEBAR
+       ======================================================== */
+    aside.sidebar {
+      width: 250px;
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 28px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.02);
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #0f172a;
+      margin-bottom: 28px;
+    }
+
+    .brand-icon {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 22px;
+    }
+
+    .brand-bar {
+      width: 4px;
+      border-radius: 2px;
+    }
+
+    .bar-1 {
+      height: 14px;
+      background: #fb7152;
+    }
+
+    .bar-2 {
+      height: 20px;
+      background: #fbbf24;
+    }
+
+    .bar-3 {
+      height: 16px;
+      background: #38b2ac;
+    }
+
+    .brand-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #1e293b;
+    }
+
+    /* User Profile */
+    .profile-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      width: 80px;
+      height: 80px;
+      margin-bottom: 8px;
+    }
+
+    .user-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      border: 3px solid #f8fafc;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #10b981;
+      margin-bottom: 4px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background: #10b981;
+      border-radius: 50%;
+    }
+
+    .user-name {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+      margin-bottom: 2px;
+    }
+
+    .user-email {
+      font-size: 12.5px;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    /* Nav Links */
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 2;
+    }
+
+    .nav-item a {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      color: #64748b;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .nav-item a:hover {
+      color: #0f172a;
+      background: #f8fafc;
+    }
+
+    .nav-item.active a {
+      background: #efeefd;
+      color: #6d28d9;
+      font-weight: 700;
+    }
+
+    .nav-item svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2.2;
+      stroke: currentColor;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .nav-item.active svg {
+      fill: currentColor;
+      stroke: none;
+    }
+
+    /* Sidebar Decorative Wave */
+    .sidebar-wave {
+      position: absolute;
+      bottom: -10px;
+      left: -10px;
+      width: 130px;
+      height: 120px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.55;
+    }
+
+    /* Logout Box */
+    .logout-box {
+      margin-top: auto;
+      padding-top: 20px;
+      z-index: 2;
+    }
+
+    .btn-logout {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #94a3b8;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s ease;
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .btn-logout:hover {
+      color: #ef4444;
+      background: #fef2f2;
+    }
+
+    /* ========================================================
+       MAIN AI AGENT WORKSPACE
+       ======================================================== */
+    main.main-content {
+      flex: 1;
+      height: calc(100vh - 32px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 0;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    /* Header Bar */
+    .dashboard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+      padding: 2px 6px;
+    }
+
+    .header-branding {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .header-copilot-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+    }
+
+    .header-copilot-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: #efeefd;
+      color: #6d28d9;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-action-outline {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 8px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-action-outline:hover {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+      transform: translateY(-1px);
+    }
+
+    .agent-status-pill {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 8px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+      white-space: nowrap;
+    }
+
+    .status-pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+      flex-shrink: 0;
+    }
+
+    /* ========================================================
+       AI WORKSPACE
+       ======================================================== */
+    .ai-workspace-layout {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      height: 100%;
+      width: 100%;
+    }
+
+    /* ========================================================
+       RIGHT MAIN CHAT WORKSPACE (AURORA GRADIENT)
+       ======================================================== */
+    .ai-chat-viewport {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+      background: linear-gradient(180deg, #b8c7eb 0%, #d8bfdf 35%, #fcae9b 70%, #f97316 100%);
+    }
+
+    .chat-messages-container {
+      flex: 1;
+      height: 100%;
+      min-height: 0;
+      padding: 22px 32px 14px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      scroll-behavior: smooth;
+    }
+
+    .chat-messages-container::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .chat-messages-container::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .chat-messages-container::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+    }
+
+    .chat-messages-container::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Message Bubbles */
+    .chat-msg-row {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      animation: fadeInMsg 0.25s ease-out;
+    }
+
+    @keyframes fadeInMsg {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .chat-msg-row.user-msg {
+      justify-content: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .msg-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .msg-avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .ai-avatar-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #1e2433;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(30, 36, 51, 0.25);
+    }
+
+    .msg-bubble-card {
+      border-radius: 20px;
+      padding: 16px 20px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .user-msg .msg-bubble-card {
+      background: #181c26;
+      color: #ffffff;
+      border-bottom-right-radius: 6px;
+      max-width: 80%;
+      padding: 14px 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .agent-msg .msg-bubble-card,
+    .chat-msg-row.agent-msg .msg-bubble-card {
+      flex: 1;
+      width: 100%;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-bottom-left-radius: 6px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      padding: 22px 26px;
+    }
+
+    .agent-msg .msg-bubble-card p,
+    .agent-msg .msg-bubble-card span,
+    .agent-msg .msg-bubble-card li,
+    .agent-msg .msg-bubble-card strong {
+      color: #0f172a;
+    }
+
+    .msg-meta-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .user-msg .msg-meta-header {
+      color: #94a3b8;
+      justify-content: flex-end;
+    }
+
+    /* Welcome Card Layout Enhancements */
+    .welcome-banner {
+      margin-bottom: 18px;
+    }
+
+    .welcome-heading {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+    }
+
+    .welcome-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #334155;
+      margin-bottom: 14px;
+    }
+
+    .welcome-quick-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 9999px;
+      font-size: 12px;
+      color: #475569;
+      font-weight: 500;
+    }
+
+    .stat-pill strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .prompts-grid-container {
+      margin-top: 14px;
+      margin-bottom: 16px;
+    }
+
+    .prompts-grid-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      margin-bottom: 10px;
+    }
+
+    .prompts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .prompt-grid-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 13px 16px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    .prompt-grid-card:hover {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .prompt-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2px;
+    }
+
+    .prompt-icon {
+      font-size: 16px;
+    }
+
+    .prompt-card-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .prompt-grid-card:hover .prompt-card-tag {
+      background: #ede9fe;
+      color: #6d28d9;
+    }
+
+    .prompt-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+
+    .prompt-desc {
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.4;
+    }
+
+    .copilot-footer-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #f1f5f9;
+      margin-top: 4px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .feature-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #38b2ac;
+    }
+
+    /* Code Block inside Message */
+    .chat-code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 10px 0;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      position: relative;
+    }
+
+    .code-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 11px;
+      color: #94a3b8;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 4px;
+    }
+
+    .btn-copy-code {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #cbd5e1;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy-code:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    /* Fallback Suggestion Pills (for dynamic messages) */
+    .prompt-suggestions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .suggestion-btn {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      color: #1e293b;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .suggestion-btn:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Typing Indicator */
+    .typing-indicator {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 14px;
+      width: fit-content;
+      max-width: 1040px;
+      margin: 0 auto;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .typing-indicator.active {
+      display: flex;
+    }
+
+    .typing-dot {
+      width: 6px;
+      height: 6px;
+      background: #64748b;
+      border-radius: 50%;
+      animation: pulseDot 1.4s infinite ease-in-out both;
+    }
+
+    .typing-dot:nth-child(1) {
+      animation-delay: -0.32s;
+    }
+
+    .typing-dot:nth-child(2) {
+      animation-delay: -0.16s;
+    }
+
+    @keyframes pulseDot {
+      0%,
+      80%,
+      100% {
+        transform: scale(0.6);
+        opacity: 0.4;
+      }
+
+      40% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* ========================================================
+       FLOATING DARK INPUT CAPSULE
+       ======================================================== */
+    .ai-input-floating-bar-wrap {
+      padding: 8px 32px 14px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      width: 100%;
+    }
+
+    .input-capsule-box {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      background: rgba(24, 28, 38, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 22px;
+      padding: 12px 18px 10px 18px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28), 0 2px 6px rgba(0, 0, 0, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .input-capsule-box:focus-within {
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.35);
+    }
+
+    .capsule-input-field {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 4px 6px;
+      min-height: 28px;
+    }
+
+    .capsule-input-field::placeholder {
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    /* Bottom Action Controls Row */
+    .capsule-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .capsule-left-tools {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tool-icon-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .tool-icon-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .tool-icon-btn.active {
+      color: #38b2ac;
+      background: rgba(56, 178, 172, 0.15);
+    }
+
+    .tool-icon-btn svg {
+      width: 19px;
+      height: 19px;
+      stroke-width: 2;
+      stroke: currentColor;
+      fill: none;
+    }
+
+    .capsule-divider {
+      width: 1px;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Right Send / Mic Pill Button */
+    .capsule-right-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-mic-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #181c26;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-mic-circle:hover {
+      transform: scale(1.06);
+    }
+
+    .btn-mic-circle.recording {
+      background: #ef4444;
+      color: #ffffff;
+      animation: pulseRec 1s infinite alternate;
+    }
+
+    @keyframes pulseRec {
+      from {
+        transform: scale(1);
+      }
+
+      to {
+        transform: scale(1.1);
+      }
+    }
+
+    .btn-mic-circle svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+    }
+
+    .btn-send-capsule {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #8155ec;
+      color: #ffffff;
+      border: none;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-send-capsule:hover {
+      background: #6d28d9;
+      transform: scale(1.06);
+    }
+
+    .btn-send-capsule svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    /* Attached files badge */
+    .attached-file-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      width: fit-content;
+    }
+
+    .attached-file-pill.show {
+      display: inline-flex;
+    }
+
+    .capsule-footer-hint {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+      letter-spacing: 0.01em;
+      text-align: center;
+    }
+
+    /* Toast */
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1000;
+    }
+
+    .toast-msg.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ========================================================
+       RESPONSIVE BREAKPOINTS
+       ======================================================== */
+    @media (max-width: 1024px) {
+      body {
+        height: auto;
+        min-height: 100vh;
+        overflow: auto;
+        flex-direction: column;
+      }
+
+      aside.sidebar {
+        width: 100%;
+        height: auto;
+      }
+
+      main.main-content {
+        height: auto;
+        min-height: 700px;
+      }
+
+      .ai-chat-viewport {
+        min-height: 650px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 8px;
+        gap: 8px;
+      }
+
+      .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .header-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .chat-messages-container {
+        padding: 14px 14px 10px;
+      }
+
+      .chat-msg-row {
+        max-width: 100%;
+      }
+
+      .prompts-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ai-input-floating-bar-wrap {
+        padding: 8px 12px 14px;
+      }
+
+      .input-capsule-box {
+        padding: 10px 14px;
+        border-radius: 18px;
+      }
+
+      .capsule-footer-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div>
+      <!-- Brand Logo -->
+      <a href="dashboard.html" class="brand-logo-wrap">
+        <div class="brand-icon">
+          <div class="brand-bar bar-1"></div>
+          <div class="brand-bar bar-2"></div>
+          <div class="brand-bar bar-3"></div>
+        </div>
+        <span class="brand-name">Student Portal</span>
+      </a>
+
+      <!-- User Profile -->
+      <div class="profile-card">
+        <div class="avatar-wrapper">
+          <img src="kishor-avatar.jpg" alt="Kishor K" class="user-avatar">
+        </div>
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          Online
+        </div>
+        <h3 class="user-name">Kishor K</h3>
+        <p class="user-email">kishor.k@gmail.com</p>
+      </div>
+
+      <!-- Navigation Links -->
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="dashboard.html">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z" />
+            </svg>
+            Dashboard
+          </a>
+        </li>
+        <li class="nav-item active">
+          <a href="ai-agent.html">
+            <svg viewBox="0 0 24 24">
+              <path d="M18 20V10M12 20V4M6 20v-6" />
+            </svg>
+            AI Agent
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="ai-certification.html">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="6"></circle>
+              <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path>
+            </svg>
+            AI Certification Hub
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="timetable.html">
+            <svg viewBox="0 0 24 24">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line>
+              <line x1="3" y1="12" x2="3.01" y2="12"></line>
+              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+            Time Table
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="community.html">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            Campus community
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="profile.html">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            Profile
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Decorative Corner Wave -->
+    <svg class="sidebar-wave" viewBox="0 0 100 100" fill="none">
+      <path d="M0 60 C30 40, 60 70, 100 30 L100 100 L0 100 Z" fill="#47b9b9" opacity="0.35" />
+      <path d="M0 80 C40 60, 70 90, 100 60 L100 100 L0 100 Z" fill="#38b2ac" opacity="0.45" />
+    </svg>
+
+    <!-- Logout / Back to Website Link -->
+    <div class="logout-box">
+      <a href="login.html" class="btn-logout" title="Sign out to Login page">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+        Sign Out
+      </a>
+    </div>
+  </aside>  <!-- ================= MAIN CONTENT ================= -->
+  <main class="main-content">
+    <!-- Header -->
+    <header class="dashboard-header">
+      <div class="header-branding">
+        <h1 class="header-copilot-title">AI Academic Copilot</h1>
+        <span class="header-copilot-badge">Semester 6 Assistant</span>
+      </div>
+      <div class="header-actions">
+        <div class="agent-status-pill">
+          <span class="status-pulse-dot"></span>
+          <span id="agentStatusText">Gemini 2.5 Active</span>
+        </div>
+        <a href="dashboard.html" class="btn-action-outline">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.2" fill="none">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          Back to Dashboard
+        </a>
+      </div>
+    </header>
+
+    <!-- Workspace -->
+    <div class="ai-workspace-layout">
+      <!-- Main Chat Stream & Floating Capsule Input Viewport -->
+      <section class="ai-chat-viewport">
+        <!-- Scrollable Messages Feed -->
+        <div class="chat-messages-container" id="chatFeed">
+          <!-- Initial AI Welcome Message -->
+          <div class="chat-msg-row agent-msg">
+            <div class="ai-avatar-badge">🤖</div>
+            <div class="msg-bubble-card">
+              <div class="msg-meta-header">
+                <span>AI Academic Copilot</span>
+                <span>• Live Academic Sandbox</span>
+              </div>
+
+              <div class="welcome-banner">
+                <h2 class="welcome-heading">Hello, <span id="welcomeStudentName">Kishor</span>! 👋</h2>
+                <p class="welcome-text">
+                  I'm your personalized Student Portal Copilot. I have access to your <strong>Semester 6 schedule</strong>, coursework in <em>Cloud Computing</em>, <em>Mobile App Lab</em>, and project tasks.
+                </p>
+                <div class="welcome-quick-stats">
+                  <div class="stat-pill"><span class="stat-icon">📅</span> Today: <strong>Schedule Grounded</strong></div>
+                  <div class="stat-pill"><span class="stat-icon">📊</span> CGPA: <strong>8.84 (Target 9.0)</strong></div>
+                  <div class="stat-pill"><span class="stat-icon">⚡</span> Context: <strong>Official College Dataset</strong></div>
+                </div>
+              </div>
+
+              <div class="prompts-grid-container">
+                <div class="prompts-grid-label">Suggested Academic Prompts:</div>
+                <div class="prompts-grid">
+                  <button type="button" class="prompt-grid-card" onclick="sendQuickPrompt('What classes do I have today?')">
+                    <div class="prompt-card-top">
+                      <span class="prompt-icon">📅</span>
+                      <span class="prompt-card-tag">Timetable</span>
+                    </div>
+                    <div class="prompt-title">What classes do I have today?</div>
+                    <div class="prompt-desc">Check upcoming lectures, lab timings, and room numbers</div>
+                  </button>
+
+                  <button type="button" class="prompt-grid-card" onclick="sendQuickPrompt('Explain Cloud Virtualization vs Containers with examples')">
+                    <div class="prompt-card-top">
+                      <span class="prompt-icon">☁️</span>
+                      <span class="prompt-card-tag">Coursework</span>
+                    </div>
+                    <div class="prompt-title">Virtualization vs Containers</div>
+                    <div class="prompt-desc">Concept breakdown with comparison & architecture</div>
+                  </button>
+
+                  <button type="button" class="prompt-grid-card" onclick="sendQuickPrompt('How can I boost my 8.84 CGPA to 9.0 in Semester 6?')">
+                    <div class="prompt-card-top">
+                      <span class="prompt-icon">📊</span>
+                      <span class="prompt-card-tag">Advisor</span>
+                    </div>
+                    <div class="prompt-title">Target 9.0 CGPA Plan</div>
+                    <div class="prompt-desc">Credit weight analysis and strategic study roadmap</div>
+                  </button>
+
+                  <button type="button" class="prompt-grid-card" onclick="sendQuickPrompt('Help me write a Node.js HTTP server routing snippet')">
+                    <div class="prompt-card-top">
+                      <span class="prompt-icon">💻</span>
+                      <span class="prompt-card-tag">Lab Code</span>
+                    </div>
+                    <div class="prompt-title">Node.js Server Code</div>
+                    <div class="prompt-desc">Clean routing snippet with static files and JSON endpoints</div>
+                  </button>
+                </div>
+              </div>
+
+              <div class="copilot-footer-features">
+                <div class="feature-item"><span class="feature-dot"></span> Timetable Grounding</div>
+                <div class="feature-item"><span class="feature-dot"></span> Official Syllabus Reference</div>
+                <div class="feature-item"><span class="feature-dot"></span> CGPA & Credit Planner</div>
+                <div class="feature-item"><span class="feature-dot"></span> Code & Lab Assistant</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Typing Indicator -->
+        <div class="typing-indicator" id="typingIndicator">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-left: 4px;">Copilot is thinking...</span>
+        </div>
+
+        <!-- Floating Dark Input Capsule (Modeled after reference image) -->
+        <div class="ai-input-floating-bar-wrap">
+          <div class="input-capsule-box">
+            <!-- Attached File Tag (if any) -->
+            <div class="attached-file-pill" id="filePill">
+              <span>📎 assignment_brief.pdf</span>
+              <span style="cursor: pointer; margin-left: 4px;" onclick="removeAttachment()">×</span>
+            </div>
+
+            <!-- Input Text Field -->
+            <input type="text" class="capsule-input-field" id="userMsgInput" placeholder="Ask anything about your coursework, schedule, exams, or projects..." autocomplete="off">
+
+            <!-- Bottom Tools Row -->
+            <div class="capsule-bottom-row">
+              <div class="capsule-left-tools">
+                <!-- Attachment Clip -->
+                <button type="button" class="tool-icon-btn" title="Attach Document" onclick="triggerAttachment()">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                  </svg>
+                </button>
+
+                <!-- Web Search Globe -->
+                <button type="button" class="tool-icon-btn" id="webSearchBtn" title="Toggle Web Research" onclick="toggleWebSearch()">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                  </svg>
+                </button>
+
+                <div class="capsule-divider"></div>
+
+                <!-- Academic Settings Gear -->
+                <button type="button" class="tool-icon-btn" title="Academic Mode" onclick="showToast('Academic Mode: Strict curriculum alignment active')">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                  </svg>
+                </button>
+
+                <!-- Project Folder Docs -->
+                <button type="button" class="tool-icon-btn" title="Course Syllabi & Notes" onclick="showToast('Connected: 6 Semester course modules loaded')">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Right Controls: Mic and Send -->
+              <div class="capsule-right-controls">
+                <button type="button" class="btn-mic-circle" id="micBtn" title="Voice Input" onclick="toggleVoiceInput()">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                    <line x1="12" y1="19" x2="12" y2="23"></line>
+                    <line x1="8" y1="23" x2="16" y2="23"></line>
+                  </svg>
+                </button>
+                <button type="button" class="btn-send-capsule" id="sendBtn" title="Send message" onclick="submitUserMessage()">
+                  <svg viewBox="0 0 24 24">
+                    <line x1="12" y1="19" x2="12" y2="5"></line>
+                    <polyline points="5 12 12 5 19 12"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="capsule-footer-hint">Student AI Copilot • Powered by Gemini 2.5 • Official College Dataset Grounded</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast-msg" id="toastMsg">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#10b981" stroke-width="2.5">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+    </svg>
+    <span id="toastText">Action completed</span>
+  </div>
+
+  <script>
+    const chatFeed = document.getElementById('chatFeed');
+    const userMsgInput = document.getElementById('userMsgInput');
+    const micBtn = document.getElementById('micBtn');
+    const sendBtn = document.getElementById('sendBtn');
+    const typingIndicator = document.getElementById('typingIndicator');
+    const filePill = document.getElementById('filePill');
+    const webSearchBtn = document.getElementById('webSearchBtn');
+    let isWebSearchOn = false;
+    let isRecording = false;
+
+    // Toggle Send vs Mic Button based on text input
+    userMsgInput.addEventListener('input', function() {
+      if (this.value.trim().length > 0) {
+        micBtn.style.display = 'none';
+        sendBtn.style.display = 'flex';
+      } else {
+        micBtn.style.display = 'flex';
+        sendBtn.style.display = 'none';
+      }
+    });
+
+    userMsgInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submitUserMessage();
+      }
+    });
+
+    function toggleWebSearch() {
+      isWebSearchOn = !isWebSearchOn;
+      if (isWebSearchOn) {
+        webSearchBtn.classList.add('active');
+        showToast('Web Search Grounding Enabled 🌐');
+      } else {
+        webSearchBtn.classList.remove('active');
+        showToast('Web Search Disabled');
+      }
+    }
+
+    function triggerAttachment() {
+      filePill.classList.add('show');
+      showToast('Attached syllabus_assignment.pdf 📎');
+    }
+
+    function removeAttachment() {
+      filePill.classList.remove('show');
+    }
+
+    function toggleVoiceInput() {
+      isRecording = !isRecording;
+      if (isRecording) {
+        micBtn.classList.add('recording');
+        userMsgInput.placeholder = "Listening... Speak now";
+        setTimeout(() => {
+          userMsgInput.value = "What is the syllabus for Compiler Design Semester 6?";
+          userMsgInput.dispatchEvent(new Event('input'));
+          toggleVoiceInput();
+        }, 2500);
+      } else {
+        micBtn.classList.remove('recording');
+        userMsgInput.placeholder = "Type your message here...";
+      }
+    }
+
+    let studentChatHistory = [];
+
+    function sendQuickPrompt(promptText) {
+      userMsgInput.value = promptText;
+      submitUserMessage();
+    }
+
+    async function submitUserMessage() {
+      const text = userMsgInput.value.trim();
+      if (!text) return;
+
+      let currentStudent = window.CollegeData ? window.CollegeData.getCurrentStudent() : null;
+      if (!currentStudent) {
+        try { currentStudent = JSON.parse(sessionStorage.getItem('activeStudentData') || localStorage.getItem('activeStudentData')); } catch(e) {}
+      }
+
+      const authToken = window.CollegeData ? window.CollegeData.getAuthToken() : '';
+      const senderName = currentStudent?.name ? `You (${currentStudent.name})` : 'You';
+      appendUserMessage(text, senderName);
+      userMsgInput.value = '';
+      micBtn.style.display = 'flex';
+      sendBtn.style.display = 'none';
+
+      // Verify authentication token upfront
+      if (!authToken) {
+        appendAgentMessage(`
+          <div style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.25); border-radius: 14px; padding: 16px 20px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+              <span style="font-size: 18px;">🔒</span>
+              <strong style="color: #dc2626; font-size: 14.5px;">Authentication Required: Valid session token needed</strong>
+            </div>
+            <p style="margin: 0 0 14px; color: #475569; font-size: 13.5px; line-height: 1.5;">
+              You must be logged in with a verified student account to access your personalized Student AI Copilot.
+            </p>
+            <a href="login.html?role=Student&authError=required" style="display: inline-flex; align-items: center; gap: 8px; background: #6d28d9; color: #ffffff; padding: 8px 18px; border-radius: 9999px; font-size: 13px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 12px rgba(109, 40, 217, 0.3);">
+              <span>Sign In to Student Account</span> &rarr;
+            </a>
+          </div>
+        `);
+        return;
+      }
+
+      // Show typing indicator
+      typingIndicator.classList.add('active');
+      chatFeed.scrollTop = chatFeed.scrollHeight;
+
+      // Identify student roll number or email
+      const userIdentifier = currentStudent?.roll_no || currentStudent?.email || currentStudent?.email_id || '';
+
+      try {
+        const result = await window.CollegeData.sendAiChat({
+          message: text,
+          role: 'Student',
+          userIdentifier: userIdentifier,
+          history: studentChatHistory
+        });
+
+        typingIndicator.classList.remove('active');
+
+        if (result.success && result.response) {
+          studentChatHistory.push(
+            { role: 'user', content: text },
+            { role: 'model', content: result.response }
+          );
+
+          const formattedHtml = window.CollegeData.formatAiMarkdown(result.response);
+          appendAgentMessage(formattedHtml, result.model);
+        } else {
+          const errorMsg = result.error || 'Unable to connect to AI server.';
+          const isAuthError = result.authRequired || errorMsg.toLowerCase().includes('authentication required') || errorMsg.toLowerCase().includes('session token');
+
+          if (isAuthError) {
+            appendAgentMessage(`
+              <div style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.25); border-radius: 14px; padding: 16px 20px;">
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                  <span style="font-size: 18px;">🔒</span>
+                  <strong style="color: #dc2626; font-size: 14.5px;">Session Expired or Invalid</strong>
+                </div>
+                <p style="margin: 0 0 14px; color: #475569; font-size: 13.5px; line-height: 1.5;">
+                  ${escapeHtml(errorMsg)}
+                </p>
+                <a href="login.html?role=Student&authError=required" style="display: inline-flex; align-items: center; gap: 8px; background: #6d28d9; color: #ffffff; padding: 8px 18px; border-radius: 9999px; font-size: 13px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 12px rgba(109, 40, 217, 0.3);">
+                  <span>Log In Again</span> &rarr;
+                </a>
+              </div>
+            `);
+          } else {
+            const errorHtml = `
+              <div style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.25); border-radius: 12px; padding: 12px 16px; margin: 4px 0;">
+                <strong style="color: #dc2626;">⚠️ AI Service Notice:</strong>
+                <p style="margin: 4px 0 0; color: #475569; font-size: 13.5px;">${escapeHtml(errorMsg)}</p>
+              </div>
+            `;
+            appendAgentMessage(errorHtml);
+          }
+        }
+      } catch (err) {
+        typingIndicator.classList.remove('active');
+        appendAgentMessage(`
+          <div style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.25); border-radius: 12px; padding: 12px 16px;">
+            <strong style="color: #dc2626;">⚠️ Network Error:</strong>
+            <p style="margin: 4px 0 0; color: #475569; font-size: 13.5px;">Failed to reach AI chat service. Please check server connection.</p>
+          </div>
+        `);
+      }
+    }
+
+    function appendUserMessage(text, senderName = 'You') {
+      const row = document.createElement('div');
+      row.className = 'chat-msg-row user-msg';
+      row.innerHTML = `
+        <div class="msg-avatar">
+          <img src="kishor-avatar.jpg" alt="Student" onerror="this.src='kishor-avatar.jpg'">
+        </div>
+        <div class="msg-bubble-card">
+          <div class="msg-meta-header">
+            <span>${escapeHtml(senderName)}</span>
+          </div>
+          <p>${escapeHtml(text)}</p>
+        </div>
+      `;
+      chatFeed.appendChild(row);
+      chatFeed.scrollTop = chatFeed.scrollHeight;
+    }
+
+    function appendAgentMessage(responseHtml, modelName) {
+      const row = document.createElement('div');
+      row.className = 'chat-msg-row agent-msg';
+      row.innerHTML = `
+        <div class="ai-avatar-badge">🤖</div>
+        <div class="msg-bubble-card">
+          <div class="msg-meta-header">
+            <span>AI Academic Copilot${modelName ? ` • ${modelName}` : ''}</span>
+            <span>• Just now</span>
+          </div>
+          ${responseHtml}
+        </div>
+      `;
+      chatFeed.appendChild(row);
+      chatFeed.scrollTop = chatFeed.scrollHeight;
+    }
+
+    function resetChat() {
+      studentChatHistory = [];
+      chatFeed.innerHTML = `
+        <div class="chat-msg-row agent-msg">
+          <div class="ai-avatar-badge">🤖</div>
+          <div class="msg-bubble-card">
+            <div class="msg-meta-header">
+              <span>AI Academic Copilot</span>
+              <span>• Just now</span>
+            </div>
+            <p>
+              New session started! What coursework, project task, or study question would you like to tackle?
+            </p>
+            <div class="prompt-suggestions-row">
+              <button type="button" class="suggestion-btn" onclick="sendQuickPrompt('What classes do I have today?')">
+                📅 Check Today's Schedule
+              </button>
+              <button type="button" class="suggestion-btn" onclick="sendQuickPrompt('Help me write a Node.js HTTP server routing snippet')">
+                💻 Code Assistant
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      showToast('Started new conversation session');
+    }
+
+    function loadChatTheme(theme) {
+      document.querySelectorAll('.history-item').forEach(i => i.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+      if (theme === 'cloud') {
+        sendQuickPrompt('Summarize key points for Cloud Computing lecture');
+      } else if (theme === 'cgpa') {
+        sendQuickPrompt('What is my target CGPA roadmap?');
+      } else if (theme === 'code') {
+        sendQuickPrompt('How do I structure a clean Node.js static server?');
+      } else if (theme === 'exam') {
+        sendQuickPrompt('Generate a 3-question quiz for Compiler Design');
+      }
+    }
+
+    function copyCode(btn) {
+      const code = btn.closest('.chat-code-block').querySelector('code').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = 'Copy', 2000);
+      });
+    }
+
+    function escapeHtml(string) {
+      const div = document.createElement('div');
+      div.innerText = string;
+      return div.innerHTML;
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById('toastMsg');
+      document.getElementById('toastText').textContent = text;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    // Connect dataset student details in sidebar and verify auth status
+    document.addEventListener('DOMContentLoaded', () => {
+      let st = null;
+      if (window.CollegeData) {
+        st = window.CollegeData.getCurrentStudent();
+      }
+      if (!st) {
+        try { st = JSON.parse(sessionStorage.getItem('activeStudentData') || localStorage.getItem('activeStudentData')); } catch(e) {}
+      }
+      const token = window.CollegeData ? window.CollegeData.getAuthToken() : '';
+
+      if (st) {
+        if (st.name) {
+          const sn = document.querySelector('.user-name');
+          if (sn) sn.textContent = st.name;
+          const ws = document.getElementById('welcomeStudentName');
+          if (ws) ws.textContent = st.name;
+        }
+        const email = st.email || st.email_id || st.roll_no;
+        if (email) {
+          const se = document.querySelector('.user-email');
+          if (se) se.textContent = email;
+        }
+      }
+
+      const statusDot = document.querySelector('.status-pulse-dot');
+      const statusText = document.getElementById('agentStatusText') || document.querySelector('.agent-status-pill span:not(.status-pulse-dot)');
+
+      if (!token) {
+        if (statusDot) {
+          statusDot.style.background = '#f59e0b';
+          statusDot.style.boxShadow = '0 0 0 3px rgba(245, 158, 11, 0.2)';
+        }
+        if (statusText) {
+          statusText.textContent = 'Sign-in required';
+        }
+
+        // Insert non-intrusive auth hint card
+        const authHint = document.createElement('div');
+        authHint.className = 'chat-msg-row agent-msg';
+        authHint.id = 'authInitialBanner';
+        authHint.innerHTML = `
+          <div class="ai-avatar-badge" style="background: #e11d48;">🔒</div>
+          <div class="msg-bubble-card" style="border: 1px solid rgba(225, 29, 72, 0.25); background: rgba(255, 255, 255, 0.95);">
+            <div class="msg-meta-header">
+              <span style="color: #e11d48; font-weight: 700;">Student Authentication Notice</span>
+              <span>• Guest Mode</span>
+            </div>
+            <p style="margin-bottom: 12px; color: #334155; font-size: 13.5px; line-height: 1.5;">
+              Welcome! You are currently viewing Student AI in guest mode. To ask questions about your personal CGPA, coursework, and timetable, please sign in.
+            </p>
+            <a href="login.html?role=Student&authError=required" style="display: inline-flex; align-items: center; gap: 6px; background: #6d28d9; color: #ffffff; padding: 7px 16px; border-radius: 9999px; font-size: 12.5px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 12px rgba(109, 40, 217, 0.25);">
+              <span>Sign In to Student Account</span> &rarr;
+            </a>
+          </div>
+        `;
+        if (chatFeed && chatFeed.children.length > 0) {
+          chatFeed.insertBefore(authHint, chatFeed.children[1] || null);
+        }
+      } else {
+        if (statusDot) {
+          statusDot.style.background = '#10b981';
+          statusDot.style.boxShadow = '0 0 0 3px rgba(16, 185, 129, 0.2)';
+        }
+        if (statusText) {
+          statusText.textContent = 'Active & Connected';
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>

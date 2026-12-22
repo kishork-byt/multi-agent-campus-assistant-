@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal — AI Agent Copilot | Zap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <script src="college-data.js"></script>
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #0c1222;
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      padding: 18px;
+      gap: 18px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ========================================================
+       DARK SLEEK SIDEBAR (PRESERVING EXACT ADMIN SIDEBAR DESIGN)
+       ======================================================== */
+    aside.sidebar {
+      width: 250px;
+      background: #181920;
+      border-radius: 28px;
+      padding: 28px 20px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+      color: #ffffff;
+      z-index: 10;
+    }
+
+    /* Brand Header */
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #ffffff;
+      margin-bottom: 34px;
+      padding-left: 6px;
+    }
+
+    .brand-fox-icon {
+      width: 32px;
+      height: 32px;
+      background: #ffffff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
+    }
+
+    .brand-fox-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    /* Nav List */
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 2;
+    }
+
+    .nav-item a {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      color: #8c8ea0;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .nav-item a:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-item.active a {
+      color: #e58e26;
+      background: rgba(229, 142, 38, 0.12);
+      font-weight: 700;
+    }
+
+    .nav-item.active a::before {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 15%;
+      height: 70%;
+      width: 4px;
+      background: #e58e26;
+      border-radius: 4px 0 0 4px;
+    }
+
+    .nav-item svg {
+      width: 19px;
+      height: 19px;
+      stroke-width: 2.2;
+      stroke: currentColor;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .nav-item.active svg {
+      stroke: #e58e26;
+    }
+
+    /* Logout in Sidebar */
+    .sidebar-logout-item {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .sidebar-logout-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      color: #ef4444;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .sidebar-logout-link:hover {
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    /* Bottom Promo Banner */
+    .sidebar-bottom-promo {
+      margin-top: auto;
+      margin-left: -20px;
+      margin-right: -20px;
+      padding: 18px 20px 0;
+      position: relative;
+      background: #181920;
+      z-index: 2;
+    }
+
+    .promo-text-wrap {
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+
+    .promo-headline {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.35;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+    }
+
+    .promo-headline:hover {
+      color: #e58e26;
+    }
+
+    .promo-arrow-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(229, 142, 38, 0.2);
+      color: #e58e26;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      margin-left: 6px;
+    }
+
+    .promo-illustration-box {
+      width: 100%;
+      height: 110px;
+      overflow: hidden;
+      border-radius: 20px 20px 0 0;
+      position: relative;
+    }
+
+    .promo-illustration-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: bottom;
+      display: block;
+      filter: saturate(1.1);
+    }
+
+    /* ========================================================
+       MAIN AI AGENT VIEWPORT (MATCHING EXACT REFERENCE IMAGE)
+       ======================================================== */
+    main.main-ai-stage {
+      flex: 1;
+      border-radius: 28px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      min-height: calc(100vh - 36px);
+      /* Blue gradient matching reference image */
+      background:
+        radial-gradient(circle at 92% 18%, rgba(6, 182, 212, 0.45) 0%, transparent 50%),
+        radial-gradient(circle at 12% 82%, rgba(29, 78, 216, 0.42) 0%, transparent 52%),
+        radial-gradient(circle at 55% 45%, rgba(14, 116, 144, 0.28) 0%, transparent 65%),
+        linear-gradient(135deg, #020924 0%, #031a4f 28%, #03357b 60%, #00689b 86%, #0393a2 100%);
+    }
+
+    /* Subtle Animated Ambient Glow */
+    .ambient-glow {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      opacity: 0.35;
+      z-index: 1;
+      animation: ambientPulse 8s ease-in-out infinite alternate;
+    }
+
+    .ambient-glow-1 {
+      top: -100px;
+      right: -50px;
+      background: #06b6d4;
+    }
+
+    .ambient-glow-2 {
+      bottom: -150px;
+      left: 10%;
+      background: #2563eb;
+    }
+
+    @keyframes ambientPulse {
+      0% {
+        transform: scale(1) translate(0, 0);
+        opacity: 0.3;
+      }
+
+      100% {
+        transform: scale(1.15) translate(-30px, 20px);
+        opacity: 0.45;
+      }
+    }
+
+    /* Top Utility Header */
+    .ai-top-bar {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 28px;
+      background: rgba(2, 9, 36, 0.25);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .ai-badge-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pill-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+      backdrop-filter: blur(8px);
+    }
+
+    .status-pulsing-dot {
+      width: 8px;
+      height: 8px;
+      background: #4ade80;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #4ade80;
+      animation: pulseGreen 2s infinite;
+    }
+
+    @keyframes pulseGreen {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.6;
+        transform: scale(0.85);
+      }
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-top-action {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #f1f5f9;
+      padding: 7px 15px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-top-action:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .admin-mini-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-left: 12px;
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      margin-left: 4px;
+    }
+
+    .admin-mini-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .admin-mini-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* Chat Workspace Area */
+    .ai-chat-scroll-area {
+      flex: 1;
+      position: relative;
+      z-index: 2;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 20px 100px;
+      scroll-behavior: smooth;
+    }
+
+    /* Custom Scrollbar */
+    .ai-chat-scroll-area::-webkit-scrollbar {
+      width: 7px;
+    }
+
+    .ai-chat-scroll-area::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .ai-chat-scroll-area::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+    }
+
+    .ai-chat-scroll-area::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    /* ========================================================
+       CENTERED ZAP HERO SECTION (MATCHING REFERENCE IMAGE)
+       ======================================================== */
+    .zap-center-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin-top: 36px;
+      margin-bottom: 24px;
+      transition: all 0.4s ease;
+    }
+
+    .zap-center-hero.compact-mode {
+      margin-top: 8px;
+      margin-bottom: 18px;
+      transform: scale(0.92);
+    }
+
+    /* Bot Icon matching reference */
+    .zap-bot-wrapper {
+      position: relative;
+      margin-bottom: 16px;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .zap-bot-wrapper:hover {
+      transform: translateY(-3px) scale(1.04);
+    }
+
+    .zap-bot-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      background: rgba(56, 189, 248, 0.4);
+      filter: blur(20px);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .zap-bot-svg {
+      width: 64px;
+      height: 56px;
+      display: block;
+      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.25));
+    }
+
+    /* Greetings */
+    .zap-greeting-title {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .zap-greeting-subtitle {
+      font-size: 17px;
+      font-weight: 500;
+      color: rgba(224, 238, 255, 0.85);
+      letter-spacing: -0.01em;
+    }
+
+    /* ========================================================
+       GLASSMORPHISM CHAT INPUT CARD (MATCHING REFERENCE IMAGE)
+       ======================================================== */
+    .zap-input-card-container {
+      width: 100%;
+      max-width: 740px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 5;
+    }
+
+    .zap-glass-card {
+      /* Frosted glass effect */
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      border-top: 2px solid rgba(255, 255, 255, 0.4);
+      border-radius: 26px;
+      padding: 22px 24px;
+      box-shadow: 0 24px 60px rgba(1, 8, 30, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .zap-glass-card:focus-within {
+      border-color: rgba(56, 189, 248, 0.65);
+      box-shadow:
+        0 26px 70px rgba(1, 8, 30, 0.55),
+        0 0 25px rgba(56, 189, 248, 0.25),
+        inset 0 1px 2px rgba(255, 255, 255, 0.45);
+    }
+
+    /* Attached File Pill */
+    .attachment-badge {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 12px;
+      width: fit-content;
+      backdrop-filter: blur(6px);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .attachment-badge.show {
+      display: inline-flex;
+    }
+
+    .btn-remove-attachment {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: #ffffff;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .btn-remove-attachment:hover {
+      background: #ef4444;
+    }
+
+    /* Textarea */
+    .zap-main-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 17px;
+      line-height: 1.5;
+      min-height: 48px;
+      max-height: 180px;
+      resize: none;
+      display: block;
+    }
+
+    .zap-main-input::placeholder {
+      color: rgba(214, 230, 255, 0.62);
+      font-weight: 400;
+    }
+
+    /* Card Bottom Action Bar */
+    .zap-card-bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 22px;
+      gap: 12px;
+    }
+
+    .bottom-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons Left: Attachment, Deep Search, Search */
+    .btn-card-tool {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border-radius: 9999px;
+      padding: 7px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+      user-select: none;
+      backdrop-filter: blur(8px);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-card-tool:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.32);
+      transform: translateY(-1px);
+    }
+
+    .btn-card-tool.active {
+      background: rgba(56, 189, 248, 0.28);
+      border-color: #38bdf8;
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-card-attach {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 50%;
+      justify-content: center;
+    }
+
+    .btn-card-attach svg {
+      width: 17px;
+      height: 17px;
+      stroke-width: 2.2;
+      stroke: currentColor;
+      fill: none;
+    }
+
+    .btn-card-tool svg {
+      width: 15px;
+      height: 15px;
+      stroke-width: 2.2;
+      stroke: currentColor;
+      fill: none;
+    }
+
+    .bottom-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Voice Button */
+    .btn-card-voice {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.3);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 15px rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-card-voice:hover {
+      background: rgba(56, 189, 248, 0.45);
+      border-color: rgba(56, 189, 248, 0.7);
+      transform: scale(1.06);
+    }
+
+    .btn-card-voice.listening {
+      background: rgba(239, 68, 68, 0.4);
+      border-color: #ef4444;
+      animation: voiceListenPulse 1.2s infinite;
+    }
+
+    @keyframes voiceListenPulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+      }
+
+      50% {
+        box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+      }
+    }
+
+    .sound-wave-bars {
+      display: flex;
+      align-items: center;
+      gap: 2.5px;
+      height: 16px;
+    }
+
+    .sound-wave-bars span {
+      width: 2.5px;
+      background: #ffffff;
+      border-radius: 2px;
+      transition: height 0.15s ease;
+    }
+
+    .wave-b1 {
+      height: 7px;
+    }
+
+    .wave-b2 {
+      height: 13px;
+    }
+
+    .wave-b3 {
+      height: 17px;
+    }
+
+    .wave-b4 {
+      height: 11px;
+    }
+
+    .wave-b5 {
+      height: 6px;
+    }
+
+    .btn-card-voice.listening .wave-b1 {
+      animation: wavePulse 0.4s infinite alternate;
+    }
+
+    .btn-card-voice.listening .wave-b2 {
+      animation: wavePulse 0.6s infinite alternate 0.1s;
+    }
+
+    .btn-card-voice.listening .wave-b3 {
+      animation: wavePulse 0.5s infinite alternate 0.2s;
+    }
+
+    .btn-card-voice.listening .wave-b4 {
+      animation: wavePulse 0.7s infinite alternate 0.15s;
+    }
+
+    .btn-card-voice.listening .wave-b5 {
+      animation: wavePulse 0.4s infinite alternate 0.05s;
+    }
+
+    @keyframes wavePulse {
+      0% {
+        height: 4px;
+      }
+
+      100% {
+        height: 18px;
+      }
+    }
+
+    /* Send Button matching reference lime green */
+    .btn-card-send {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #4ade80;
+      border: none;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(74, 222, 128, 0.45);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-card-send:hover {
+      background: #34d399;
+      transform: scale(1.08);
+      box-shadow: 0 6px 20px rgba(74, 222, 128, 0.65);
+    }
+
+    .btn-card-send:active {
+      transform: scale(0.95);
+    }
+
+    .btn-card-send svg {
+      width: 19px;
+      height: 19px;
+      stroke-width: 2.6;
+      stroke: #ffffff;
+      fill: none;
+    }
+
+    /* Starter Suggestion Chips */
+    .zap-prompt-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+      max-width: 760px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .prompt-chip {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.9);
+      padding: 8px 16px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(6px);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .prompt-chip:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ========================================================
+       CONVERSATION STREAM
+       ======================================================== */
+    .chat-messages-container {
+      width: 100%;
+      max-width: 840px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .msg-row {
+      display: flex;
+      gap: 14px;
+      animation: msgSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes msgSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* User Message */
+    .msg-row.user {
+      justify-content: flex-end;
+    }
+
+    .msg-bubble-user {
+      max-width: 78%;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.6) 0%, rgba(14, 165, 233, 0.5) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 22px 22px 4px 22px;
+      padding: 16px 20px;
+      color: #ffffff;
+      font-size: 14.5px;
+      line-height: 1.55;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(14px);
+    }
+
+    .msg-user-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      flex-shrink: 0;
+    }
+
+    /* AI Message */
+    .msg-row.ai {
+      justify-content: flex-start;
+      align-items: flex-start;
+    }
+
+    .msg-ai-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .msg-bubble-ai {
+      flex: 1;
+      max-width: 88%;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.04) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-top: 1.5px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px 22px 22px 22px;
+      padding: 22px 24px;
+      color: #f8fafc;
+      font-size: 14.5px;
+      line-height: 1.65;
+      box-shadow: 0 16px 36px rgba(0, 10, 35, 0.35);
+      backdrop-filter: blur(20px);
+    }
+
+    .msg-meta-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .msg-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .meta-tag-pill {
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7dd3fc;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .meta-time {
+      color: rgba(255, 255, 255, 0.45);
+      font-weight: 500;
+    }
+
+    /* Deep Search Reasoning Box */
+    .reasoning-box {
+      background: rgba(6, 182, 212, 0.08);
+      border-left: 3px solid #06b6d4;
+      border-radius: 0 10px 10px 0;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      color: #a5f3fc;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .reasoning-box-title {
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #38bdf8;
+    }
+
+    /* Styled Tables Inside AI Messages */
+    .ai-data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 13.5px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .ai-data-table th {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 700;
+      color: #38bdf8;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .ai-data-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+    }
+
+    .ai-data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .ai-data-table tr:hover td {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    /* Badges */
+    .badge-status {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .badge-status.success {
+      background: rgba(74, 222, 128, 0.2);
+      color: #4ade80;
+    }
+
+    .badge-status.warning {
+      background: rgba(251, 191, 36, 0.2);
+      color: #fbbf24;
+    }
+
+    .badge-status.info {
+      background: rgba(56, 189, 248, 0.2);
+      color: #38bdf8;
+    }
+
+    /* Action Pill Bar */
+    .msg-actions-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-msg-action {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.85);
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-msg-action:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Typing Indicator */
+    .typing-card {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 12px 18px;
+      border-radius: 18px;
+      width: fit-content;
+      margin-left: 54px;
+      margin-bottom: 12px;
+      backdrop-filter: blur(10px);
+    }
+
+    .typing-card.active {
+      display: flex;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .typing-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38bdf8;
+      animation: typingBounce 1.4s infinite ease-in-out;
+    }
+
+    .typing-dot:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .typing-dot:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes typingBounce {
+
+      0%,
+      80%,
+      100% {
+        transform: scale(0.6);
+        opacity: 0.4;
+      }
+
+      40% {
+        transform: scale(1.1);
+        opacity: 1;
+      }
+    }
+
+    /* Toast */
+    .toast-pill {
+      position: fixed;
+      bottom: 24px;
+      right: 28px;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 10px 20px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      animation: slideUpToast 0.25s ease;
+    }
+
+    .toast-pill.show {
+      display: flex;
+    }
+
+    @keyframes slideUpToast {
+      from {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      body {
+        flex-direction: column;
+        padding: 10px;
+      }
+
+      aside.sidebar {
+        width: 100%;
+        border-radius: 20px;
+      }
+
+      .zap-greeting-title {
+        font-size: 26px;
+      }
+
+      .zap-glass-card {
+        padding: 18px 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= AUTH & LOGOUT SCRIPT ================= -->
+  <script>
+    function logoutAdmin(e) {
+      if (e) e.preventDefault();
+      if (window.CollegeData && typeof window.CollegeData.clearAuthToken === 'function') {
+        window.CollegeData.clearAuthToken();
+      }
+      sessionStorage.removeItem('portalUserRole');
+      sessionStorage.removeItem('adminLoggedIn');
+      sessionStorage.removeItem('adminUserName');
+      sessionStorage.removeItem('adminUserEmail');
+      sessionStorage.removeItem('activeAdminData');
+      sessionStorage.removeItem('adminToken');
+      sessionStorage.removeItem('authToken');
+      localStorage.removeItem('portalUserRole');
+      localStorage.removeItem('adminLoggedIn');
+      localStorage.removeItem('adminUserName');
+      localStorage.removeItem('adminUserEmail');
+      localStorage.removeItem('activeAdminData');
+      localStorage.removeItem('adminToken');
+      localStorage.removeItem('authToken');
+      window.location.href = 'login.html?role=Admin';
+    }
+  </script>
+
+  <!-- ================= SIDEBAR (EXACT ADMIN SIDEBAR) ================= -->
+  <aside class="sidebar">
+    <div>
+      <!-- Brand Logo -->
+      <a href="admin-dashboard.html" class="brand-header">
+        <div class="brand-fox-icon">
+          <svg viewBox="0 0 24 24" fill="#181920">
+            <path
+              d="M12 2L4 7v10l8 5 8-5V7L12 2zm0 2.2l6 3.75v7.8L12 19.5 6 15.75V7.95L12 4.2zM8 9l4 2.5L16 9l-4 5-4-5z" />
+          </svg>
+        </div>
+        <span class="brand-title">CampusX</span>
+      </a>
+
+      <!-- Navigation Menu -->
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="admin-dashboard.html">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7" rx="2"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="2"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="2"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="2"></rect>
+            </svg>
+            Dashboard
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="admin-student-reports.html">
+            <svg viewBox="0 0 24 24">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            Student Report
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#" onclick="alert('Staff Report: 142 Professors & Teaching Assistants on duty.'); return false;">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            Staff Report
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="admin-community.html">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            Campus community
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="admin-community-access.html">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            Maintain Community Access
+          </a>
+        </li>
+        <!-- Active AI Agent Item -->
+        <li class="nav-item active">
+          <a href="admin-ai-agent.html">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            AI Agent
+          </a>
+        </li>
+      </ul>
+
+      <!-- Logout Option -->
+      <div class="sidebar-logout-item">
+        <a href="#" onclick="logoutAdmin(event);" class="sidebar-logout-link">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          Sign Out
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Promo Banner -->
+    <div class="sidebar-bottom-promo">
+      <div class="promo-text-wrap">
+        <a href="#" class="promo-headline"
+          onclick="alert('FoxHR Pro features: Automated payroll, AI candidate screening, SIS integration.'); return false;">
+          <span>Use our Premium<br>Features Now!</span>
+          <span class="promo-arrow-icon">➔</span>
+        </a>
+      </div>
+      <div class="promo-illustration-box">
+        <img src="pro-plan-illustration.jpg" alt="Team celebrating" class="promo-illustration-img">
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN AI STAGE ================= -->
+  <main class="main-ai-stage">
+    <!-- Ambient Glow Effects -->
+    <div class="ambient-glow ambient-glow-1"></div>
+    <div class="ambient-glow ambient-glow-2"></div>
+
+    <!-- Top Utility Bar -->
+    <header class="ai-top-bar">
+      <div class="ai-badge-group">
+        <div class="pill-status">
+          <span class="status-pulsing-dot"></span>
+          <span>Zap AI Agent • Admin Intelligence</span>
+        </div>
+        <div class="pill-status" id="deepSearchStatusBadge"
+          style="display: none; background: rgba(6, 182, 212, 0.2); border-color: #06b6d4; color: #a5f3fc;">
+          🔍 Deep Search Active
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="btn-top-action" onclick="resetConversation()" title="Clear chat and start fresh">
+          <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2" fill="none">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          New Chat
+        </button>
+
+        <a href="admin-dashboard.html" class="btn-top-action" title="Return to Admin Dashboard">
+          <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2" fill="none">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          Dashboard
+        </a>
+
+        <!-- Admin Profile Info -->
+        <div class="admin-mini-profile">
+          <img src="admin-avatar.jpg" alt="Sophia Miller" class="admin-mini-avatar"
+            onerror="this.src='kishor-avatar.jpg'">
+          <span class="admin-mini-name">Sophia Miller</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Scrollable Chat Area -->
+    <div class="ai-chat-scroll-area" id="chatScrollArea">
+
+      <!-- Centered Greeting & Zap Icon (Matches Reference Image) -->
+      <div class="zap-center-hero" id="zapHero">
+        <div class="zap-bot-wrapper" title="Zap AI Bot"
+          onclick="showToast('Zap AI Agent Copilot is online and ready!')">
+          <div class="zap-bot-glow"></div>
+          <!-- Exact speech-bubble robot face matching the reference image -->
+          <svg class="zap-bot-svg" viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- White rounded speech balloon outline -->
+            <path
+              d="M14 4C7.373 4 2 9.373 2 16v18c0 6.627 5.373 12 12 12h20l11 9c1.4 1.15 3.5 0.15 3.5-1.65V46h3.5c6.627 0 12-5.373 12-12V16c0-6.627-5.373-12-12-12H14z"
+              stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Cute eye mask / goggles shape -->
+            <path
+              d="M19 22h8c2.8 0 4.5 2 4.5 4.5v1c0 2.5-1.7 4.5-4.5 4.5h-8c-2.8 0-4.5-2-4.5-4.5v-1c0-2.5 1.7-4.5 4.5-4.5zm18 0h8c2.8 0 4.5 2 4.5 4.5v1c0 2.5-1.7 4.5-4.5 4.5h-8c-2.8 0-4.5-2-4.5-4.5v-1c0-2.5 1.7-4.5 4.5-4.5z"
+              fill="#ffffff" />
+            <!-- Dark Pupils inside eyes -->
+            <circle cx="23" cy="27.5" r="3.2" fill="#041846" />
+            <circle cx="41" cy="27.5" r="3.2" fill="#041846" />
+          </svg>
+        </div>
+
+        <h1 class="zap-greeting-title">Hi, I'm Zap.</h1>
+        <p class="zap-greeting-subtitle">How can I help you today?</p>
+      </div>
+
+      <!-- Messages Stream (Appears dynamically upon chatting) -->
+      <div class="chat-messages-container" id="chatMessagesStream"></div>
+
+      <!-- Typing Indicator -->
+      <div class="typing-card" id="typingIndicator">
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+        <span style="font-size: 12.5px; font-weight: 600; color: #a5f3fc; margin-left: 6px;" id="typingStatusText">
+          Zap is analyzing campus databases...
+        </span>
+      </div>
+
+      <!-- Glassmorphic Chat Input Card (Matching Exact Reference Design) -->
+      <div class="zap-input-card-container">
+        <div class="zap-glass-card" id="inputGlassCard">
+
+          <!-- Attachment Preview Pill -->
+          <div class="attachment-badge" id="attachmentBadge">
+            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2" fill="none">
+              <path
+                d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48">
+              </path>
+            </svg>
+            <span id="attachedFileName">document.pdf</span>
+            <button type="button" class="btn-remove-attachment" onclick="removeAttachment(event)"
+              title="Remove attachment">×</button>
+          </div>
+
+          <!-- Textarea / Input -->
+          <textarea class="zap-main-input" id="chatInput" placeholder="Ask anything..." rows="1"
+            onkeydown="handleKey(event)" oninput="autoGrow(this)"></textarea>
+
+          <!-- Bottom Action Controls matching Reference -->
+          <div class="zap-card-bottom-bar">
+            <!-- Left Tools: Attachment, Deep Search, Search -->
+            <div class="bottom-bar-left">
+              <!-- Attachment Button -->
+              <button type="button" class="btn-card-tool btn-card-attach" id="btnAttach" onclick="triggerFilePicker()"
+                title="Attach report or file">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48">
+                  </path>
+                </svg>
+              </button>
+              <input type="file" id="hiddenFileInput" style="display:none" onchange="handleFileChosen(event)">
+
+              <!-- Deep Search Button -->
+              <button type="button" class="btn-card-tool" id="btnDeepSearch" onclick="toggleDeepSearch()">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <span>Deep search</span>
+              </button>
+
+              <!-- Web Search Button -->
+              <button type="button" class="btn-card-tool" id="btnWebSearch" onclick="toggleWebSearch()">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z">
+                  </path>
+                </svg>
+                <span>Search</span>
+              </button>
+            </div>
+
+            <!-- Right Tools: Voice & Send -->
+            <div class="bottom-bar-right">
+              <!-- Voice Button -->
+              <button type="button" class="btn-card-voice" id="btnVoice" onclick="toggleVoiceInput()"
+                title="Voice Dictation">
+                <div class="sound-wave-bars">
+                  <span class="wave-b1"></span>
+                  <span class="wave-b2"></span>
+                  <span class="wave-b3"></span>
+                  <span class="wave-b4"></span>
+                  <span class="wave-b5"></span>
+                </div>
+              </button>
+
+              <!-- Send Button (Vibrant Light Green Up Arrow) -->
+              <button type="button" class="btn-card-send" id="btnSend" onclick="submitMessage()" title="Send Message">
+                <svg viewBox="0 0 24 24">
+                  <line x1="12" y1="19" x2="12" y2="5"></line>
+                  <polyline points="5 12 12 5 19 12"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Quick Starter Chips for Admins -->
+        <div class="zap-prompt-chips-row" id="quickChipsRow">
+          <button type="button" class="prompt-chip"
+            onclick="quickSend('Summarize current candidate recruitment pipeline status')">
+            👥 Recruitment Pipeline Status
+          </button>
+          <button type="button" class="prompt-chip"
+            onclick="quickSend('Audit campus attendance & identify at-risk student cohorts')">
+            📊 Student Attendance Audit
+          </button>
+          <button type="button" class="prompt-chip"
+            onclick="quickSend('Check accreditation readiness checklist and compliance score')">
+            🛡️ Accreditation & Compliance
+          </button>
+          <button type="button" class="prompt-chip"
+            onclick="quickSend('Review faculty workload and lecture room scheduling conflicts')">
+            🗓️ Schedule & Room Allocation
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast-pill" id="toastPill">
+    <span id="toastIcon">✨</span>
+    <span id="toastText">Action completed</span>
+  </div>
+
+  <!-- ================= LOGIC & AI COPILOT ENGINE ================= -->
+  <script>
+    let isDeepSearchActive = false;
+    let isWebSearchActive = false;
+    let isListening = false;
+    let attachedFile = null;
+    let speechRecognition = null;
+
+    const chatInput = document.getElementById('chatInput');
+    const messagesStream = document.getElementById('chatMessagesStream');
+    const zapHero = document.getElementById('zapHero');
+    const typingIndicator = document.getElementById('typingIndicator');
+    const typingStatusText = document.getElementById('typingStatusText');
+    const btnDeepSearch = document.getElementById('btnDeepSearch');
+    const btnWebSearch = document.getElementById('btnWebSearch');
+    const btnVoice = document.getElementById('btnVoice');
+    const deepSearchStatusBadge = document.getElementById('deepSearchStatusBadge');
+    const attachmentBadge = document.getElementById('attachmentBadge');
+    const attachedFileName = document.getElementById('attachedFileName');
+    const chatScrollArea = document.getElementById('chatScrollArea');
+    const quickChipsRow = document.getElementById('quickChipsRow');
+
+    // Auto-grow textarea height
+    function autoGrow(element) {
+      element.style.height = 'auto';
+      element.style.height = Math.min(element.scrollHeight, 180) + 'px';
+    }
+
+    // Key handling (Enter to send, Shift+Enter for new line)
+    function handleKey(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        submitMessage();
+      }
+    }
+
+    // Toggle Deep Search
+    function toggleDeepSearch() {
+      isDeepSearchActive = !isDeepSearchActive;
+      btnDeepSearch.classList.toggle('active', isDeepSearchActive);
+      deepSearchStatusBadge.style.display = isDeepSearchActive ? 'inline-flex' : 'none';
+      showToast(isDeepSearchActive ? 'Deep Search Reasoning Enabled' : 'Deep Search Disabled');
+    }
+
+    // Toggle Web Search
+    function toggleWebSearch() {
+      isWebSearchActive = !isWebSearchActive;
+      btnWebSearch.classList.toggle('active', isWebSearchActive);
+      showToast(isWebSearchActive ? 'Live Campus & Web Search Enabled' : 'Web Search Disabled');
+    }
+
+    // Attachment Picker
+    function triggerFilePicker() {
+      document.getElementById('hiddenFileInput').click();
+    }
+
+    function handleFileChosen(e) {
+      const file = e.target.files[0];
+      if (file) {
+        attachedFile = file.name;
+        attachedFileName.textContent = file.name + ' (' + (file.size / 1024).toFixed(1) + ' KB)';
+        attachmentBadge.classList.add('show');
+        showToast('Attached: ' + file.name);
+      }
+    }
+
+    function removeAttachment(e) {
+      if (e) e.stopPropagation();
+      attachedFile = null;
+      attachmentBadge.classList.remove('show');
+      document.getElementById('hiddenFileInput').value = '';
+    }
+
+    // Voice Dictation
+    function toggleVoiceInput() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      if (!SpeechRecognition) {
+        // Fallback simulation for browsers without Web Speech
+        if (!isListening) {
+          isListening = true;
+          btnVoice.classList.add('listening');
+          showToast('Listening... Speak now (Simulated)');
+          setTimeout(() => {
+            chatInput.value = (chatInput.value ? chatInput.value + ' ' : '') + 'Show me the latest faculty attendance and department recruitment metrics.';
+            autoGrow(chatInput);
+            isListening = false;
+            btnVoice.classList.remove('listening');
+            showToast('Voice transcription added!');
+          }, 2400);
+        } else {
+          isListening = false;
+          btnVoice.classList.remove('listening');
+        }
+        return;
+      }
+
+      if (isListening) {
+        if (speechRecognition) speechRecognition.stop();
+        isListening = false;
+        btnVoice.classList.remove('listening');
+        showToast('Voice dictation ended');
+      } else {
+        speechRecognition = new SpeechRecognition();
+        speechRecognition.continuous = false;
+        speechRecognition.interimResults = false;
+        speechRecognition.lang = 'en-US';
+
+        speechRecognition.onstart = () => {
+          isListening = true;
+          btnVoice.classList.add('listening');
+          showToast('Listening... Speak now');
+        };
+
+        speechRecognition.onresult = (event) => {
+          const transcript = event.results[0][0].transcript;
+          chatInput.value = (chatInput.value ? chatInput.value + ' ' : '') + transcript;
+          autoGrow(chatInput);
+          showToast('Captured: "' + transcript + '"');
+        };
+
+        speechRecognition.onerror = (e) => {
+          console.warn('Speech error:', e);
+          isListening = false;
+          btnVoice.classList.remove('listening');
+        };
+
+        speechRecognition.onend = () => {
+          isListening = false;
+          btnVoice.classList.remove('listening');
+        };
+
+        speechRecognition.start();
+      }
+    }
+
+    // Quick Send helper
+    function quickSend(promptText) {
+      chatInput.value = promptText;
+      submitMessage();
+    }
+
+    let adminChatHistory = [];
+
+    // Submit Message
+    async function submitMessage() {
+      const query = chatInput.value.trim();
+      if (!query && !attachedFile) return;
+
+      const userText = query;
+      const fileContext = attachedFile;
+
+      // Compact hero mode once conversation begins
+      zapHero.classList.add('compact-mode');
+      quickChipsRow.style.display = 'none';
+
+      // Append User message
+      appendUserBubble(userText, fileContext);
+
+      // Reset input
+      chatInput.value = '';
+      chatInput.style.height = 'auto';
+      removeAttachment();
+
+      // Show Typing Indicator
+      typingStatusText.textContent = isDeepSearchActive
+        ? 'Deep Search reasoning in progress: Scanning SIS, HRMS, and Compliance registers...'
+        : 'Zap is analyzing campus databases with Gemini AI...';
+      typingIndicator.classList.add('active');
+      scrollBottom();
+
+      let currentAdmin = null;
+      if (window.CollegeData && typeof window.CollegeData.getCurrentAdmin === 'function') {
+        currentAdmin = window.CollegeData.getCurrentAdmin();
+      }
+      if (!currentAdmin) {
+        try { currentAdmin = JSON.parse(sessionStorage.getItem('activeAdminData') || localStorage.getItem('activeAdminData')); } catch (e) { }
+      }
+      const adminIdentifier = currentAdmin?.admin_id || currentAdmin?.email || currentAdmin?.email_id || 'ADM001';
+      const authToken = window.CollegeData ? window.CollegeData.getAuthToken() : '';
+
+      // Verify authentication upfront
+      if (!authToken) {
+        typingIndicator.classList.remove('active');
+        appendZapBubble(`
+          <div style="background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 12px; padding: 16px 20px;">
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+              <span style="font-size: 18px;">🔒</span>
+              <strong style="color: #f87171; font-size: 14.5px;">Authentication Required: Valid admin session token needed</strong>
+            </div>
+            <p style="margin: 0 0 14px; color: #cbd5e1; font-size: 13.5px; line-height: 1.5;">
+              You must be signed in with verified administrative credentials to consult the Zap Executive AI Copilot.
+            </p>
+            <a href="login.html?role=Admin&authError=required" style="display: inline-flex; align-items: center; gap: 8px; background: #e58e26; color: #ffffff; padding: 8px 18px; border-radius: 9999px; font-size: 13px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 12px rgba(229, 142, 38, 0.35);">
+              <span>Sign In as Admin</span> &rarr;
+            </a>
+          </div>
+        `, null, false);
+        return;
+      }
+
+      const fullPrompt = userText + (fileContext ? ` [Document Attachment: ${fileContext}]` : '');
+
+      try {
+        const result = await window.CollegeData.sendAiChat({
+          message: fullPrompt,
+          role: 'Admin',
+          userIdentifier: adminIdentifier,
+          history: adminChatHistory,
+          deepSearch: isDeepSearchActive
+        });
+
+        typingIndicator.classList.remove('active');
+
+        if (result.success && result.response) {
+          adminChatHistory.push(
+            { role: 'user', content: fullPrompt },
+            { role: 'model', content: result.response }
+          );
+
+          const formattedHtml = window.CollegeData.formatAiMarkdown(result.response);
+          appendZapBubble(formattedHtml, result.model, isDeepSearchActive);
+        } else {
+          const errorMsg = result.error || 'Failed to generate Zap administrative briefing.';
+          const isAuthError = result.authRequired || errorMsg.toLowerCase().includes('authentication required') || errorMsg.toLowerCase().includes('session token');
+
+          if (isAuthError) {
+            appendZapBubble(`
+              <div style="background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 12px; padding: 16px 20px;">
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+                  <span style="font-size: 18px;">🔒</span>
+                  <strong style="color: #f87171; font-size: 14.5px;">Session Expired or Unauthorized</strong>
+                </div>
+                <p style="margin: 0 0 14px; color: #cbd5e1; font-size: 13.5px; line-height: 1.5;">
+                  ${escapeHtml(errorMsg)}
+                </p>
+                <a href="login.html?role=Admin&authError=required" style="display: inline-flex; align-items: center; gap: 8px; background: #e58e26; color: #ffffff; padding: 8px 18px; border-radius: 9999px; font-size: 13px; font-weight: 700; text-decoration: none; box-shadow: 0 4px 12px rgba(229, 142, 38, 0.35);">
+                  <span>Log In as Admin</span> &rarr;
+                </a>
+              </div>
+            `, null, false);
+          } else {
+            const errorHtml = `
+              <div style="background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 12px; padding: 14px 16px; margin: 6px 0;">
+                <strong style="color: #f87171;">⚠️ Zap Copilot Notice:</strong>
+                <p style="margin: 4px 0 0; color: #cbd5e1; font-size: 13.5px;">${escapeHtml(errorMsg)}</p>
+              </div>
+            `;
+            appendZapBubble(errorHtml, null, false);
+          }
+        }
+      } catch (err) {
+        typingIndicator.classList.remove('active');
+        appendZapBubble(`
+          <div style="background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 12px; padding: 14px 16px;">
+            <strong style="color: #f87171;">⚠️ Connection Error:</strong>
+            <p style="margin: 4px 0 0; color: #cbd5e1; font-size: 13.5px;">Could not connect to AI service. Please verify server status.</p>
+          </div>
+        `, null, false);
+      }
+    }
+
+    function appendUserBubble(text, file) {
+      const row = document.createElement('div');
+      row.className = 'msg-row user';
+
+      let fileSnippet = '';
+      if (file) {
+        fileSnippet = `<div style="display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,0.18); padding:3px 10px; border-radius:8px; font-size:12px; margin-bottom:8px;">📎 ${escapeHtml(file)}</div><br>`;
+      }
+
+      row.innerHTML = `
+        <div class="msg-bubble-user">
+          ${fileSnippet}
+          <div>${escapeHtml(text)}</div>
+        </div>
+        <img src="admin-avatar.jpg" alt="Administrator" class="msg-user-avatar" onerror="this.src='kishor-avatar.jpg'">
+      `;
+      messagesStream.appendChild(row);
+      scrollBottom();
+    }
+
+    function appendZapBubble(responseHtml, modelName, hadDeepSearch) {
+      let deepSearchBlock = '';
+      if (hadDeepSearch) {
+        deepSearchBlock = `
+          <div class="reasoning-box">
+            <div class="reasoning-box-title">
+              <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2.2" fill="none"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              Deep Search Chain-of-Thought Audit
+            </div>
+            <div>• Grounded in live MongoDB college_overview, faculty, and student registries.</div>
+            <div>• Cross-referenced department ratios, curriculum milestones, and NAAC/NBA standards.</div>
+            <div>• Model Reasoning: ${modelName || 'Google Gemini'} multi-turn analytical synthesis.</div>
+          </div>
+        `;
+      }
+
+      const row = document.createElement('div');
+      row.className = 'msg-row ai';
+      row.innerHTML = `
+        <div class="msg-ai-avatar">
+          <svg viewBox="0 0 64 56" width="22" height="20" fill="none">
+            <path d="M14 4C7.373 4 2 9.373 2 16v18c0 6.627 5.373 12 12 12h20l11 9c1.4 1.15 3.5 0.15 3.5-1.65V46h3.5c6.627 0 12-5.373 12-12V16c0-6.627-5.373-12-12-12H14z"
+                  stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="23" cy="27.5" r="4" fill="#38bdf8"/>
+            <circle cx="41" cy="27.5" r="4" fill="#38bdf8"/>
+          </svg>
+        </div>
+        <div class="msg-bubble-ai">
+          <div class="msg-meta-header">
+            <div class="msg-meta-left">
+              <span>Zap AI</span>
+              <span class="meta-tag-pill">${hadDeepSearch ? 'Deep Search' : 'Executive Copilot'}${modelName ? ` • ${modelName}` : ''}</span>
+            </div>
+            <span class="meta-time">Just now</span>
+          </div>
+          ${deepSearchBlock}
+          ${responseHtml}
+          <div class="msg-actions-bar">
+            <button class="btn-msg-action" onclick="copyAnswer(this)">📋 Copy Briefing</button>
+            <button class="btn-msg-action" onclick="showToast('Executive PDF Export Generated')">📄 Download PDF</button>
+          </div>
+        </div>
+      `;
+      messagesStream.appendChild(row);
+      scrollBottom();
+    }
+
+    // Reset Chat
+    function resetConversation() {
+      adminChatHistory = [];
+      messagesStream.innerHTML = '';
+      zapHero.classList.remove('compact-mode');
+      quickChipsRow.style.display = 'flex';
+      chatInput.value = '';
+      chatInput.style.height = 'auto';
+      removeAttachment();
+      showToast('Started new Zap AI conversation');
+    }
+
+    // Copy Answer helper
+    function copyAnswer(btn) {
+      const bubble = btn.closest('.msg-bubble-ai');
+      const text = bubble.innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = '📋 Copy', 2000);
+        showToast('Copied to clipboard');
+      });
+    }
+
+    // Toast
+    function showToast(text, icon = '✨') {
+      const pill = document.getElementById('toastPill');
+      document.getElementById('toastText').textContent = text;
+      document.getElementById('toastIcon').textContent = icon;
+      pill.classList.add('show');
+      setTimeout(() => pill.classList.remove('show'), 3000);
+    }
+
+    function scrollBottom() {
+      chatScrollArea.scrollTop = chatScrollArea.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      const d = document.createElement('div');
+      d.innerText = str;
+      return d.innerHTML;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      let currentAdmin = null;
+      if (window.CollegeData && typeof window.CollegeData.getCurrentAdmin === 'function') {
+        currentAdmin = window.CollegeData.getCurrentAdmin();
+      }
+      if (!currentAdmin) {
+        try {
+          currentAdmin = JSON.parse(sessionStorage.getItem('activeAdminData') || localStorage.getItem('activeAdminData'));
+        } catch (e) { }
+      }
+      if (currentAdmin && currentAdmin.name) {
+        const nameEl = document.querySelector('.admin-mini-name');
+        if (nameEl) nameEl.textContent = currentAdmin.name;
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — FoxHR Campus Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <script src="college-data.js"></script>
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f3f4fa;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      padding: 18px;
+      gap: 18px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ========================================================
+       DARK SLEEK SIDEBAR (INSPIRED BY REFERENCE)
+       ======================================================== */
+    aside.sidebar {
+      width: 250px;
+      background: #181920;
+      border-radius: 28px;
+      padding: 28px 20px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      flex-shrink: 0;
+      color: #ffffff;
+    }
+
+    /* Brand Header */
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #ffffff;
+      margin-bottom: 34px;
+      padding-left: 6px;
+    }
+
+    .brand-fox-icon {
+      width: 32px;
+      height: 32px;
+      background: #ffffff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
+    }
+
+    .brand-fox-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    /* Nav List */
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 2;
+    }
+
+    .nav-item a {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      color: #8c8ea0;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .nav-item a:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-item.active a {
+      color: #e58e26;
+      background: rgba(229, 142, 38, 0.1);
+      font-weight: 700;
+    }
+
+    .nav-item.active a::before {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 15%;
+      height: 70%;
+      width: 4px;
+      background: #e58e26;
+      border-radius: 4px 0 0 4px;
+    }
+
+    .nav-item svg {
+      width: 19px;
+      height: 19px;
+      stroke-width: 2.2;
+      stroke: currentColor;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .nav-item.active svg {
+      stroke: #e58e26;
+    }
+
+    /* Logout in Sidebar */
+    .sidebar-logout-item {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .sidebar-logout-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      color: #ef4444;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .sidebar-logout-link:hover {
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    /* Bottom Promo Banner (Matching reference image) */
+    .sidebar-bottom-promo {
+      margin-top: auto;
+      margin-left: -20px;
+      margin-right: -20px;
+      padding: 18px 20px 0;
+      position: relative;
+      background: #181920;
+      z-index: 2;
+    }
+
+    .promo-text-wrap {
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+
+    .promo-headline {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.35;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+    }
+
+    .promo-headline:hover {
+      color: #e58e26;
+    }
+
+    .promo-arrow-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(229, 142, 38, 0.2);
+      color: #e58e26;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      margin-left: 6px;
+    }
+
+    .promo-illustration-box {
+      width: 100%;
+      height: 110px;
+      overflow: hidden;
+      border-radius: 20px 20px 0 0;
+      position: relative;
+    }
+
+    .promo-illustration-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: bottom;
+      display: block;
+      filter: saturate(1.1);
+    }
+
+    /* ========================================================
+       MAIN DASHBOARD AREA
+       ======================================================== */
+    main.main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      padding: 4px 8px;
+      min-width: 0;
+    }
+
+    /* Header Bar */
+    .dashboard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 4px;
+    }
+
+    .header-page-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+
+    .header-right-tools {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .btn-header-icon {
+      background: transparent;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s;
+    }
+
+    .btn-header-icon:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .btn-header-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2.2;
+      stroke: currentColor;
+      fill: none;
+    }
+
+    .btn-header-icon .dot-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 7px;
+      height: 7px;
+      background: #e58e26;
+      border-radius: 50%;
+      border: 1.5px solid #f3f4fa;
+    }
+
+    .header-user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      padding: 4px 8px 4px 12px;
+      border-radius: 9999px;
+      transition: background 0.2s;
+    }
+
+    .header-user-profile:hover {
+      background: #e2e8f0;
+    }
+
+    .header-user-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .header-avatar-wrap {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      position: relative;
+    }
+
+    .header-avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .header-status-indicator {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 9px;
+      height: 9px;
+      background: #10b981;
+      border-radius: 50%;
+      border: 1.5px solid #ffffff;
+    }
+
+    /* ========================================================
+       TWO-COLUMN DASHBOARD GRID
+       ======================================================== */
+    .dashboard-grid-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .left-column {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* ========================================================
+       HERO WELCOME BANNER (MATCHING REFERENCE)
+       ======================================================== */
+    .hero-welcome-card {
+      background: #e58e26;
+      border-radius: 26px;
+      padding: 30px 34px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #ffffff;
+      box-shadow: 0 10px 25px rgba(229, 142, 38, 0.25);
+    }
+
+    .hero-text-content {
+      max-width: 60%;
+      z-index: 2;
+    }
+
+    .hero-greeting {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+
+    .hero-description {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .hero-read-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      transition: opacity 0.2s;
+    }
+
+    .hero-read-more-btn:hover {
+      opacity: 0.85;
+    }
+
+    .hero-illustration-wrapper {
+      position: absolute;
+      right: 24px;
+      bottom: -6px;
+      width: 220px;
+      height: 200px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .hero-character-img {
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.12));
+    }
+
+    /* ========================================================
+    /* ========================================================
+       COLLEGE PROGRESS GRAPH CARD (MATCHING REFERENCE IMAGE)
+       ======================================================== */
+    .recruitment-card.college-progress-card {
+      background: #17181c;
+      border-radius: 28px;
+      padding: 26px 28px 22px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .college-progress-card .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .college-progress-card .card-heading {
+      font-size: 19px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .college-badge-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .college-legend-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .college-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #94a3b8;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s ease;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .college-legend-item:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .college-legend-item.dimmed {
+      opacity: 0.3;
+    }
+
+    .college-legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-purple-glow {
+      background: #a855f7;
+      box-shadow: 0 0 8px rgba(168, 85, 247, 0.7);
+    }
+
+    .dot-blue-glow {
+      background: #38bdf8;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+    }
+
+    .dot-green-glow {
+      background: #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+    }
+
+    /* Graph Viewport and SVG (Matching reference image) */
+    .college-graph-viewport {
+      width: 100%;
+      position: relative;
+      background: #151619;
+      border-radius: 22px;
+      padding: 12px 10px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .college-progress-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    /* Floating Interactive Tooltip */
+    .college-graph-tooltip {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: rgba(18, 20, 26, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 12px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 10;
+    }
+
+    .tooltip-month-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #ffffff;
+      padding-right: 10px;
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      letter-spacing: 0.05em;
+    }
+
+    .tooltip-stat {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .tooltip-stat.purple {
+      color: #c084fc;
+    }
+
+    .tooltip-stat.blue {
+      color: #7dd3fc;
+    }
+
+    .tooltip-stat.green {
+      color: #6ee7b7;
+    }
+
+    /* Interactive guideline and hover triggers */
+    .graph-hover-trigger {
+      cursor: pointer;
+      fill: transparent;
+    }
+
+    /* Bottom Handle Bar matching the reference screenshot */
+    .college-graph-bottom-handle {
+      width: 76px;
+      height: 3.5px;
+      background: rgba(255, 255, 255, 0.38);
+      border-radius: 9999px;
+      margin: 14px auto 2px;
+      transition: background 0.2s ease, width 0.2s ease;
+    }
+
+    .college-graph-bottom-handle:hover {
+      background: rgba(255, 255, 255, 0.65);
+      width: 86px;
+    }
+
+    /* ========================================================
+       RIGHT COLUMN: CALENDAR CARD (MATCHING REFERENCE)
+       ======================================================== */
+    .calendar-card {
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.02);
+      border: 1px solid #f1f5f9;
+    }
+
+    .calendar-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .cal-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .cal-month-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .cal-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-size: 12.5px;
+    }
+
+    .cal-table th {
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 600;
+      padding-bottom: 12px;
+    }
+
+    .cal-table td {
+      padding: 7px 0;
+      color: #334155;
+      font-weight: 600;
+      height: 34px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .cal-day-cell {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      border-radius: 7px;
+      transition: all 0.2s;
+    }
+
+    .cal-table td:hover .cal-day-cell {
+      background: #f1f5f9;
+    }
+
+    /* Highlighted event badges in reference */
+    .cal-day-cell.badge-purple {
+      background: #9333ea;
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 3px 8px rgba(147, 51, 234, 0.35);
+    }
+
+    .cal-day-cell.badge-teal {
+      background: #14b8a6;
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 3px 8px rgba(20, 184, 166, 0.35);
+    }
+
+    .cal-day-cell.badge-cyan {
+      background: #06b6d4;
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 3px 8px rgba(6, 182, 212, 0.35);
+    }
+
+    .cal-day-cell.badge-orange {
+      background: #e58e26;
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 3px 8px rgba(229, 142, 38, 0.35);
+    }
+
+    /* ========================================================
+       RIGHT COLUMN: PROFILE CARD (MATCHING REFERENCE)
+       ======================================================== */
+    .profile-summary-card {
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 26px 24px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.02);
+      border: 1px solid #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .profile-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .profile-card-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .profile-avatar-lg {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .profile-card-title h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .profile-card-title p {
+      font-size: 11.5px;
+      color: #94a3b8;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* Quick Action Icons Row */
+    .profile-contact-icons {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border-radius: 16px;
+    }
+
+    .contact-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .contact-btn:hover {
+      background: #e58e26;
+      color: #ffffff;
+      border-color: #e58e26;
+      transform: translateY(-2px);
+    }
+
+    .contact-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke-width: 2.2;
+      stroke: currentColor;
+      fill: none;
+    }
+
+    /* Meta Info List */
+    .meta-details-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+    }
+
+    .meta-label {
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .meta-val {
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    /* Modal for Quick Action */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 28px;
+      width: min(90vw, 480px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .modal-box h3 {
+      font-size: 19px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+
+    .modal-box p {
+      font-size: 13.5px;
+      color: #64748b;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn-modal-cancel {
+      background: #f1f5f9;
+      color: #475569;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-modal-confirm {
+      background: #e58e26;
+      color: #ffffff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .dashboard-grid-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      body {
+        flex-direction: column;
+        padding: 12px;
+      }
+
+      aside.sidebar {
+        width: 100%;
+        border-radius: 22px;
+      }
+
+      .hero-welcome-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-text-content {
+        max-width: 100%;
+      }
+
+      .hero-illustration-wrapper {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        width: 100%;
+        height: 140px;
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= AUTH GUARD SCRIPT ================= -->
+  <script>
+    // Strict Access Control: Admin Dashboard opens ONLY when logged in through the Admin section
+    if (sessionStorage.getItem('portalUserRole') !== 'Admin' || sessionStorage.getItem('adminLoggedIn') !== 'true') {
+      window.location.replace('login.html?role=Admin&authError=required');
+    }
+
+    function logoutAdmin(e) {
+      if (e) e.preventDefault();
+      sessionStorage.removeItem('portalUserRole');
+      sessionStorage.removeItem('adminLoggedIn');
+      sessionStorage.removeItem('adminUserName');
+      sessionStorage.removeItem('adminUserEmail');
+      window.location.href = 'login.html?role=Admin';
+    }
+  </script>
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div>
+      <!-- Brand Logo -->
+      <a href="admin-dashboard.html" class="brand-header">
+        <div class="brand-fox-icon">
+          <!-- Geometric Fox Silhouette Icon matching FoxHR -->
+          <svg viewBox="0 0 24 24" fill="#181920">
+            <path
+              d="M12 2L4 7v10l8 5 8-5V7L12 2zm0 2.2l6 3.75v7.8L12 19.5 6 15.75V7.95L12 4.2zM8 9l4 2.5L16 9l-4 5-4-5z" />
+          </svg>
+        </div>
+        <span class="brand-title">CampusX</span>
+      </a>
+
+      <!-- Navigation Menu -->
+      <ul class="nav-list">
+        <li class="nav-item active">
+          <a href="admin-dashboard.html">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7" rx="2"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="2"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="2"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="2"></rect>
+            </svg>
+            Dashboard
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="admin-student-reports.html">
+            <svg viewBox="0 0 24 24">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            Student Report
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="admin-staff-reports.html">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            Staff Report
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="admin-community.html">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            Campus community
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="admin-community-access.html">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            Maintain Community Access
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="admin-ai-agent.html">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            AI Agent
+          </a>
+        </li>
+      </ul>
+
+      <!-- Logout Option -->
+      <div class="sidebar-logout-item">
+        <a href="#" onclick="logoutAdmin(event);" class="sidebar-logout-link">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          Sign Out
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Promo Banner (Matching reference screenshot) -->
+    <div class="sidebar-bottom-promo">
+      <div class="promo-text-wrap">
+        <a href="#" class="promo-headline"
+          onclick="alert('FoxHR Pro features: Automated payroll, AI candidate screening, SIS integration.'); return false;">
+          <span>Use our Premium<br>Features Now!</span>
+          <span class="promo-arrow-icon">➔</span>
+        </a>
+      </div>
+      <div class="promo-illustration-box">
+        <img src="pro-plan-illustration.jpg" alt="Team celebrating" class="promo-illustration-img">
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN DASHBOARD ================= -->
+  <main class="main-content">
+    <!-- Header -->
+    <header class="dashboard-header">
+      <h1 class="header-page-title">Admin Dashboard</h1>
+
+      <div class="header-right-tools">
+        <!-- Search icon -->
+        <button type="button" class="btn-header-icon" title="Search" onclick="alert('Quick search opened.');">
+          <svg viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <!-- Message icon -->
+        <button type="button" class="btn-header-icon" title="Messages"
+          onclick="alert('Inbox: 3 unread faculty messages.');">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <span class="dot-badge"></span>
+        </button>
+
+        <!-- Notification Bell -->
+        <button type="button" class="btn-header-icon" title="Notifications"
+          onclick="alert('Notifications: 2 pending faculty leave requests.');">
+          <svg viewBox="0 0 24 24">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="dot-badge" style="background: #ef4444;"></span>
+        </button>
+
+        <!-- User Profile Pill -->
+        <div class="header-user-profile" onclick="openModal('profileDetailModal');">
+          <span class="header-user-name">Sophia Miller</span>
+          <div class="header-avatar-wrap">
+            <img src="admin-avatar.jpg" alt="Sophia Miller" class="header-avatar-img">
+            <span class="header-status-indicator"></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Grid Layout -->
+    <div class="dashboard-grid-layout">
+      <!-- Left Column -->
+      <div class="left-column">
+        <!-- Hero Welcome Card (Matching reference) -->
+        <section class="hero-welcome-card">
+          <div class="hero-text-content">
+            <h2 class="hero-greeting">Hello Sophia!</h2>
+            <p class="hero-description">
+              Today you have 9 new applications.<br>
+              Also you need to increase the staff and student performance <br>
+              And CGPA of students
+            </p>
+            <button type="button" class="hero-read-more-btn" onclick="openModal('applicationsModal');">
+              Read more
+            </button>
+          </div>
+
+          <div class="hero-illustration-wrapper">
+            <img src="admin-hero-illustration.jpg" alt="Person working on laptop" class="hero-character-img">
+          </div>
+        </section>
+
+        <!-- College Progress Graph Card (Matching Reference Image) -->
+        <section class="recruitment-card college-progress-card">
+          <div class="card-title-row">
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+              <h2 class="card-heading">College Progress</h2>
+              <span class="college-badge-pill">Annual Trend 2026</span>
+            </div>
+            <div class="college-legend-group">
+              <span class="college-legend-item" id="legend-purple" onclick="toggleMetric('purple')">
+                <span class="college-legend-dot dot-purple-glow"></span>
+                <span>Academics</span>
+              </span>
+              <span class="college-legend-item" id="legend-blue" onclick="toggleMetric('blue')">
+                <span class="college-legend-dot dot-blue-glow"></span>
+                <span>Enrollment</span>
+              </span>
+              <span class="college-legend-item" id="legend-green" onclick="toggleMetric('green')">
+                <span class="college-legend-dot dot-green-glow"></span>
+                <span>Placements</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="college-graph-viewport">
+            <!-- Floating interactive tooltip -->
+            <div class="college-graph-tooltip" id="collegeGraphTooltip">
+              <span class="tooltip-month-title" id="tooltipMonth">JUL 2026</span>
+              <div class="tooltip-stat purple">
+                <span style="font-size:9px;">●</span>
+                <span id="tooltipPurple">82.6k Academics</span>
+              </div>
+              <div class="tooltip-stat blue">
+                <span style="font-size:9px;">●</span>
+                <span id="tooltipBlue">75.9k Enrollment</span>
+              </div>
+              <div class="tooltip-stat green">
+                <span style="font-size:9px;">●</span>
+                <span id="tooltipGreen">59.4k Placements</span>
+              </div>
+            </div>
+
+            <svg class="college-progress-svg" viewBox="0 0 680 330" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <!-- Purple Area Gradient -->
+                <linearGradient id="purpleAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#a855f7" stop-opacity="0.28" />
+                  <stop offset="60%" stop-color="#a855f7" stop-opacity="0.08" />
+                  <stop offset="100%" stop-color="#a855f7" stop-opacity="0.0" />
+                </linearGradient>
+
+                <!-- Blue Area Gradient -->
+                <linearGradient id="blueAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28" />
+                  <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.08" />
+                  <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0" />
+                </linearGradient>
+
+                <!-- Green Area Gradient -->
+                <linearGradient id="greenAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#10b981" stop-opacity="0.22" />
+                  <stop offset="60%" stop-color="#10b981" stop-opacity="0.06" />
+                  <stop offset="100%" stop-color="#10b981" stop-opacity="0.0" />
+                </linearGradient>
+
+                <!-- Soft Glow Filters for vibrant strokes -->
+                <filter id="purpleGlow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="0" stdDeviation="3.5" flood-color="#a855f7" flood-opacity="0.5" />
+                </filter>
+                <filter id="blueGlow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="0" stdDeviation="3.5" flood-color="#38bdf8" flood-opacity="0.5" />
+                </filter>
+                <filter id="greenGlow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="0" stdDeviation="3.5" flood-color="#10b981" flood-opacity="0.5" />
+                </filter>
+              </defs>
+
+              <!-- Y-Axis Vertical Line & Ticks (Matching reference image) -->
+              <g class="graph-axes">
+                <!-- Vertical Y-axis guideline -->
+                <line x1="65" y1="35" x2="65" y2="270" stroke="rgba(255, 255, 255, 0.28)" stroke-width="1.5"
+                  stroke-linecap="round" />
+
+                <!-- 75k Tick & Label -->
+                <line x1="58" y1="60" x2="72" y2="60" stroke="rgba(255, 255, 255, 0.35)" stroke-width="1.5" />
+                <text x="50" y="64" fill="#94a3b8" font-size="12" font-weight="700" text-anchor="end"
+                  font-family="'Plus Jakarta Sans', sans-serif">75k</text>
+
+                <!-- 50k Tick & Label -->
+                <line x1="58" y1="130" x2="72" y2="130" stroke="rgba(255, 255, 255, 0.35)" stroke-width="1.5" />
+                <text x="50" y="134" fill="#94a3b8" font-size="12" font-weight="700" text-anchor="end"
+                  font-family="'Plus Jakarta Sans', sans-serif">50k</text>
+
+                <!-- 25k Tick & Label -->
+                <line x1="58" y1="200" x2="72" y2="200" stroke="rgba(255, 255, 255, 0.35)" stroke-width="1.5" />
+                <text x="50" y="204" fill="#94a3b8" font-size="12" font-weight="700" text-anchor="end"
+                  font-family="'Plus Jakarta Sans', sans-serif">25k</text>
+
+                <!-- 0 Tick & Label -->
+                <line x1="58" y1="270" x2="72" y2="270" stroke="rgba(255, 255, 255, 0.35)" stroke-width="1.5" />
+                <text x="50" y="274" fill="#94a3b8" font-size="12" font-weight="700" text-anchor="end"
+                  font-family="'Plus Jakarta Sans', sans-serif">0</text>
+              </g>
+
+              <!-- Vertical Month Gridlines (Rising from each month column) -->
+              <g class="graph-vertical-grid" stroke="rgba(255, 255, 255, 0.12)" stroke-width="1.2">
+                <line x1="85" y1="35" x2="85" y2="270" />
+                <line x1="175" y1="35" x2="175" y2="270" />
+                <line x1="265" y1="35" x2="265" y2="270" />
+                <line x1="355" y1="35" x2="355" y2="270" />
+                <line x1="445" y1="35" x2="445" y2="270" />
+                <line x1="535" y1="35" x2="535" y2="270" />
+                <line x1="625" y1="35" x2="625" y2="270" />
+              </g>
+
+              <!-- Dynamic Interactive Column Cursor Line -->
+              <line id="graphCursorLine" x1="625" y1="35" x2="625" y2="270" stroke="rgba(255, 255, 255, 0.3)"
+                stroke-width="1.5" stroke-dasharray="3 3" />
+
+              <!-- Gradient Fills Under Curves -->
+              <g class="graph-areas">
+                <!-- Blue Area Fill -->
+                <path id="pathBlueArea"
+                  d="M 85 270 L 85 176 C 92.5 164.7, 115.0 124.8, 130 108 C 145.0 91.2, 160.0 78.0, 175 75 C 190.0 72.0, 205.0 85.0, 220 90 C 235.0 95.0, 250.0 100.8, 265 105 C 280.0 109.2, 295.0 112.5, 310 115 C 325.0 117.5, 340.0 124.8, 355 120 C 370.0 115.2, 385.0 97.3, 400 86 C 415.0 74.7, 430.0 54.3, 445 52 C 460.0 49.7, 475.0 66.0, 490 72 C 505.0 78.0, 520.0 87.7, 535 88 C 550.0 88.3, 565.0 78.7, 580 74 C 595.0 69.3, 617.5 62.3, 625 60 L 625 270 Z"
+                  fill="url(#blueAreaGrad)" />
+
+                <!-- Purple Area Fill -->
+                <path id="pathPurpleArea"
+                  d="M 85 270 L 85 98 C 92.5 97.0, 115.0 87.3, 130 92 C 145.0 96.7, 160.0 122.7, 175 126 C 190.0 129.3, 205.0 109.3, 220 112 C 235.0 114.7, 250.0 141.5, 265 142 C 280.0 142.5, 295.0 128.3, 310 115 C 325.0 101.7, 340.0 67.5, 355 62 C 370.0 56.5, 385.0 77.3, 400 82 C 415.0 86.7, 430.0 91.3, 445 90 C 460.0 88.7, 475.0 77.3, 490 74 C 505.0 70.7, 520.0 73.7, 535 70 C 550.0 66.3, 565.0 56.7, 580 52 C 595.0 47.3, 617.5 43.7, 625 42 L 625 270 Z"
+                  fill="url(#purpleAreaGrad)" />
+
+                <!-- Green Area Fill -->
+                <path id="pathGreenArea"
+                  d="M 85 270 L 85 176 C 92.5 173.3, 115.0 164.0, 130 160 C 145.0 156.0, 160.0 154.7, 175 152 C 190.0 149.3, 205.0 139.7, 220 144 C 235.0 148.3, 250.0 173.7, 265 178 C 280.0 182.3, 295.0 174.0, 310 170 C 325.0 166.0, 340.0 155.8, 355 154 C 370.0 152.2, 385.0 157.8, 400 159 C 415.0 160.2, 430.0 161.0, 445 161 C 460.0 161.0, 475.0 159.8, 490 159 C 505.0 158.2, 520.0 159.5, 535 156 C 550.0 152.5, 565.0 146.7, 580 138 C 595.0 129.3, 617.5 109.7, 625 104 L 625 270 Z"
+                  fill="url(#greenAreaGrad)" />
+              </g>
+
+              <!-- The 3 Vibrant Curved Graph Lines (Matching Reference Image) -->
+              <g class="graph-strokes">
+                <!-- 1. Purple Line (Top Wave) -->
+                <path id="strokePurple"
+                  d="M 85 98 C 92.5 97.0, 115.0 87.3, 130 92 C 145.0 96.7, 160.0 122.7, 175 126 C 190.0 129.3, 205.0 109.3, 220 112 C 235.0 114.7, 250.0 141.5, 265 142 C 280.0 142.5, 295.0 128.3, 310 115 C 325.0 101.7, 340.0 67.5, 355 62 C 370.0 56.5, 385.0 77.3, 400 82 C 415.0 86.7, 430.0 91.3, 445 90 C 460.0 88.7, 475.0 77.3, 490 74 C 505.0 70.7, 520.0 73.7, 535 70 C 550.0 66.3, 565.0 56.7, 580 52 C 595.0 47.3, 617.5 43.7, 625 42"
+                  fill="none" stroke="#a855f7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                  filter="url(#purpleGlow)" />
+
+                <!-- 2. Electric Blue / Cyan Line (Middle Wave) -->
+                <path id="strokeBlue"
+                  d="M 85 176 C 92.5 164.7, 115.0 124.8, 130 108 C 145.0 91.2, 160.0 78.0, 175 75 C 190.0 72.0, 205.0 85.0, 220 90 C 235.0 95.0, 250.0 100.8, 265 105 C 280.0 109.2, 295.0 112.5, 310 115 C 325.0 117.5, 340.0 124.8, 355 120 C 370.0 115.2, 385.0 97.3, 400 86 C 415.0 74.7, 430.0 54.3, 445 52 C 460.0 49.7, 475.0 66.0, 490 72 C 505.0 78.0, 520.0 87.7, 535 88 C 550.0 88.3, 565.0 78.7, 580 74 C 595.0 69.3, 617.5 62.3, 625 60"
+                  fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                  filter="url(#blueGlow)" />
+
+                <!-- 3. Neon Emerald / Turquoise Green Line (Bottom Rising Wave) -->
+                <path id="strokeGreen"
+                  d="M 85 176 C 92.5 173.3, 115.0 164.0, 130 160 C 145.0 156.0, 160.0 154.7, 175 152 C 190.0 149.3, 205.0 139.7, 220 144 C 235.0 148.3, 250.0 173.7, 265 178 C 280.0 182.3, 295.0 174.0, 310 170 C 325.0 166.0, 340.0 155.8, 355 154 C 370.0 152.2, 385.0 157.8, 400 159 C 415.0 160.2, 430.0 161.0, 445 161 C 460.0 161.0, 475.0 159.8, 490 159 C 505.0 158.2, 520.0 159.5, 535 156 C 550.0 152.5, 565.0 146.7, 580 138 C 595.0 129.3, 617.5 109.7, 625 104"
+                  fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                  filter="url(#greenGlow)" />
+              </g>
+
+              <!-- Endpoint & Startpoint Circular Dots (Exact to reference image) -->
+              <g class="graph-dots">
+                <!-- Purple Start & End Dots -->
+                <circle cx="85" cy="98" r="5" fill="#a855f7" stroke="#151619" stroke-width="2" />
+                <circle cx="625" cy="42" r="5.5" fill="#a855f7" stroke="#151619" stroke-width="2" />
+
+                <!-- Blue Start & End Dots -->
+                <circle cx="85" cy="176" r="5" fill="#38bdf8" stroke="#151619" stroke-width="2" />
+                <circle cx="625" cy="60" r="5.5" fill="#38bdf8" stroke="#151619" stroke-width="2" />
+
+                <!-- Green Start & End Dots -->
+                <circle cx="85" cy="176" r="5" fill="#10b981" stroke="#151619" stroke-width="2" />
+                <circle cx="625" cy="104" r="5.5" fill="#10b981" stroke="#151619" stroke-width="2" />
+              </g>
+
+              <!-- X-Axis Month Labels (Matching reference image) -->
+              <g class="graph-month-labels" font-family="'Plus Jakarta Sans', sans-serif" font-size="12"
+                font-weight="700" fill="#cbd5e1" text-anchor="middle" letter-spacing="0.05em">
+                <text x="85" y="298">JAN</text>
+                <text x="175" y="298">FEB</text>
+                <text x="265" y="298">MAR</text>
+                <text x="355" y="298">APR</text>
+                <text x="445" y="298">MAY</text>
+                <text x="535" y="298">JUN</text>
+                <text x="625" y="298">JUL</text>
+              </g>
+
+              <!-- Transparent Click/Hover Columns for Interaction -->
+              <g class="graph-hitboxes">
+                <rect x="50" y="30" width="70" height="270" class="graph-hover-trigger"
+                  onmouseenter="updateGraphHover('JAN', 85, '63.4k', '35.2k', '34.8k')" />
+                <rect x="140" y="30" width="70" height="270" class="graph-hover-trigger"
+                  onmouseenter="updateGraphHover('FEB', 175, '53.1k', '70.5k', '43.6k')" />
+                <rect x="230" y="30" width="70" height="270" class="graph-hover-trigger"
+                  onmouseenter="updateGraphHover('MAR', 265, '47.8k', '59.8k', '34.2k')" />
+                <rect x="320" y="30" width="70" height="270" class="graph-hover-trigger"
+                  onmouseenter="updateGraphHover('APR', 355, '75.2k', '54.3k', '42.1k')" />
+                <rect x="410" y="30" width="70" height="270" class="graph-hover-trigger"
+                  onmouseenter="updateGraphHover('MAY', 445, '64.9k', '78.4k', '39.5k')" />
+                <rect x="500" y="30" width="70" height="270" class="graph-hover-trigger"
+                  onmouseenter="updateGraphHover('JUN', 535, '71.8k', '65.1k', '41.0k')" />
+                <rect x="590" y="30" width="70" height="270" class="graph-hover-trigger"
+                  onmouseenter="updateGraphHover('JUL', 625, '82.6k', '75.9k', '59.4k')" />
+              </g>
+            </svg>
+
+            <!-- Bottom Center Indicator Bar (Matching reference image) -->
+            <div class="college-graph-bottom-handle" title="College Progress Timeline"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column -->
+      <div class="right-column">
+        <!-- Calendar Widget Card (Matching reference) -->
+        <section class="calendar-card">
+          <div class="calendar-header-row">
+            <h3 class="cal-title">Calendar</h3>
+            <span class="cal-month-text">September 2026 ▾</span>
+          </div>
+
+          <table class="cal-table">
+            <thead>
+              <tr>
+                <th>Mo</th>
+                <th>Tu</th>
+                <th>We</th>
+                <th>Th</th>
+                <th>Fr</th>
+                <th>Sa</th>
+                <th>Su</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="color: #cbd5e1;">31</td>
+                <td>
+                  <div class="cal-day-cell">1</div>
+                </td>
+                <td>
+                  <div class="cal-day-cell">2</div>
+                </td>
+                <td>
+                  <div class="cal-day-cell">3</div>
+                </td>
+                <td>
+                  <div class="cal-day-cell">4</div>
+                </td>
+                <td>
+                  <div class="cal-day-cell">5</div>
+                </td>
+                <td>
+                  <div class="cal-day-cell">6</div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="cal-day-cell">7</div>
+                </td>
+                <td>
+                  <div class="cal-day-cell">8</div>
+                </td>
+                <!-- 9th: Purple highlighted badge -->
+                <td>
+                  <div class="cal-day-cell badge-purple" title="Executive Board Meeting">9</div>
+                </td>
+                <td>
+                  <div class="cal-day-cell">10</div>
+                </td>
+                <td>
+                  <div class="cal-day-cell">11</div>
+                </td>
+                <td>
+                  <div class="cal-day-cell">12</div>
+                </td>
+                <td>
+                  <div class="cal-day-cell">13</div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="cal-day-cell">14</div>
+                </td>
+                <td>
+                  <div class="cal-day-cell">15</div>
+                </td>
+                <td>
+                  <div class="cal-day-cell">16</div>
+                </td>
+                <!-- 17th: Teal badge -->
+                <td>
+                  <div class="cal-day-cell badge-teal" title="Technical Hiring Round">17</div>
+                </td>
+                <td>
+                  <div class="cal-day-cell">18</div>
+                </td>
+                <!-- 19th: Cyan badge -->
+                <td>
+                  <div class="cal-day-cell badge-cyan" title="Admissions Closing">19</div>
+                </td>
+                <td>
+                  <div class="cal-day-cell">20</div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="cal-day-cell">21</div>
+                </td>
+                <td>
+                  <div class="cal-day-cell">22</div>
+                </td>
+                <!-- 23rd: Orange badge -->
+                <td>
+                  <div class="cal-day-cell badge-orange" title="Campus Operations Review">23</div>
+                </td>
+                <td>
+                  <div class="cal-day-cell">24</div>
+                </td>
+                <td>
+                  <div class="cal-day-cell">25</div>
+                </td>
+                <td>
+                  <div class="cal-day-cell">26</div>
+                </td>
+                <td>
+                  <div class="cal-day-cell">27</div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="cal-day-cell">28</div>
+                </td>
+                <td>
+                  <div class="cal-day-cell">29</div>
+                </td>
+                <td>
+                  <div class="cal-day-cell">30</div>
+                </td>
+                <td style="color: #cbd5e1;">1</td>
+                <td style="color: #cbd5e1;">2</td>
+                <td style="color: #cbd5e1;">3</td>
+                <td style="color: #cbd5e1;">4</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Admin Profile Summary Card (Matching reference) -->
+        <section class="profile-summary-card">
+          <div class="profile-card-header">
+            <div class="profile-card-left">
+              <img src="admin-avatar.jpg" alt="Sophia Miller" class="profile-avatar-lg">
+              <div class="profile-card-title">
+                <h3>Sophia Miller</h3>
+                <p>Sr. UI Designer</p>
+              </div>
+            </div>
+            <button type="button" class="btn-more-dots" onclick="alert('Admin Profile Settings');">•••</button>
+          </div>
+
+          <!-- Quick Action Buttons: Phone, Email, Chat -->
+          <div class="profile-contact-icons">
+            <button type="button" class="contact-btn" title="Call Admin"
+              onclick="alert('Calling internal extension: +1 (555) 019-4421');">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                </path>
+              </svg>
+            </button>
+            <button type="button" class="contact-btn" title="Send Email"
+              onclick="alert('Composing email to sophia.miller@university.edu');">
+              <svg viewBox="0 0 24 24">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </button>
+            <button type="button" class="contact-btn" title="Chat"
+              onclick="alert('Opening Admin internal Slack / Chat channel.');">
+              <svg viewBox="0 0 24 24">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Metadata List -->
+          <div class="meta-details-list">
+            <div class="meta-row">
+              <span class="meta-label">College</span>
+              <span class="meta-val">Engineering College of Technology</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Joining Date</span>
+              <span class="meta-val">01/08/2018</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Status</span>
+              <span class="meta-val">Admin </span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal: Read more applications -->
+  <div class="modal-overlay" id="applicationsModal">
+    <div class="modal-box">
+      <h3>Priority Action Items — FoxHR</h3>
+      <p>Here are your pending tasks for today:</p>
+      <div
+        style="background: #f8fafc; border-radius: 14px; padding: 14px; margin-bottom: 18px; font-size: 13px; line-height: 1.6; color: #334155;">
+        <div><strong>1. 9 New Candidate Resumes:</strong> 4 ROR Developers, 3 React JS Developers, 2 UX Designers.</div>
+        <div><strong>2. Salary Bands Review:</strong> Engineering team hiring compensation bands need sign-off.</div>
+        <div><strong>3. Campus Onboarding:</strong> 18 new student lab assistants awaiting security badge verification.
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-modal-cancel" onclick="closeModal('applicationsModal');">Dismiss</button>
+        <button type="button" class="btn-modal-confirm"
+          onclick="alert('Tasks synchronized with recruitment board.'); closeModal('applicationsModal');">Acknowledge</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Profile detail -->
+  <div class="modal-overlay" id="profileDetailModal">
+    <div class="modal-box">
+      <h3>Administrator Profile — Sophia Miller</h3>
+      <p>Authorized Executive Administrator • Employee ID: <strong>ADM-9942</strong></p>
+      <div
+        style="background: #f8fafc; border-radius: 14px; padding: 14px; margin-bottom: 18px; font-size: 13px; line-height: 1.6; color: #334155;">
+        <div><strong>Role:</strong> Sr. UI Designer / Operations Lead</div>
+        <div><strong>System Clearance:</strong> Level 4 Full Institutional Access</div>
+        <div><strong>Email:</strong> sophia.miller@university.edu</div>
+        <div><strong>Current Status:</strong> Active & Authenticated</div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-modal-cancel" onclick="closeModal('profileDetailModal');">Close</button>
+        <button type="button" class="btn-modal-confirm" onclick="logoutAdmin();">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('active');
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('active');
+    }
+
+    // College Progress Graph Interactive Helper
+    function updateGraphHover(month, xCoord, purpleVal, blueVal, greenVal) {
+      const cursorLine = document.getElementById('graphCursorLine');
+      const tooltipMonth = document.getElementById('tooltipMonth');
+      const tooltipPurple = document.getElementById('tooltipPurple');
+      const tooltipBlue = document.getElementById('tooltipBlue');
+      const tooltipGreen = document.getElementById('tooltipGreen');
+
+      if (cursorLine) {
+        cursorLine.setAttribute('x1', xCoord);
+        cursorLine.setAttribute('x2', xCoord);
+      }
+      if (tooltipMonth) tooltipMonth.textContent = month + ' 2026';
+      if (tooltipPurple) tooltipPurple.textContent = purpleVal + ' Academics';
+      if (tooltipBlue) tooltipBlue.textContent = blueVal + ' Enrollment';
+      if (tooltipGreen) tooltipGreen.textContent = greenVal + ' Placements';
+    }
+
+    let activeMetric = 'all';
+    function toggleMetric(metric) {
+      const purpleStroke = document.getElementById('strokePurple');
+      const purpleArea = document.getElementById('pathPurpleArea');
+      const blueStroke = document.getElementById('strokeBlue');
+      const blueArea = document.getElementById('pathBlueArea');
+      const greenStroke = document.getElementById('strokeGreen');
+      const greenArea = document.getElementById('pathGreenArea');
+
+      const legendPurple = document.getElementById('legend-purple');
+      const legendBlue = document.getElementById('legend-blue');
+      const legendGreen = document.getElementById('legend-green');
+
+      if (activeMetric === metric) {
+        activeMetric = 'all';
+        [purpleStroke, purpleArea, blueStroke, blueArea, greenStroke, greenArea].forEach(el => {
+          if (el) el.style.opacity = '1';
+        });
+        [legendPurple, legendBlue, legendGreen].forEach(el => {
+          if (el) el.classList.remove('dimmed');
+        });
+      } else {
+        activeMetric = metric;
+        if (purpleStroke) purpleStroke.style.opacity = metric === 'purple' ? '1' : '0.2';
+        if (purpleArea) purpleArea.style.opacity = metric === 'purple' ? '1' : '0.1';
+        if (blueStroke) blueStroke.style.opacity = metric === 'blue' ? '1' : '0.2';
+        if (blueArea) blueArea.style.opacity = metric === 'blue' ? '1' : '0.1';
+        if (greenStroke) greenStroke.style.opacity = metric === 'green' ? '1' : '0.2';
+        if (greenArea) greenArea.style.opacity = metric === 'green' ? '1' : '0.1';
+
+        if (legendPurple) legendPurple.classList.toggle('dimmed', metric !== 'purple');
+        if (legendBlue) legendBlue.classList.toggle('dimmed', metric !== 'blue');
+        if (legendGreen) legendGreen.classList.toggle('dimmed', metric !== 'green');
+      }
+    }
+
+    // Connect dataset admin details & college telemetry
+    document.addEventListener('DOMContentLoaded', async () => {
+      let adm = window.CollegeData ? window.CollegeData.getCurrentAdmin() : null;
+      if (!adm) {
+        const stored = sessionStorage.getItem('activeAdminData') || localStorage.getItem('activeAdminData');
+        if (stored) {
+          try { adm = JSON.parse(stored); } catch (e) { }
+        }
+      }
+
+      if (adm) {
+        const name = adm.name || sessionStorage.getItem('adminUserName') || 'Administrator';
+        const role = adm.designation || adm.role || 'Executive Leadership';
+        const email = adm.email || adm.email_id || sessionStorage.getItem('adminUserEmail') || 'principal@college.edu';
+        const adminId = adm.admin_id || 'ADM001';
+
+        // Header User Name
+        const un = document.querySelector('.header-user-name');
+        if (un) un.textContent = name;
+
+        // Hero Greeting
+        const hg = document.querySelector('.hero-greeting');
+        if (hg) hg.textContent = `Hello ${name.split(' ')[0]}!`;
+
+        // Right Profile Card
+        const cardTitleH3 = document.querySelector('.profile-card-title h3');
+        if (cardTitleH3) cardTitleH3.textContent = name;
+        const cardTitleP = document.querySelector('.profile-card-title p');
+        if (cardTitleP) cardTitleP.textContent = role;
+
+        // Profile Modal
+        const modalTitle = document.querySelector('#profileDetailModal h3');
+        if (modalTitle) modalTitle.textContent = `Administrator Profile — ${name}`;
+        const modalEmpId = document.querySelector('#profileDetailModal p strong');
+        if (modalEmpId) modalEmpId.textContent = adminId;
+        const modalBoxDivs = document.querySelectorAll('#profileDetailModal .modal-box div div');
+        if (modalBoxDivs.length >= 4) {
+          modalBoxDivs[0].innerHTML = `<strong>Role:</strong> ${role}`;
+          modalBoxDivs[2].innerHTML = `<strong>Email:</strong> ${email}`;
+        }
+      }
+
+      // College Overview Binding
+      try {
+        let overview = null;
+        if (window.CollegeData) {
+          overview = await window.CollegeData.getOverview();
+        }
+        if (!overview) {
+          const res = await fetch('/api/overview');
+          if (res.ok) {
+            const json = await res.json();
+            if (json.success) overview = json.data;
+          }
+        }
+
+        if (overview) {
+          // College name in meta
+          const collegeMeta = document.querySelector('.meta-details-list .meta-row:nth-child(1) .meta-val');
+          if (collegeMeta) {
+            collegeMeta.textContent = overview.college_name || 'Sri Krishna Institute of Technology and Management';
+          }
+
+          // Hero description overview telemetry
+          const hd = document.querySelector('.hero-description');
+          if (hd && overview.total_students && overview.total_faculty) {
+            hd.innerHTML = `
+              Institutional Telemetry: <strong>${overview.total_students}</strong> Enrolled Students across <strong>${overview.total_departments || 10}</strong> Departments.<br>
+              <strong>${overview.total_faculty}</strong> Active Faculty Members • Academic Year ${overview.academic_year || '2025-2026'}.<br>
+              Affiliation: ${overview.affiliated_university || 'Anna University'} (NAAC ${overview.accreditation?.naac_grade || 'A++'})
+            `;
+          }
+        }
+      } catch (e) {
+        console.warn('Overview telemetry binding note:', e);
+      }
+    });
+  </script>
+</body>
+
+</html>

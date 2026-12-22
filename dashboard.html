@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chaart — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <script src="college-data.js"></script>
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f3f4fa;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      padding: 16px;
+      gap: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ========================================================
+       SIDEBAR
+       ======================================================== */
+    aside.sidebar {
+      width: 250px;
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 28px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.02);
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #0f172a;
+      margin-bottom: 28px;
+    }
+
+    .brand-icon {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 22px;
+    }
+
+    .brand-bar {
+      width: 4px;
+      border-radius: 2px;
+    }
+
+    .bar-1 {
+      height: 14px;
+      background: #fb7152;
+    }
+
+    .bar-2 {
+      height: 20px;
+      background: #fbbf24;
+    }
+
+    .bar-3 {
+      height: 16px;
+      background: #38b2ac;
+    }
+
+    .brand-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #1e293b;
+    }
+
+    /* User Profile */
+    .profile-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      width: 80px;
+      height: 80px;
+      margin-bottom: 8px;
+    }
+
+    .user-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      border: 3px solid #f8fafc;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #10b981;
+      margin-bottom: 4px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background: #10b981;
+      border-radius: 50%;
+    }
+
+    .user-name {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+      margin-bottom: 2px;
+    }
+
+    .user-email {
+      font-size: 12.5px;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    /* Nav Links */
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 2;
+    }
+
+    .nav-item a {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      color: #64748b;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .nav-item a:hover {
+      color: #0f172a;
+      background: #f8fafc;
+    }
+
+    .nav-item.active a {
+      background: #efeefd;
+      color: #6d28d9;
+      font-weight: 700;
+    }
+
+    .nav-item svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2.2;
+      stroke: currentColor;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .nav-item.active svg {
+      fill: currentColor;
+      stroke: none;
+    }
+
+    /* Sidebar Decorative Wave */
+    .sidebar-wave {
+      position: absolute;
+      bottom: -10px;
+      left: -10px;
+      width: 130px;
+      height: 120px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.55;
+    }
+
+    /* Back Link */
+    .logout-box {
+      margin-top: auto;
+      padding-top: 20px;
+      z-index: 2;
+    }
+
+    .btn-logout {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #94a3b8;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s ease;
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .btn-logout:hover {
+      color: #ef4444;
+      background: #fef2f2;
+    }
+
+    /* ========================================================
+       MAIN DASHBOARD CONTENT
+       ======================================================== */
+    main.main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      padding: 12px 10px;
+      min-width: 0;
+    }
+
+    /* Header Bar */
+    .dashboard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .welcome-header h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .welcome-header p {
+      font-size: 14px;
+      color: #94a3b8;
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-search {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #0f172a;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    }
+
+    .btn-search:hover {
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+    }
+
+    .btn-search svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+    }
+
+    .btn-add-project {
+      background: #1e2433;
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(30, 36, 51, 0.18);
+      transition: all 0.2s ease;
+    }
+
+    .btn-add-project:hover {
+      background: #0f172a;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(30, 36, 51, 0.25);
+    }
+
+    .btn-add-project svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    /* 3 Project Cards Grid */
+    .project-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      border-radius: 24px;
+      padding: 24px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 200px;
+      position: relative;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-purple {
+      background: #8155ec;
+    }
+
+    .card-teal {
+      background: #47b9b9;
+    }
+
+    .card-coral {
+      background: #fb7152;
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .avatar-stack {
+      display: flex;
+      align-items: center;
+    }
+
+    .avatar-count {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #111827;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      z-index: 3;
+    }
+
+    .stack-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      margin-left: -8px;
+      object-fit: cover;
+      background: #e2e8f0;
+    }
+
+    .btn-card-menu {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 20px;
+      cursor: pointer;
+      line-height: 1;
+      opacity: 0.85;
+      padding: 4px;
+      transition: opacity 0.2s;
+    }
+
+    .btn-card-menu:hover {
+      opacity: 1;
+    }
+
+    .project-card-title {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      margin: 18px 0 14px;
+    }
+
+    .card-progress-meta {
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0.9;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.28);
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: #ffffff;
+      border-radius: 9999px;
+    }
+
+    /* Middle Row Grid (Tasks for today & Statistics) */
+    .dashboard-middle-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+
+    .see-all-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: #94a3b8;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .see-all-link:hover {
+      color: #0f172a;
+    }
+
+    /* Tasks List */
+    .tasks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .task-item-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+
+    .task-item-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .task-left-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .task-color-bar {
+      width: 5px;
+      height: 38px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .bar-coral {
+      background: #fb7152;
+    }
+
+    .bar-purple {
+      background: #8155ec;
+    }
+
+    .bar-teal {
+      background: #47b9b9;
+    }
+
+    .task-text-group h4 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+      margin-bottom: 3px;
+    }
+
+    .task-text-group p {
+      font-size: 13px;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .task-checkbox-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      padding: 0;
+    }
+
+    .task-checkbox-btn.checked {
+      background: #6d28d9;
+      border-color: #6d28d9;
+      color: #ffffff;
+    }
+
+    .task-checkbox-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: #ffffff;
+      stroke-width: 3;
+      fill: none;
+    }
+
+    /* Statistics Column */
+    .stats-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stats-cards-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 16px 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 94px;
+    }
+
+    .stat-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-number {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-top-row svg {
+      width: 18px;
+      height: 18px;
+      stroke: #94a3b8;
+      stroke-width: 2;
+      fill: none;
+    }
+
+    .stat-badge-star {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #1e1b4b;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #94a3b8;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    /* Projects Section */
+    .projects-section {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* CGPA Graph Card */
+    .cgpa-graph-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 18px 20px 14px 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cgpa-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .cgpa-card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+
+    .cgpa-card-subtitle {
+      font-size: 11.5px;
+      color: #94a3b8;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .cgpa-current-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 4px 10px;
+    }
+
+    .cgpa-badge-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .cgpa-badge-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: #8155ec;
+    }
+
+    .cgpa-badge-trend {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #10b981;
+      background: #ecfdf5;
+      padding: 2px 5px;
+      border-radius: 6px;
+    }
+
+    .cgpa-chart-wrapper {
+      width: 100%;
+      position: relative;
+    }
+
+    .cgpa-chart-svg {
+      width: 100%;
+      height: 130px;
+      display: block;
+    }
+
+    .chart-point {
+      cursor: pointer;
+    }
+
+    .chart-point circle {
+      transition: all 0.2s ease;
+    }
+
+    .chart-point:hover circle:first-child {
+      r: 6px;
+      stroke-width: 3px;
+    }
+
+    /* ========================================================
+       CALENDAR & SCHEDULE (RIGHT COLUMN)
+       ======================================================== */
+    aside.calendar-panel {
+      width: 310px;
+      background: #f7f8fd;
+      border-radius: 28px;
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      flex-shrink: 0;
+    }
+
+    .calendar-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .calendar-head-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+
+    .btn-bell {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #efeefd;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7c3aed;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-bell:hover {
+      transform: scale(1.05);
+    }
+
+    .btn-bell svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+    }
+
+    .bell-dot {
+      position: absolute;
+      top: 10px;
+      right: 11px;
+      width: 6px;
+      height: 6px;
+      background: #7c3aed;
+      border-radius: 50%;
+    }
+
+    /* Date Navigator */
+    .date-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #0f172a;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .date-arrows {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-arrow-icon {
+      background: none;
+      border: none;
+      color: #64748b;
+      cursor: pointer;
+      font-size: 16px;
+      padding: 2px 4px;
+      line-height: 1;
+      transition: color 0.2s;
+    }
+
+    .btn-arrow-icon:hover {
+      color: #0f172a;
+    }
+
+    .date-more-dots {
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+
+    /* Schedule Items */
+    .schedule-day-group {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .group-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #64748b;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .schedule-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.2s ease;
+      cursor: pointer;
+    }
+
+    .schedule-item:hover {
+      transform: translateX(3px);
+    }
+
+    .sched-time {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f172a;
+      width: 48px;
+      flex-shrink: 0;
+    }
+
+    .sched-stripe {
+      width: 3.5px;
+      height: 34px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .sched-stripe.teal {
+      background: #38b2ac;
+    }
+
+    .sched-stripe.orange {
+      background: #fb7152;
+    }
+
+    .sched-stripe.purple {
+      background: #8155ec;
+    }
+
+    .sched-stripe.green {
+      background: #10b981;
+    }
+
+    .sched-stripe.blue {
+      background: #3b82f6;
+    }
+
+    .sched-details {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sched-cat {
+      font-size: 12px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .sched-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+
+    /* Responsive */
+    @media (max-width: 1280px) {
+      aside.calendar-panel {
+        width: 270px;
+      }
+
+      .project-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      body {
+        flex-direction: column;
+      }
+
+      aside.sidebar {
+        width: 100%;
+        margin: 0;
+      }
+
+      aside.calendar-panel {
+        width: 100%;
+      }
+
+      .dashboard-middle-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div>
+      <!-- Brand Logo -->
+      <a href="dashboard.html" class="brand-logo-wrap">
+        <div class="brand-icon">
+          <div class="brand-bar bar-1"></div>
+          <div class="brand-bar bar-2"></div>
+          <div class="brand-bar bar-3"></div>
+        </div>
+        <span class="brand-name">Student Portal</span>
+      </a>
+
+      <!-- User Profile -->
+      <div class="profile-card">
+        <div class="avatar-wrapper">
+          <img src="kishor-avatar.jpg" alt="Kishor K" class="user-avatar">
+        </div>
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          Online
+        </div>
+        <h3 class="user-name">Kishor K</h3>
+        <p class="user-email">kishor.k@gmail.com</p>
+      </div>
+
+      <!-- Navigation Links -->
+      <ul class="nav-list">
+        <li class="nav-item active">
+          <a href="dashboard.html">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z" />
+            </svg>
+            Dashboard
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="ai-agent.html">
+            <svg viewBox="0 0 24 24">
+              <path d="M18 20V10M12 20V4M6 20v-6" />
+            </svg>
+            AI Agent
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="ai-certification.html">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="6"></circle>
+              <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path>
+            </svg>
+            AI Certification Hub
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="timetable.html">
+            <svg viewBox="0 0 24 24">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line>
+              <line x1="3" y1="12" x2="3.01" y2="12"></line>
+              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+            Time Table
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="community.html">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            Campus community
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="profile.html">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            Profile
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Decorative Corner Wave -->
+    <svg class="sidebar-wave" viewBox="0 0 100 100" fill="none">
+      <path d="M0 60 C30 40, 60 70, 100 30 L100 100 L0 100 Z" fill="#47b9b9" opacity="0.35" />
+      <path d="M0 80 C40 60, 70 90, 100 60 L100 100 L0 100 Z" fill="#38b2ac" opacity="0.45" />
+    </svg>
+
+    <!-- Logout / Back to Website Link -->
+    <div class="logout-box">
+      <a href="login.html" class="btn-logout" title="Sign out to Login page">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+        Sign Out
+      </a>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="main-content">
+    <!-- Header -->
+    <header class="dashboard-header">
+      <div class="welcome-header">
+        <h1>Hello, Kishor <span>👋</span></h1>
+        <p>Today is Monday, 20 October 2026</p>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn-search" aria-label="Search">
+          <svg viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button type="button" class="btn-add-project" onclick="alert('Add New Project Modal');">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="16"></line>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+          Add New Project
+        </button>
+      </div>
+    </header>
+
+    <!-- My Projects Section -->
+    <section class="projects-section">
+      <div class="section-head">
+        <h3 class="section-title">My Projects</h3>
+      </div>
+
+      <div class="project-cards-grid">
+        <!-- Card 1: Web Development -->
+        <div class="project-card card-purple">
+          <div class="card-top-row">
+            <div class="avatar-stack">
+              <span class="avatar-count">+7</span>
+              <img src="kishor-avatar.jpg" alt="Member" class="stack-avatar">
+              <img src="ezgif-frame-001.jpg" alt="Member" class="stack-avatar">
+            </div>
+            <button type="button" class="btn-card-menu" aria-label="Project menu">⋮</button>
+          </div>
+          <div>
+            <h2 class="project-card-title">Web<br>Development</h2>
+            <p class="card-progress-meta">10 tasks • 60%</p>
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" style="width: 60%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Mobile App Design -->
+        <div class="project-card card-teal">
+          <div class="card-top-row">
+            <div class="avatar-stack">
+              <span class="avatar-count">+9</span>
+              <img src="kishor-avatar.jpg" alt="Member" class="stack-avatar">
+              <img src="ezgif-frame-001.jpg" alt="Member" class="stack-avatar">
+            </div>
+            <button type="button" class="btn-card-menu" aria-label="Project menu">⋮</button>
+          </div>
+          <div>
+            <h2 class="project-card-title">Mobile App<br>Design</h2>
+            <p class="card-progress-meta">12 tasks • 40%</p>
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" style="width: 40%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Facebook Brand UI Kit -->
+        <div class="project-card card-coral">
+          <div class="card-top-row">
+            <div class="avatar-stack">
+              <span class="avatar-count">+3</span>
+              <img src="kishor-avatar.jpg" alt="Member" class="stack-avatar">
+              <img src="ezgif-frame-001.jpg" alt="Member" class="stack-avatar">
+            </div>
+            <button type="button" class="btn-card-menu" aria-label="Project menu">⋮</button>
+          </div>
+          <div>
+            <h2 class="project-card-title">Facebook<br>Brand UI Kit</h2>
+            <p class="card-progress-meta">24 tasks • 22%</p>
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" style="width: 22%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Middle Row Grid (Tasks for today & Statistics) -->
+    <div class="dashboard-middle-grid">
+      <!-- Tasks for today -->
+      <section class="tasks-today-col">
+        <div class="section-head">
+          <h3 class="section-title">Tasks for today</h3>
+          <a href="#" class="see-all-link">See all &gt;</a>
+        </div>
+
+        <div class="tasks-list">
+          <!-- Task 1 -->
+          <div class="task-item-card" onclick="toggleTask(this)">
+            <div class="task-left-info">
+              <div class="task-color-bar bar-coral"></div>
+              <div class="task-text-group">
+                <h4>Mobile App</h4>
+                <p>Prepare Figma file</p>
+              </div>
+            </div>
+            <button type="button" class="task-checkbox-btn" aria-label="Toggle task">
+              <svg viewBox="0 0 24 24">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Task 2 -->
+          <div class="task-item-card" onclick="toggleTask(this)">
+            <div class="task-left-info">
+              <div class="task-color-bar bar-purple"></div>
+              <div class="task-text-group">
+                <h4>UX Wireframes</h4>
+                <p>Design UI wireframes</p>
+              </div>
+            </div>
+            <button type="button" class="task-checkbox-btn" aria-label="Toggle task">
+              <svg viewBox="0 0 24 24">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Task 3 -->
+          <div class="task-item-card" onclick="toggleTask(this)">
+            <div class="task-left-info">
+              <div class="task-color-bar bar-teal"></div>
+              <div class="task-text-group">
+                <h4>Mobile App</h4>
+                <p>Research</p>
+              </div>
+            </div>
+            <button type="button" class="task-checkbox-btn checked" aria-label="Toggle task">
+              <svg viewBox="0 0 24 24">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Statistics & Pro Plan -->
+      <section class="stats-col">
+        <div class="section-head">
+          <h3 class="section-title">Statistics</h3>
+        </div>
+
+        <!-- 3 Stat Cards Row -->
+        <div class="stats-cards-row">
+          <!-- Stat 1: Attendance Percentage -->
+          <div class="stat-box">
+            <div class="stat-top-row">
+              <span class="stat-number">92%</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <polyline points="16 11 18 13 22 9"></polyline>
+              </svg>
+            </div>
+            <p class="stat-label">Attendance</p>
+          </div>
+
+          <!-- Stat 2: CGPA -->
+          <div class="stat-box">
+            <div class="stat-top-row">
+              <span class="stat-number">8.84</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8155ec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </div>
+            <p class="stat-label">CGPA</p>
+          </div>
+
+          <!-- Stat 3: Login Streak -->
+          <div class="stat-box">
+            <div class="stat-top-row">
+              <span class="stat-number">14 <small style="font-size: 13px; font-weight: 700; color: #64748b;">Days</small></span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fb7152" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 3z"></path>
+              </svg>
+            </div>
+            <p class="stat-label">Login Streak</p>
+          </div>
+        </div>
+
+        <!-- CGPA Graph Card -->
+        <div class="cgpa-graph-card">
+          <div class="cgpa-card-header">
+            <div>
+              <h4 class="cgpa-card-title">CGPA Progress</h4>
+              <p class="cgpa-card-subtitle">Semesters 1 – 6 trend</p>
+            </div>
+            <div class="cgpa-current-badge">
+              <span class="cgpa-badge-label">Current:</span>
+              <span class="cgpa-badge-val">8.84</span>
+              <span class="cgpa-badge-trend">
+                <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="18 15 12 9 6 15"></polyline>
+                </svg>
+                +0.08
+              </span>
+            </div>
+          </div>
+
+          <div class="cgpa-chart-wrapper">
+            <svg class="cgpa-chart-svg" viewBox="0 0 380 135" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="cgpaGradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#8155ec" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#8155ec" stop-opacity="0.0" />
+                </linearGradient>
+                <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#8155ec" flood-opacity="0.25" />
+                </filter>
+              </defs>
+
+              <!-- Gridlines -->
+              <line x1="36" y1="20" x2="365" y2="20" stroke="#f1f5f9" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="36" y1="52" x2="365" y2="52" stroke="#f1f5f9" stroke-width="1" stroke-dasharray="3 3" />
+              <line x1="36" y1="84" x2="365" y2="84" stroke="#f1f5f9" stroke-width="1" stroke-dasharray="3 3" />
+
+              <!-- Y Axis Labels -->
+              <text x="30" y="24" text-anchor="end" fill="#94a3b8" font-size="10" font-weight="600" font-family="'Plus Jakarta Sans', sans-serif">9.0</text>
+              <text x="30" y="56" text-anchor="end" fill="#94a3b8" font-size="10" font-weight="600" font-family="'Plus Jakarta Sans', sans-serif">8.5</text>
+              <text x="30" y="88" text-anchor="end" fill="#94a3b8" font-size="10" font-weight="600" font-family="'Plus Jakarta Sans', sans-serif">8.0</text>
+
+              <!-- Gradient Area Fill -->
+              <path d="M 48 78 
+                       C 78 74, 85 66, 109 63 
+                       C 133 60, 146 54, 170 52 
+                       C 194 50, 207 43, 231 40 
+                       C 255 38, 268 36, 291 34 
+                       C 314 33, 329 28, 352 26 
+                       L 352 105 L 48 105 Z" 
+                    fill="url(#cgpaGradient)" />
+
+              <!-- Curved Line Stroke -->
+              <path d="M 48 78 
+                       C 78 74, 85 66, 109 63 
+                       C 133 60, 146 54, 170 52 
+                       C 194 50, 207 43, 231 40 
+                       C 255 38, 268 36, 291 34 
+                       C 314 33, 329 28, 352 26" 
+                    fill="none" stroke="#8155ec" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" />
+
+              <!-- Data Dots & Values -->
+              <!-- Sem 1: 8.12 -->
+              <g class="chart-point" data-tooltip="Sem 1: 8.12">
+                <circle cx="48" cy="78" r="4" fill="#ffffff" stroke="#8155ec" stroke-width="2.5" />
+                <text x="48" y="70" text-anchor="middle" fill="#64748b" font-size="9" font-weight="700" font-family="'Plus Jakarta Sans', sans-serif">8.12</text>
+              </g>
+              <!-- Sem 2: 8.35 -->
+              <g class="chart-point" data-tooltip="Sem 2: 8.35">
+                <circle cx="109" cy="63" r="4" fill="#ffffff" stroke="#8155ec" stroke-width="2.5" />
+                <text x="109" y="55" text-anchor="middle" fill="#64748b" font-size="9" font-weight="700" font-family="'Plus Jakarta Sans', sans-serif">8.35</text>
+              </g>
+              <!-- Sem 3: 8.50 -->
+              <g class="chart-point" data-tooltip="Sem 3: 8.50">
+                <circle cx="170" cy="52" r="4" fill="#ffffff" stroke="#8155ec" stroke-width="2.5" />
+                <text x="170" y="44" text-anchor="middle" fill="#64748b" font-size="9" font-weight="700" font-family="'Plus Jakarta Sans', sans-serif">8.50</text>
+              </g>
+              <!-- Sem 4: 8.68 -->
+              <g class="chart-point" data-tooltip="Sem 4: 8.68">
+                <circle cx="231" cy="40" r="4" fill="#ffffff" stroke="#8155ec" stroke-width="2.5" />
+                <text x="231" y="32" text-anchor="middle" fill="#64748b" font-size="9" font-weight="700" font-family="'Plus Jakarta Sans', sans-serif">8.68</text>
+              </g>
+              <!-- Sem 5: 8.76 -->
+              <g class="chart-point" data-tooltip="Sem 5: 8.76">
+                <circle cx="291" cy="34" r="4" fill="#ffffff" stroke="#8155ec" stroke-width="2.5" />
+                <text x="291" y="26" text-anchor="middle" fill="#64748b" font-size="9" font-weight="700" font-family="'Plus Jakarta Sans', sans-serif">8.76</text>
+              </g>
+              <!-- Sem 6: 8.84 (Current) -->
+              <g class="chart-point" data-tooltip="Sem 6: 8.84">
+                <circle cx="352" cy="26" r="8" fill="#8155ec" fill-opacity="0.18" />
+                <circle cx="352" cy="26" r="4.5" fill="#8155ec" stroke="#ffffff" stroke-width="2" />
+                <text x="352" y="16" text-anchor="middle" fill="#8155ec" font-size="10" font-weight="800" font-family="'Plus Jakarta Sans', sans-serif">8.84</text>
+              </g>
+
+              <!-- Semester X-Axis Labels -->
+              <text x="48" y="124" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-weight="600" font-family="'Plus Jakarta Sans', sans-serif">Sem 1</text>
+              <text x="109" y="124" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-weight="600" font-family="'Plus Jakarta Sans', sans-serif">Sem 2</text>
+              <text x="170" y="124" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-weight="600" font-family="'Plus Jakarta Sans', sans-serif">Sem 3</text>
+              <text x="231" y="124" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-weight="600" font-family="'Plus Jakarta Sans', sans-serif">Sem 4</text>
+              <text x="291" y="124" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-weight="600" font-family="'Plus Jakarta Sans', sans-serif">Sem 5</text>
+              <text x="352" y="124" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="800" font-family="'Plus Jakarta Sans', sans-serif">Sem 6</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ================= CALENDAR & SCHEDULE ================= -->
+  <aside class="calendar-panel">
+    <div class="calendar-head-row">
+      <h2 class="calendar-head-title">Calendar</h2>
+      <button type="button" class="btn-bell" aria-label="Notifications">
+        <svg viewBox="0 0 24 24">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+        <span class="bell-dot"></span>
+      </button>
+    </div>
+
+    <!-- Date Navigation -->
+    <div class="date-nav-bar">
+      <div class="date-arrows">
+        <button type="button" class="btn-arrow-icon" aria-label="Previous date">&lt;</button>
+        <span>Oct 20, 2026</span>
+        <button type="button" class="btn-arrow-icon" aria-label="Next date">&gt;</button>
+      </div>
+      <span class="date-more-dots">•••</span>
+    </div>
+
+    <!-- Schedule List -->
+    <div class="schedule-day-group">
+      <!-- Item 1 -->
+      <div class="schedule-item">
+        <span class="sched-time">10:00</span>
+        <div class="sched-stripe teal"></div>
+        <div class="sched-details">
+          <span class="sched-cat">Design</span>
+          <span class="sched-name">UI/UX Research</span>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="schedule-item">
+        <span class="sched-time">13:20</span>
+        <div class="sched-stripe orange"></div>
+        <div class="sched-details">
+          <span class="sched-cat">Design</span>
+          <span class="sched-name">Task Management</span>
+        </div>
+      </div>
+
+      <!-- Group Oct 21 -->
+      <div class="group-header-row">
+        <span>Oct 21, 2026</span>
+        <span class="date-more-dots">•••</span>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="schedule-item">
+        <span class="sched-time">10:00</span>
+        <div class="sched-stripe purple"></div>
+        <div class="sched-details">
+          <span class="sched-cat">UX Research</span>
+          <span class="sched-name">Sleep App</span>
+        </div>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="schedule-item">
+        <span class="sched-time">13:20</span>
+        <div class="sched-stripe orange"></div>
+        <div class="sched-details">
+          <span class="sched-cat">Design</span>
+          <span class="sched-name">Task Management</span>
+        </div>
+      </div>
+
+      <!-- Item 5 -->
+      <div class="schedule-item">
+        <span class="sched-time">10:00</span>
+        <div class="sched-stripe green"></div>
+        <div class="sched-details">
+          <span class="sched-cat">Dribbble Shot</span>
+          <span class="sched-name">Meet Up</span>
+        </div>
+      </div>
+
+      <!-- Group Oct 22 -->
+      <div class="group-header-row">
+        <span>Oct 22, 2026</span>
+        <span class="date-more-dots">•••</span>
+      </div>
+
+      <!-- Item 6 -->
+      <div class="schedule-item">
+        <span class="sched-time">10:00</span>
+        <div class="sched-stripe blue"></div>
+        <div class="sched-details">
+          <span class="sched-cat">Dribbble Shot</span>
+          <span class="sched-name">Meet Up</span>
+        </div>
+      </div>
+
+      <!-- Item 7 -->
+      <div class="schedule-item">
+        <span class="sched-time">11:00</span>
+        <div class="sched-stripe orange"></div>
+        <div class="sched-details">
+          <span class="sched-cat">Design</span>
+          <span class="sched-name">Mobile App</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    function toggleTask(card) {
+      const btn = card.querySelector('.task-checkbox-btn');
+      if (btn) {
+        btn.classList.toggle('checked');
+      }
+    }
+
+    // Connect dataset student details
+    document.addEventListener('DOMContentLoaded', () => {
+      let st = null;
+      if (window.CollegeData) {
+        st = window.CollegeData.getCurrentStudent();
+      }
+      if (!st) {
+        const stored = sessionStorage.getItem('activeStudentData') || localStorage.getItem('activeStudentData');
+        if (stored) {
+          try { st = JSON.parse(stored); } catch(e) {}
+        }
+      }
+      if (st) {
+        // Name and Welcome
+        if (st.name) {
+          const un = document.querySelector('.user-name');
+          if (un) un.textContent = st.name;
+          const wh = document.querySelector('.welcome-header h1');
+          if (wh) wh.innerHTML = `Hello, ${st.name.split(' ')[0]} <span>👋</span>`;
+        }
+        // Email
+        const email = st.email || st.email_id;
+        if (email) {
+          const ue = document.querySelector('.user-email');
+          if (ue) ue.textContent = email;
+        }
+        // Subtitle (Department & Year)
+        if (st.dept || st.year) {
+          const wp = document.querySelector('.welcome-header p');
+          if (wp) {
+            wp.textContent = `Enrolled in Dept. of ${st.dept || 'Engineering'} • ${st.year || 'Undergraduate'} • Fall Term 2026`;
+          }
+        }
+        // CGPA binding
+        if (st.cgpa) {
+          const cgpaFormatted = parseFloat(st.cgpa).toFixed(2);
+          // Stat card 2 (CGPA)
+          const statBoxes = document.querySelectorAll('.stats-cards-row .stat-box');
+          if (statBoxes.length >= 2) {
+            const numEl = statBoxes[1].querySelector('.stat-number');
+            if (numEl) numEl.textContent = cgpaFormatted;
+          }
+          // CGPA Current Badge
+          const badgeVal = document.querySelector('.cgpa-badge-val');
+          if (badgeVal) badgeVal.textContent = cgpaFormatted;
+          // SVG current dot label
+          const svgLastDot = document.querySelector('.cgpa-chart-svg .chart-point:last-child text');
+          if (svgLastDot) svgLastDot.textContent = cgpaFormatted;
+        }
+
+        // Dynamic Schedule rendering from student's timetable
+        const timetable = st.timetable || st.three_months_dept_timetable;
+        if (timetable) {
+          const monthKey = Object.keys(timetable)[0] || 'October 2025';
+          const monthData = timetable[monthKey];
+          if (monthData) {
+            const schedContainer = document.querySelector('.schedule-day-group');
+            if (schedContainer) {
+              const daysToShow = ['Monday', 'Tuesday', 'Wednesday'];
+              const stripeColors = ['teal', 'orange', 'purple', 'green', 'blue'];
+              let schedHtml = '';
+              let stripeIdx = 0;
+
+              daysToShow.forEach((dayName, idx) => {
+                const slots = monthData[dayName];
+                if (Array.isArray(slots) && slots.length > 0) {
+                  if (idx > 0) {
+                    schedHtml += `
+                      <div class="group-header-row">
+                        <span>${dayName} (Schedule)</span>
+                        <span class="date-more-dots">•••</span>
+                      </div>
+                    `;
+                  }
+                  slots.slice(0, 3).forEach(slot => {
+                    const stripe = stripeColors[stripeIdx % stripeColors.length];
+                    stripeIdx++;
+                    const timeDisplay = (slot.time || '10:00').split('-')[0].trim();
+                    schedHtml += `
+                      <div class="schedule-item">
+                        <span class="sched-time">${timeDisplay}</span>
+                        <div class="sched-stripe ${stripe}"></div>
+                        <div class="sched-details">
+                          <span class="sched-cat">${slot.type || 'Course'} • ${slot.room || 'Hall'}</span>
+                          <span class="sched-name">${slot.subject}</span>
+                        </div>
+                      </div>
+                    `;
+                  });
+                }
+              });
+
+              if (schedHtml) {
+                schedContainer.innerHTML = schedHtml;
+              }
+            }
+
+            // Also dynamically update projects cards based on student courses
+            const projectCards = document.querySelectorAll('.project-cards-grid .project-card');
+            const mondaySlots = monthData['Monday'] || [];
+            const tuesdaySlots = monthData['Tuesday'] || [];
+            const wedSlots = monthData['Wednesday'] || [];
+            const allSubjects = Array.from(new Set([...mondaySlots, ...tuesdaySlots, ...wedSlots].map(s => s.subject).filter(Boolean)));
+
+            if (allSubjects.length >= 3 && projectCards.length >= 3) {
+              allSubjects.slice(0, 3).forEach((subj, idx) => {
+                const titleEl = projectCards[idx].querySelector('.project-card-title');
+                if (titleEl) {
+                  const words = subj.split(' ');
+                  if (words.length > 2) {
+                    titleEl.innerHTML = `${words.slice(0, 2).join(' ')}<br>${words.slice(2).join(' ')}`;
+                  } else {
+                    titleEl.textContent = subj;
+                  }
+                }
+              });
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>

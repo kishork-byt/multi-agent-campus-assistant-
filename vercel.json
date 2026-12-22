@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "cleanUrls": true,
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "/login", "dest": "/login.html" },
+    { "src": "/dashboard", "dest": "/dashboard.html" },
+    { "src": "/profile", "dest": "/profile.html" },
+    { "src": "/timetable", "dest": "/timetable.html" },
+    { "src": "/ai-agent", "dest": "/ai-agent.html" },
+    { "src": "/ai-certification", "dest": "/ai-certification.html" },
+    { "src": "/ai-certification-hub", "dest": "/ai-certification.html" },
+    { "src": "/community", "dest": "/community.html" },
+    { "src": "/campus-community", "dest": "/community.html" },
+    { "src": "/staff", "dest": "/staff-dashboard.html" },
+    { "src": "/staff-dashboard", "dest": "/staff-dashboard.html" },
+    { "src": "/staff-reports", "dest": "/staff-reports.html" },
+    { "src": "/student-report", "dest": "/staff-reports.html" },
+    { "src": "/staff-community", "dest": "/staff-community.html" },
+    { "src": "/staff-timetable", "dest": "/staff-timetable.html" },
+    { "src": "/staff-profile", "dest": "/staff-profile.html" },
+    { "src": "/staff-ai-agent", "dest": "/staff-ai-agent.html" },
+    { "src": "/admin", "dest": "/admin-dashboard.html" },
+    { "src": "/admin-dashboard", "dest": "/admin-dashboard.html" },
+    { "src": "/admin-ai-agent", "dest": "/admin-ai-agent.html" },
+    { "src": "/admin-student-reports", "dest": "/admin-student-reports.html" },
+    { "src": "/admin-staff-reports", "dest": "/admin-staff-reports.html" },
+    { "src": "/admin-community", "dest": "/admin-community.html" },
+    { "src": "/admin-community-access", "dest": "/admin-community-access.html" },
+    { "src": "/maintain-community-access", "dest": "/admin-community-access.html" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
+}

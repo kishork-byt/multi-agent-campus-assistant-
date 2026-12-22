@@ -1,0 +1,2283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Reports — FoxHR Admin Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <script src="college-data.js"></script>
+  <style>
+    /* ========================================================
+       REFERENCE IMAGE DESIGN SYSTEM: MODERN LIGHT PALETTE WITH
+       SIGNATURE NEON LIME (#d2f837) & SOFT PERIWINKLE ACCENTS
+       ======================================================== */
+    :root {
+      --ref-lime: #d2f837;
+      --ref-lime-hover: #c4eb28;
+      --ref-lime-pastel: #effcd2;
+      --ref-lime-text: #365314;
+      --ref-periwinkle: #6366f1;
+      --ref-periwinkle-light: #818cf8;
+      --ref-periwinkle-tint: #eef2ff;
+      --ref-periwinkle-text: #3730a3;
+      --ref-bg-page: #f4f6fa;
+      --ref-card-bg: #ffffff;
+      --ref-card-border: #f0f2f6;
+      --ref-border-input: #e2e8f0;
+      --ref-text-title: #111827;
+      --ref-text-body: #374151;
+      --ref-text-muted: #64748b;
+      --ref-text-subtle: #94a3b8;
+      --ref-radius-card: 24px;
+      --ref-radius-pill: 9999px;
+      --ref-shadow-card: 0 4px 20px rgba(0, 0, 0, 0.025);
+      --ref-shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.06);
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--ref-bg-page);
+      color: var(--ref-text-title);
+      min-height: 100vh;
+      display: flex;
+      padding: 18px;
+      gap: 18px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ========================================================
+       DARK SLEEK SIDEBAR WITH VIBRANT LIME ACCENTS
+       ======================================================== */
+    aside.sidebar {
+      width: 250px;
+      background: #181920;
+      border-radius: 28px;
+      padding: 28px 20px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      flex-shrink: 0;
+      color: #ffffff;
+      z-index: 10;
+    }
+
+    /* Brand Header */
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #ffffff;
+      margin-bottom: 34px;
+      padding-left: 6px;
+    }
+
+    .brand-fox-icon {
+      width: 32px;
+      height: 32px;
+      background: #ffffff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
+    }
+
+    .brand-fox-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    /* Nav List */
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 2;
+    }
+
+    .nav-item a {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      color: #8c8ea0;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .nav-item a:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Active link with Reference Lime highlight */
+    .nav-item.active a {
+      color: #111827;
+      background: var(--ref-lime);
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(210, 248, 55, 0.35);
+    }
+
+    .nav-item.active a::before {
+      display: none;
+    }
+
+    .nav-item svg {
+      width: 19px;
+      height: 19px;
+      stroke-width: 2.2;
+      stroke: currentColor;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .nav-item.active svg {
+      stroke: #111827;
+    }
+
+    /* Logout in Sidebar */
+    .sidebar-logout-item {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .sidebar-logout-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      color: #ef4444;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .sidebar-logout-link:hover {
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    /* Bottom Promo Banner */
+    .sidebar-bottom-promo {
+      margin-top: auto;
+      margin-left: -20px;
+      margin-right: -20px;
+      padding: 18px 20px 0;
+      position: relative;
+      background: #181920;
+      z-index: 2;
+    }
+
+    .promo-text-wrap {
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+
+    .promo-headline {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.35;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .promo-headline:hover {
+      color: var(--ref-lime);
+    }
+
+    .promo-arrow-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--ref-lime);
+      color: #111827;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      margin-left: 6px;
+    }
+
+    .promo-illustration-box {
+      width: 100%;
+      height: 110px;
+      overflow: hidden;
+      border-radius: 20px 20px 0 0;
+      position: relative;
+    }
+
+    .promo-illustration-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: bottom;
+      display: block;
+      filter: saturate(1.1);
+    }
+
+    /* ========================================================
+       MAIN REPORTS CONTENT AREA
+       ======================================================== */
+    main.main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 4px 8px;
+      min-width: 0;
+    }
+
+    /* Top Header Bar */
+    .dashboard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 4px;
+    }
+
+    .header-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .header-page-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--ref-text-title);
+      letter-spacing: -0.02em;
+    }
+
+    .header-page-subtitle {
+      font-size: 13.5px;
+      color: var(--ref-text-muted);
+      font-weight: 500;
+    }
+
+    .header-right-tools {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-header-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: var(--ref-radius-pill);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      font-family: inherit;
+    }
+
+    .btn-export-outline {
+      background: #ffffff;
+      color: var(--ref-text-body);
+      border: 1px solid var(--ref-border-input);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .btn-export-outline:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+    }
+
+    /* Primary Action styled in Reference Lime */
+    .btn-primary-orange,
+    .btn-primary-lime {
+      background: var(--ref-lime);
+      color: #111827;
+      border: 1px solid #c2eb28;
+      box-shadow: 0 4px 14px rgba(210, 248, 55, 0.35);
+    }
+
+    .btn-primary-orange:hover,
+    .btn-primary-lime:hover {
+      background: var(--ref-lime-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(210, 248, 55, 0.45);
+    }
+
+    .header-user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      padding: 4px 10px 4px 12px;
+      border-radius: var(--ref-radius-pill);
+      background: #ffffff;
+      border: 1px solid var(--ref-border-input);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+      transition: background 0.2s;
+    }
+
+    .header-user-profile:hover {
+      background: #f8fafc;
+    }
+
+    .header-user-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ref-text-title);
+    }
+
+    .header-avatar-wrap {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      position: relative;
+    }
+
+    .header-avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    /* ========================================================
+       TOP KPI METRICS SUMMARY CARDS (REFERENCE THEME)
+       ======================================================== */
+    .metrics-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .kpi-card {
+      background: #ffffff;
+      border-radius: var(--ref-radius-card);
+      padding: 22px 24px;
+      border: 1px solid var(--ref-card-border);
+      box-shadow: var(--ref-shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--ref-shadow-hover);
+    }
+
+    /* FIRST CARD: THE HERO BRIGHT LIME CARD FROM REFERENCE */
+    .kpi-card.kpi-card-featured {
+      background: var(--ref-lime);
+      border-color: #c2eb28;
+      box-shadow: 0 6px 24px rgba(210, 248, 55, 0.28);
+    }
+
+    .kpi-card.kpi-card-featured .kpi-title {
+      color: rgba(17, 24, 39, 0.7);
+    }
+
+    .kpi-card.kpi-card-featured .kpi-val {
+      color: #111827;
+    }
+
+    .kpi-card.kpi-card-featured .kpi-footer {
+      color: rgba(17, 24, 39, 0.7);
+    }
+
+    .kpi-card.kpi-card-featured .kpi-dots-btn {
+      color: rgba(17, 24, 39, 0.6);
+    }
+
+    .kpi-card.kpi-card-featured .trend-pill-white {
+      background: #ffffff;
+      color: #111827;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .kpi-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ref-text-muted);
+      letter-spacing: -0.01em;
+    }
+
+    .kpi-dots-btn {
+      font-size: 18px;
+      font-weight: 800;
+      color: #94a3b8;
+      line-height: 1;
+      cursor: pointer;
+      user-select: none;
+      letter-spacing: 2px;
+      transition: color 0.2s;
+    }
+
+    .kpi-dots-btn:hover {
+      color: #0f172a;
+    }
+
+    .kpi-val {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--ref-text-title);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .kpi-footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ref-text-muted);
+    }
+
+    /* Trend Badges */
+    .kpi-trend-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 9px;
+      border-radius: var(--ref-radius-pill);
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .trend-up {
+      background: var(--ref-lime-pastel);
+      color: var(--ref-lime-text);
+      border: 1px solid rgba(132, 204, 22, 0.25);
+    }
+
+    .trend-warning {
+      background: #fef2f2;
+      color: #ef4444;
+      border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+
+    /* ========================================================
+       CHARTS ROW: PROGRESSION & ATTENDANCE BENCHMARKS
+       ======================================================== */
+    .charts-grid-row {
+      display: grid;
+      grid-template-columns: 1.6fr 1.2fr;
+      gap: 20px;
+    }
+
+    .chart-card {
+      background: #ffffff;
+      border-radius: var(--ref-radius-card);
+      padding: 24px 26px;
+      border: 1px solid var(--ref-card-border);
+      box-shadow: var(--ref-shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card-top-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-heading-group h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ref-text-title);
+      letter-spacing: -0.01em;
+    }
+
+    .card-heading-group p {
+      font-size: 12.5px;
+      color: var(--ref-text-subtle);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .chart-top-right-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Pill Dropdown from Reference (e.g. 12-18 May ▾, Today ▾) */
+    .header-pill-dropdown {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--ref-radius-pill);
+      background: #ffffff;
+      border: 1px solid var(--ref-border-input);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ref-text-body);
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+      transition: all 0.2s;
+    }
+
+    .header-pill-dropdown:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    /* Chart Legend */
+    .chart-legend-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ref-text-body);
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    /* SVG Progress Chart */
+    .svg-chart-wrapper {
+      width: 100%;
+      height: 200px;
+      position: relative;
+    }
+
+    .progression-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Department Attendance Progress Bars */
+    .dept-progress-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 4px;
+    }
+
+    .dept-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dept-meta-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+
+    .dept-name {
+      font-weight: 700;
+      color: var(--ref-text-body);
+    }
+
+    .dept-pct {
+      font-weight: 800;
+      color: var(--ref-text-title);
+    }
+
+    .dept-bar-track {
+      width: 100%;
+      height: 9px;
+      background: #f1f5f9;
+      border-radius: var(--ref-radius-pill);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .dept-bar-fill {
+      height: 100%;
+      border-radius: var(--ref-radius-pill);
+      transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ========================================================
+       STUDENT ROSTER & FILTER PANEL
+       ======================================================== */
+    .roster-card {
+      background: #ffffff;
+      border-radius: var(--ref-radius-card);
+      padding: 24px 28px;
+      border: 1px solid var(--ref-card-border);
+      box-shadow: var(--ref-shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Filter Toolbar */
+    .filter-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 4px;
+    }
+
+    .search-filter-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .search-input-box {
+      position: relative;
+      flex: 1;
+      max-width: 380px;
+    }
+
+    .search-icon-svg {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      stroke-width: 2.2;
+      stroke: var(--ref-text-subtle);
+      fill: none;
+      pointer-events: none;
+    }
+
+    .search-input-field {
+      width: 100%;
+      background: #f8fafc;
+      border: 1px solid var(--ref-border-input);
+      border-radius: var(--ref-radius-pill);
+      padding: 10px 16px 10px 42px;
+      font-size: 13.5px;
+      color: var(--ref-text-title);
+      font-family: inherit;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .search-input-field:focus {
+      background: #ffffff;
+      border-color: var(--ref-periwinkle);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    }
+
+    .filter-selects-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Pill Select Dropdowns */
+    .custom-select {
+      background: #ffffff;
+      border: 1px solid var(--ref-border-input);
+      border-radius: var(--ref-radius-pill);
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ref-text-body);
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+      transition: all 0.2s;
+    }
+
+    .custom-select:focus {
+      border-color: var(--ref-periwinkle);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+    }
+
+    .results-count-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ref-text-muted);
+      background: #f1f5f9;
+      padding: 5px 12px;
+      border-radius: var(--ref-radius-pill);
+    }
+
+    /* Roster Table */
+    .roster-table-wrap {
+      overflow-x: auto;
+    }
+
+    .roster-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    .roster-table th {
+      text-align: left;
+      padding: 12px 14px;
+      color: var(--ref-text-subtle);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    .roster-table td {
+      padding: 14px;
+      vertical-align: middle;
+      border-bottom: 1px solid #f8fafc;
+      color: var(--ref-text-body);
+    }
+
+    .roster-table tr:hover td {
+      background: #fafafc;
+    }
+
+    /* Student Cell */
+    .student-info-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .student-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      flex-shrink: 0;
+    }
+
+    .student-initials-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .student-names {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .student-full-name {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ref-text-title);
+    }
+
+    .student-roll-tag {
+      font-size: 11.5px;
+      color: var(--ref-text-subtle);
+      font-weight: 600;
+    }
+
+    /* CGPA Pill with Reference theme colors */
+    .cgpa-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--ref-radius-pill);
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .cgpa-pill.grade-a {
+      background: var(--ref-lime-pastel);
+      color: var(--ref-lime-text);
+      border: 1px solid rgba(132, 204, 22, 0.3);
+    }
+
+    .cgpa-pill.grade-b {
+      background: var(--ref-periwinkle-tint);
+      color: var(--ref-periwinkle-text);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+    }
+
+    .cgpa-pill.grade-c {
+      background: #fefce8;
+      color: #854d0e;
+      border: 1px solid rgba(234, 179, 8, 0.25);
+    }
+
+    .cgpa-pill.grade-alert {
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid rgba(220, 38, 38, 0.25);
+    }
+
+    /* Attendance Micro Bar */
+    .attendance-cell-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 90px;
+    }
+
+    .attendance-pct-num {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ref-text-title);
+    }
+
+    .att-mini-bar {
+      width: 85px;
+      height: 5px;
+      background: #e2e8f0;
+      border-radius: var(--ref-radius-pill);
+      overflow: hidden;
+    }
+
+    .att-mini-fill {
+      height: 100%;
+      border-radius: var(--ref-radius-pill);
+    }
+
+    /* Standing Badge */
+    .standing-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .standing-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    /* View Dossier Pill Button */
+    .btn-view-dossier {
+      background: #ffffff;
+      border: 1px solid var(--ref-border-input);
+      color: var(--ref-text-body);
+      padding: 6px 16px;
+      border-radius: var(--ref-radius-pill);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-view-dossier:hover {
+      background: var(--ref-lime);
+      color: #111827;
+      border-color: #c2eb28;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(210, 248, 55, 0.35);
+    }
+
+    /* ========================================================
+       INTERACTIVE STUDENT DOSSIER MODAL
+       ======================================================== */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+      animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.96);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .modal-dossier-box {
+      background: #ffffff;
+      border-radius: 28px;
+      width: min(92vw, 640px);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 32px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      position: relative;
+    }
+
+    .modal-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ref-text-title);
+    }
+
+    .btn-close-modal {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      border: none;
+      color: var(--ref-text-muted);
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-close-modal:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .dossier-profile-card {
+      background: var(--ref-periwinkle-tint);
+      border: 1px solid rgba(99, 102, 241, 0.15);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .dossier-modal-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .dossier-student-details h4 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ref-text-title);
+    }
+
+    .dossier-student-details p {
+      font-size: 13px;
+      color: var(--ref-text-muted);
+      margin-top: 3px;
+    }
+
+    .dossier-kpis-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .dossier-kpi-box {
+      background: #ffffff;
+      border: 1px solid var(--ref-border-input);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .dossier-kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ref-text-subtle);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .dossier-kpi-number {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ref-text-title);
+    }
+
+    .modal-subject-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .modal-subject-table th {
+      background: #f8fafc;
+      text-align: left;
+      padding: 10px 12px;
+      color: var(--ref-text-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      border-bottom: 1px solid #edf2f7;
+    }
+
+    .modal-subject-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      color: var(--ref-text-body);
+    }
+
+    .modal-actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      padding-top: 10px;
+    }
+
+    /* Toast */
+    .toast-popup {
+      position: fixed;
+      bottom: 24px;
+      right: 28px;
+      background: #181920;
+      color: #ffffff;
+      padding: 12px 22px;
+      border-radius: var(--ref-radius-pill);
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: none;
+      align-items: center;
+      gap: 8px;
+      z-index: 200;
+    }
+
+    .toast-popup.show {
+      display: flex;
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .charts-grid-row {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics-summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 860px) {
+      body {
+        flex-direction: column;
+        padding: 12px;
+      }
+
+      aside.sidebar {
+        width: 100%;
+        border-radius: 22px;
+      }
+
+      .metrics-summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= AUTH SCRIPT ================= -->
+  <script>
+    if (!sessionStorage.getItem('portalUserRole')) {
+      sessionStorage.setItem('portalUserRole', 'Admin');
+      sessionStorage.setItem('adminLoggedIn', 'true');
+      sessionStorage.setItem('adminUserName', 'Sophia Miller');
+      sessionStorage.setItem('adminUserEmail', 'sophia.miller@university.edu');
+    }
+
+    function logoutAdmin(e) {
+      if (e) e.preventDefault();
+      sessionStorage.removeItem('portalUserRole');
+      sessionStorage.removeItem('adminLoggedIn');
+      sessionStorage.removeItem('adminUserName');
+      sessionStorage.removeItem('adminUserEmail');
+      window.location.href = 'login.html?role=Admin';
+    }
+  </script>
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div>
+      <!-- Brand Logo -->
+      <a href="admin-dashboard.html" class="brand-header">
+        <div class="brand-fox-icon">
+          <svg viewBox="0 0 24 24" fill="#181920">
+            <path
+              d="M12 2L4 7v10l8 5 8-5V7L12 2zm0 2.2l6 3.75v7.8L12 19.5 6 15.75V7.95L12 4.2zM8 9l4 2.5L16 9l-4 5-4-5z" />
+          </svg>
+        </div>
+        <span class="brand-title">CampusX</span>
+      </a>
+
+      <!-- Navigation Menu -->
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="admin-dashboard.html">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7" rx="2"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="2"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="2"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="2"></rect>
+            </svg>
+            Dashboard
+          </a>
+        </li>
+        <!-- Active Student Report Link -->
+        <li class="nav-item active">
+          <a href="admin-student-reports.html">
+            <svg viewBox="0 0 24 24">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            Student Report
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="admin-staff-reports.html">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            Staff Report
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="admin-community.html">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            Campus community
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="admin-community-access.html">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            Maintain Community Access
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="admin-ai-agent.html">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            AI Agent
+          </a>
+        </li>
+      </ul>
+
+      <!-- Logout Option -->
+      <div class="sidebar-logout-item">
+        <a href="#" onclick="logoutAdmin(event);" class="sidebar-logout-link">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          Sign Out
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Promo Banner with Lime Accent -->
+    <div class="sidebar-bottom-promo">
+      <div class="promo-text-wrap">
+        <a href="#" class="promo-headline"
+          onclick="alert('FoxHR Pro features: Automated payroll, AI candidate screening, SIS integration.'); return false;">
+          <span>Use our Premium<br>Features Now!</span>
+          <span class="promo-arrow-icon">➔</span>
+        </a>
+      </div>
+      <div class="promo-illustration-box">
+        <img src="pro-plan-illustration.jpg" alt="Team celebrating" class="promo-illustration-img">
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="main-content">
+
+    <!-- Top Header -->
+    <header class="dashboard-header">
+      <div class="header-titles">
+        <h1 class="header-page-title">Student Performance Reports</h1>
+        <p class="header-page-subtitle">Institutional Academic Progress, Attendance Tracking & CGPA Analytics</p>
+      </div>
+
+      <div class="header-right-tools">
+        <button type="button" class="btn-header-action btn-export-outline" onclick="exportCSVData()">
+          <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.2" fill="none">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Export CSV
+        </button>
+
+        <button type="button" class="btn-header-action btn-primary-lime" onclick="printReportSummary()">
+          <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.2" fill="none">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Print Report
+        </button>
+
+        <!-- Admin User Pill -->
+        <div class="header-user-profile" title="Signed in as Admin">
+          <div class="header-avatar-wrap">
+            <img src="admin-avatar.jpg" alt="Sophia Miller" class="header-avatar-img"
+              onerror="this.src='kishor-avatar.jpg'">
+          </div>
+          <span class="header-user-name">Sophia Miller</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- KPI Summary Row: Styled directly after reference cards -->
+    <div class="metrics-summary-grid">
+      <!-- Total Enrolled (Signature Vibrant Lime Card) -->
+      <div class="kpi-card kpi-card-featured">
+        <div class="kpi-header">
+          <span class="kpi-title">Total Enrolled</span>
+          <div class="kpi-dots-btn" title="Options">•••</div>
+        </div>
+        <div class="kpi-val">1,840</div>
+        <div class="kpi-footer">
+          <span class="kpi-trend-badge trend-pill-white">↑ +4.2%</span>
+          <span>vs previous term</span>
+        </div>
+      </div>
+
+      <!-- Campus CGPA -->
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-title">Campus Avg CGPA</span>
+          <div class="kpi-dots-btn" title="Options">•••</div>
+        </div>
+        <div class="kpi-val">3.62 <span style="font-size: 15px; color: var(--ref-text-subtle); font-weight: 600;">/
+            4.0</span></div>
+        <div class="kpi-footer">
+          <span class="kpi-trend-badge trend-up">★ 84.8%</span>
+          <span>Distinction & First Class</span>
+        </div>
+      </div>
+
+      <!-- Attendance Percentage -->
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-title">Avg Attendance</span>
+          <div class="kpi-dots-btn" title="Options">•••</div>
+        </div>
+        <div class="kpi-val">91.8%</div>
+        <div class="kpi-footer">
+          <div
+            style="flex: 1; height: 6px; background: #f1f5f9; border-radius: var(--ref-radius-pill); overflow: hidden;">
+            <div style="width: 91.8%; height: 100%; background: #10b981; border-radius: var(--ref-radius-pill);"></div>
+          </div>
+          <span>&gt;85% required</span>
+        </div>
+      </div>
+
+      <!-- Academic Standing -->
+      <div class="kpi-card">
+        <div class="kpi-header">
+          <span class="kpi-title">Good Standing</span>
+          <div class="kpi-dots-btn" title="Options">•••</div>
+        </div>
+        <div class="kpi-val">94.2%</div>
+        <div class="kpi-footer">
+          <span class="kpi-trend-badge trend-warning">⚠ 32 Students</span>
+          <span>On early intervention</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts Row: Academic Progression & Attendance Breakdown -->
+    <div class="charts-grid-row">
+      <!-- Semester-wise CGPA & Progression Chart -->
+      <div class="chart-card">
+        <div class="card-top-title-row">
+          <div class="card-heading-group">
+            <h3>Academic Progression by Semester</h3>
+            <p>Mean CGPA trajectory across major departments (Sem 1 to Sem 6)</p>
+          </div>
+          <div class="chart-top-right-group">
+            <div class="chart-legend-row">
+              <div class="legend-item"><span class="legend-dot" style="background: var(--ref-periwinkle);"></span>
+                Computer Science</div>
+              <div class="legend-item"><span class="legend-dot" style="background: #84cc16;"></span> Electronics</div>
+              <div class="legend-item"><span class="legend-dot" style="background: #a78bfa;"></span> Mechanical</div>
+            </div>
+            <!-- Pill Date Selector matching Reference -->
+            <div class="header-pill-dropdown">
+              <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2" fill="none">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>12-18 May</span>
+              <svg viewBox="0 0 24 24" width="11" height="11" stroke="currentColor" stroke-width="2.5" fill="none">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- SVG Progression Visualization with Reference Palette -->
+        <div class="svg-chart-wrapper">
+          <svg class="progression-svg" viewBox="0 0 600 200" preserveAspectRatio="none">
+            <!-- Grid Lines -->
+            <line x1="40" y1="30" x2="580" y2="30" stroke="#f1f5f9" stroke-width="1.5" stroke-dasharray="4" />
+            <line x1="40" y1="80" x2="580" y2="80" stroke="#f1f5f9" stroke-width="1.5" stroke-dasharray="4" />
+            <line x1="40" y1="130" x2="580" y2="130" stroke="#f1f5f9" stroke-width="1.5" stroke-dasharray="4" />
+            <line x1="40" y1="175" x2="580" y2="175" stroke="#e2e8f0" stroke-width="1.5" />
+
+            <!-- Y Axis Labels -->
+            <text x="12" y="34" font-size="11" fill="#94a3b8" font-weight="700">4.0</text>
+            <text x="12" y="84" font-size="11" fill="#94a3b8" font-weight="700">3.5</text>
+            <text x="12" y="134" font-size="11" fill="#94a3b8" font-weight="700">3.0</text>
+            <text x="12" y="178" font-size="11" fill="#94a3b8" font-weight="700">2.5</text>
+
+            <!-- Line 1: CS (Periwinkle #6366f1) -->
+            <path d="M 60 120 C 140 105, 200 90, 260 75 C 340 60, 420 50, 560 40" fill="none" stroke="#6366f1"
+              stroke-width="3.5" stroke-linecap="round" />
+            <!-- Data Points CS -->
+            <circle cx="60" cy="120" r="4.5" fill="#ffffff" stroke="#6366f1" stroke-width="3" />
+            <circle cx="160" cy="100" r="4.5" fill="#ffffff" stroke="#6366f1" stroke-width="3" />
+            <circle cx="260" cy="75" r="4.5" fill="#ffffff" stroke="#6366f1" stroke-width="3" />
+            <circle cx="360" cy="62" r="4.5" fill="#ffffff" stroke="#6366f1" stroke-width="3" />
+            <circle cx="460" cy="48" r="4.5" fill="#ffffff" stroke="#6366f1" stroke-width="3" />
+            <circle cx="560" cy="40" r="5.5" fill="#6366f1" stroke="#ffffff" stroke-width="2" />
+
+            <!-- Line 2: Electronics (Bright Lime #84cc16) -->
+            <path d="M 60 135 C 150 125, 220 110, 260 95 C 360 80, 450 70, 560 55" fill="none" stroke="#84cc16"
+              stroke-width="3" stroke-linecap="round" />
+            <circle cx="60" cy="135" r="4" fill="#ffffff" stroke="#84cc16" stroke-width="2.5" />
+            <circle cx="260" cy="95" r="4" fill="#ffffff" stroke="#84cc16" stroke-width="2.5" />
+            <circle cx="560" cy="55" r="5" fill="#84cc16" stroke="#ffffff" stroke-width="2" />
+
+            <!-- Line 3: Mechanical (Soft Purple #a78bfa) -->
+            <path d="M 60 150 C 150 140, 220 125, 260 115 C 360 105, 450 95, 560 85" fill="none" stroke="#a78bfa"
+              stroke-width="2.5" stroke-dasharray="6,4" stroke-linecap="round" />
+            <circle cx="60" cy="150" r="3.5" fill="#ffffff" stroke="#a78bfa" stroke-width="2" />
+            <circle cx="260" cy="115" r="3.5" fill="#ffffff" stroke="#a78bfa" stroke-width="2" />
+            <circle cx="560" cy="85" r="4.5" fill="#a78bfa" stroke="#ffffff" stroke-width="2" />
+
+            <!-- X Axis Labels -->
+            <text x="50" y="196" font-size="11.5" fill="#64748b" font-weight="700">Sem 1</text>
+            <text x="150" y="196" font-size="11.5" fill="#64748b" font-weight="700">Sem 2</text>
+            <text x="250" y="196" font-size="11.5" fill="#64748b" font-weight="700">Sem 3</text>
+            <text x="350" y="196" font-size="11.5" fill="#64748b" font-weight="700">Sem 4</text>
+            <text x="450" y="196" font-size="11.5" fill="#64748b" font-weight="700">Sem 5</text>
+            <text x="545" y="196" font-size="11.5" fill="#6366f1" font-weight="800">Sem 6</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Department Attendance Benchmarks -->
+      <div class="chart-card">
+        <div class="card-top-title-row">
+          <div class="card-heading-group">
+            <h3>Department Attendance Rates</h3>
+            <p>Active term attendance compliance benchmarks</p>
+          </div>
+          <!-- Pill Dropdown -->
+          <div class="header-pill-dropdown">
+            <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2" fill="none">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <span>Today</span>
+            <svg viewBox="0 0 24 24" width="11" height="11" stroke="currentColor" stroke-width="2.5" fill="none">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </div>
+
+        <div class="dept-progress-list">
+          <div class="dept-row">
+            <div class="dept-meta-info">
+              <span class="dept-name">Computer Science & Engineering</span>
+              <span class="dept-pct">94.6%</span>
+            </div>
+            <div class="dept-bar-track">
+              <div class="dept-bar-fill" style="width: 94.6%; background: var(--ref-lime);"></div>
+            </div>
+          </div>
+
+          <div class="dept-row">
+            <div class="dept-meta-info">
+              <span class="dept-name">Information Technology</span>
+              <span class="dept-pct">92.8%</span>
+            </div>
+            <div class="dept-bar-track">
+              <div class="dept-bar-fill" style="width: 92.8%; background: var(--ref-periwinkle-light);"></div>
+            </div>
+          </div>
+
+          <div class="dept-row">
+            <div class="dept-meta-info">
+              <span class="dept-name">Electronics & Communication</span>
+              <span class="dept-pct">91.2%</span>
+            </div>
+            <div class="dept-bar-track">
+              <div class="dept-bar-fill" style="width: 91.2%; background: #38bdf8;"></div>
+            </div>
+          </div>
+
+          <div class="dept-row">
+            <div class="dept-meta-info">
+              <span class="dept-name">Mechanical Engineering</span>
+              <span class="dept-pct">86.4%</span>
+            </div>
+            <div class="dept-bar-track">
+              <div class="dept-bar-fill" style="width: 86.4%; background: #a78bfa;"></div>
+            </div>
+          </div>
+
+          <div class="dept-row">
+            <div class="dept-meta-info">
+              <span class="dept-name">Civil & Infrastructure</span>
+              <span class="dept-pct">89.0%</span>
+            </div>
+            <div class="dept-bar-track">
+              <div class="dept-bar-fill" style="width: 89.0%; background: #34d399;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Student-Wise Report Table Section -->
+    <div class="roster-card">
+      <div class="card-top-title-row">
+        <div class="card-heading-group">
+          <h3>Student-Wise Academic Reports</h3>
+          <p>Comprehensive roster with individual CGPA, attendance rates, project marks, and academic standing</p>
+        </div>
+        <span class="results-count-badge" id="resultsCount">Showing 10 of 10 Students</span>
+      </div>
+
+      <!-- Filter & Search Toolbar -->
+      <div class="filter-toolbar">
+        <div class="search-filter-wrap">
+          <div class="search-input-box">
+            <svg class="search-icon-svg" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" class="search-input-field" id="searchInput"
+              placeholder="Search by student name or roll ID..." oninput="applyFilters()">
+          </div>
+
+          <div class="filter-selects-group">
+            <select class="custom-select" id="deptFilter" onchange="applyFilters()">
+              <option value="ALL">All Departments (10)</option>
+              <option value="CSE">Computer Science (CSE)</option>
+              <option value="IT">Information Tech (IT)</option>
+              <option value="ECE">Electronics (ECE)</option>
+              <option value="EEE">Electrical & Electronics (EEE)</option>
+              <option value="MECH">Mechanical (MECH)</option>
+              <option value="CIVIL">Civil Eng (CIVIL)</option>
+              <option value="AI&DS">AI & Data Science (AI&DS)</option>
+              <option value="MBA">Management (MBA)</option>
+              <option value="MCA">Computer Applications (MCA)</option>
+              <option value="BBA">Business Admin (BBA)</option>
+            </select>
+
+            <select class="custom-select" id="standingFilter" onchange="applyFilters()">
+              <option value="ALL">All Standings</option>
+              <option value="Honors">★ Honors Roll (>3.8)</option>
+              <option value="Good">Good Standing</option>
+              <option value="Alert">⚠ Needs Advisory (&lt;75%)</option>
+            </select>
+
+            <select class="custom-select" id="semesterFilter" onchange="applyFilters()">
+              <option value="ALL">All Academic Years</option>
+              <option value="1st">1st Year</option>
+              <option value="2nd">2nd Year</option>
+              <option value="3rd">3rd Year</option>
+              <option value="4th">4th Year</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Student Roster Table -->
+      <div class="roster-table-wrap">
+        <table class="roster-table" id="studentRosterTable">
+          <thead>
+            <tr>
+              <th>Student Details</th>
+              <th>Department & Program</th>
+              <th>Attendance</th>
+              <th>CGPA (Scale 4.0)</th>
+              <th>Midterm & Labs</th>
+              <th>Academic Standing</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentTableBody">
+            <!-- Populated via JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ================= STUDENT DOSSIER MODAL ================= -->
+  <div class="modal-backdrop" id="dossierModal">
+    <div class="modal-dossier-box">
+      <div class="modal-top-bar">
+        <h3 class="modal-title">Student Academic Dossier</h3>
+        <button type="button" class="btn-close-modal" onclick="closeDossierModal()">✕</button>
+      </div>
+
+      <!-- Student Profile Card in Modal -->
+      <div class="dossier-profile-card">
+        <img id="modalAvatar" src="kishor-avatar.jpg" alt="Student" class="dossier-modal-avatar">
+        <div class="dossier-student-details">
+          <h4 id="modalName">Kishor K</h4>
+          <p id="modalRollAndProgram">Roll: CS2024-042 • Computer Science & Eng • Semester 6</p>
+          <p style="font-size: 12px; color: var(--ref-text-subtle); margin-top: 2px;" id="modalEmail">
+            kishor.k@university.edu</p>
+        </div>
+      </div>
+
+      <!-- Key Academic Indicators -->
+      <div class="dossier-kpis-row">
+        <div class="dossier-kpi-box">
+          <div class="dossier-kpi-label">Cumulative CGPA</div>
+          <div class="dossier-kpi-number" id="modalCGPA" style="color: var(--ref-lime-text);">3.92 / 4.0</div>
+        </div>
+        <div class="dossier-kpi-box">
+          <div class="dossier-kpi-label">Term Attendance</div>
+          <div class="dossier-kpi-number" id="modalAttendance" style="color: var(--ref-periwinkle);">96.0%</div>
+        </div>
+        <div class="dossier-kpi-box">
+          <div class="dossier-kpi-label">Credits Completed</div>
+          <div class="dossier-kpi-number" id="modalCredits">118 / 128</div>
+        </div>
+      </div>
+
+      <!-- Subject Performance Breakdown Table -->
+      <div>
+        <h5 style="font-size: 13.5px; font-weight: 800; color: var(--ref-text-title); margin-bottom: 10px;">Enrolled
+          Coursework & Gradebook</h5>
+        <table class="modal-subject-table">
+          <thead>
+            <tr>
+              <th>Course Code & Title</th>
+              <th>Midterm</th>
+              <th>Lab Practicum</th>
+              <th>Attendance</th>
+              <th>Grade</th>
+            </tr>
+          </thead>
+          <tbody id="modalSubjectsBody">
+            <!-- Injected dynamically -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Faculty Advisor Notes -->
+      <div
+        style="background: #f8fafc; border: 1px solid var(--ref-card-border); border-radius: 16px; padding: 14px 16px;">
+        <span
+          style="font-size: 11.5px; font-weight: 700; color: var(--ref-text-muted); text-transform: uppercase;">Faculty
+          Advisor Observations:</span>
+        <p style="font-size: 13px; color: var(--ref-text-body); margin-top: 4px; line-height: 1.5;" id="modalNotes">
+          Outstanding conceptual mastery and project contributions. Actively participating in Autonomous AI research
+          labs.
+        </p>
+      </div>
+
+      <!-- Actions -->
+      <div class="modal-actions-bar">
+        <button type="button" class="btn-header-action btn-export-outline"
+          onclick="showToast('Official Transcript sent to Student Email')">
+          📧 Email Transcript
+        </button>
+        <button type="button" class="btn-header-action btn-primary-lime" onclick="window.print()">
+          🖨️ Print Dossier
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-popup" id="toastBox">
+    <span>✨</span>
+    <span id="toastMsg">Action executed successfully</span>
+  </div>
+
+  <!-- ================= ROSTER DATA & LOGIC ================= -->
+  <script>
+    // Real Student Dataset incorporating existing portal records
+    const studentData = [
+      {
+        id: "CS2024-042",
+        name: "Kishor K",
+        email: "kishor.k@university.edu",
+        dept: "CSE",
+        deptLabel: "Computer Science & Eng",
+        program: "B.Tech CSE (Autonomous AI)",
+        semester: "Sem 6",
+        avatar: "kishor-avatar.jpg",
+        cgpa: 3.92,
+        gradeLetter: "A+",
+        attendance: 96,
+        midterm: "94 / 100",
+        labs: "98 / 100",
+        credits: "122 / 128",
+        standing: "Honors",
+        standingLabel: "★ Honors Roll",
+        standingColor: "#4d7c0f",
+        courses: [
+          { code: "CS420", name: "AI & Autonomous Robotics", midterm: "96%", lab: "98%", att: "98%", grade: "A+" },
+          { code: "CS310", name: "Distributed Cloud Architecture", midterm: "92%", lab: "95%", att: "95%", grade: "A" },
+          { code: "CS305", name: "Database Normalization & 3NF", midterm: "95%", lab: "100%", att: "96%", grade: "A+" },
+          { code: "CS401", name: "Compiler Design & Automata", midterm: "93%", lab: "96%", att: "95%", grade: "A" }
+        ],
+        notes: "Outstanding algorithmic thinking and project execution. Ranked top 1% in department research seminar."
+      },
+      {
+        id: "CS2024-018",
+        name: "Aisha Patel",
+        email: "aisha.patel@university.edu",
+        dept: "CSE",
+        deptLabel: "Computer Science & Eng",
+        program: "B.Tech CSE (Software Systems)",
+        semester: "Sem 5",
+        avatar: null,
+        initials: "AP",
+        avatarColor: "#6366f1",
+        cgpa: 3.75,
+        gradeLetter: "A-",
+        attendance: 92,
+        midterm: "88 / 100",
+        labs: "90 / 100",
+        credits: "102 / 128",
+        standing: "Good",
+        standingLabel: "Good Standing",
+        standingColor: "#4f46e5",
+        courses: [
+          { code: "CS420", name: "Artificial Intelligence", midterm: "88%", lab: "90%", att: "92%", grade: "A-" },
+          { code: "CS301", name: "Design & Analysis of Algorithms", midterm: "86%", lab: "88%", att: "93%", grade: "B+" },
+          { code: "CS210", name: "Advanced Data Structures", midterm: "90%", lab: "92%", att: "91%", grade: "A" }
+        ],
+        notes: "Consistent performer with active participation in engineering symposia and code reviews."
+      },
+      {
+        id: "CS2024-089",
+        name: "Marcus Chen",
+        email: "marcus.chen@university.edu",
+        dept: "CSE",
+        deptLabel: "Computer Science & Eng",
+        program: "B.Tech CSE (Machine Learning)",
+        semester: "Sem 5",
+        avatar: null,
+        initials: "MC",
+        avatarColor: "#84cc16",
+        cgpa: 3.85,
+        gradeLetter: "A",
+        attendance: 94,
+        midterm: "91 / 100",
+        labs: "95 / 100",
+        credits: "104 / 128",
+        standing: "Honors",
+        standingLabel: "★ Honors Roll",
+        standingColor: "#4d7c0f",
+        courses: [
+          { code: "CS420", name: "AI & Neural Networks", midterm: "92%", lab: "96%", att: "95%", grade: "A" },
+          { code: "CS301", name: "Algorithm Complexity", midterm: "90%", lab: "94%", att: "93%", grade: "A" },
+          { code: "MA302", name: "Probability & Stochastic Models", midterm: "91%", lab: "95%", att: "94%", grade: "A" }
+        ],
+        notes: "Exemplary mathematics and model engineering skills. Selected for university hackathon finals."
+      },
+      {
+        id: "EC2024-055",
+        name: "Sara Al-Mansoor",
+        email: "sara.almansoor@university.edu",
+        dept: "ECE",
+        deptLabel: "Electronics & Communication",
+        program: "B.Tech ECE (VLSI & Embedded)",
+        semester: "Sem 6",
+        avatar: null,
+        initials: "SA",
+        avatarColor: "#a78bfa",
+        cgpa: 3.95,
+        gradeLetter: "A+",
+        attendance: 98,
+        midterm: "98 / 100",
+        labs: "99 / 100",
+        credits: "124 / 128",
+        standing: "Honors",
+        standingLabel: "★ Dean's List",
+        standingColor: "#4d7c0f",
+        courses: [
+          { code: "EC304", name: "VLSI Digital Signal Processing", midterm: "98%", lab: "99%", att: "99%", grade: "A+" },
+          { code: "EC312", name: "Microcontrollers & Embedded RTOS", midterm: "97%", lab: "100%", att: "98%", grade: "A+" },
+          { code: "EC320", name: "RF Communication Systems", midterm: "96%", lab: "98%", att: "97%", grade: "A" }
+        ],
+        notes: "Highest GPA in ECE cohort. Recipient of 2026 Academic Excellence Fellowship."
+      },
+      {
+        id: "IT2024-112",
+        name: "Priya Sharma",
+        email: "priya.sharma@university.edu",
+        dept: "IT",
+        deptLabel: "Information Technology",
+        program: "B.Tech IT (Cloud & DevOps)",
+        semester: "Sem 6",
+        avatar: null,
+        initials: "PS",
+        avatarColor: "#0284c7",
+        cgpa: 3.65,
+        gradeLetter: "B+",
+        attendance: 88,
+        midterm: "84 / 100",
+        labs: "87 / 100",
+        credits: "116 / 128",
+        standing: "Good",
+        standingLabel: "Good Standing",
+        standingColor: "#4f46e5",
+        courses: [
+          { code: "IT302", name: "Cloud Infrastructure & Kubernetes", midterm: "85%", lab: "88%", att: "89%", grade: "B+" },
+          { code: "IT310", name: "Information Security & Cryptography", midterm: "82%", lab: "86%", att: "87%", grade: "B" },
+          { code: "IT324", name: "Fullstack Web Architectures", midterm: "88%", lab: "90%", att: "90%", grade: "A-" }
+        ],
+        notes: "Strong hands-on deployment proficiencies and consistent coursework delivery."
+      },
+      {
+        id: "CS2024-031",
+        name: "David Miller",
+        email: "david.miller@university.edu",
+        dept: "CSE",
+        deptLabel: "Computer Science & Eng",
+        program: "B.Tech CSE (Cybersecurity)",
+        semester: "Sem 5",
+        avatar: null,
+        initials: "DM",
+        avatarColor: "#f59e0b",
+        cgpa: 3.42,
+        gradeLetter: "B",
+        attendance: 84,
+        midterm: "78 / 100",
+        labs: "82 / 100",
+        credits: "98 / 128",
+        standing: "Good",
+        standingLabel: "Good Standing",
+        standingColor: "#4f46e5",
+        courses: [
+          { code: "CS420", name: "Artificial Intelligence", midterm: "76%", lab: "80%", att: "84%", grade: "B" },
+          { code: "CS301", name: "Design & Analysis of Algorithms", midterm: "78%", lab: "83%", att: "85%", grade: "B" }
+        ],
+        notes: "Satisfactory coursework standing. Recommended to raise lab attendance above 85% threshold."
+      },
+      {
+        id: "ME2024-074",
+        name: "Liam O'Connor",
+        email: "liam.oconnor@university.edu",
+        dept: "MECH",
+        deptLabel: "Mechanical Engineering",
+        program: "B.Tech Mechanical (Robotics)",
+        semester: "Sem 5",
+        avatar: null,
+        initials: "LO",
+        avatarColor: "#ef4444",
+        cgpa: 2.95,
+        gradeLetter: "C-",
+        attendance: 71,
+        midterm: "64 / 100",
+        labs: "70 / 100",
+        credits: "86 / 128",
+        standing: "Alert",
+        standingLabel: "⚠ Academic Advisory",
+        standingColor: "#dc2626",
+        courses: [
+          { code: "ME301", name: "Thermodynamics & Heat Transfer", midterm: "62%", lab: "68%", att: "70%", grade: "C" },
+          { code: "ME305", name: "Fluid Mechanics & Turbomachinery", midterm: "66%", lab: "72%", att: "72%", grade: "C+" }
+        ],
+        notes: "Alert triggered: Attendance fell below 75% requirement. Academic counseling session assigned."
+      },
+      {
+        id: "DS2024-134",
+        name: "Ananya Verma",
+        email: "ananya.verma@university.edu",
+        dept: "CSE",
+        deptLabel: "Data Science & AI",
+        program: "B.Tech Data Science",
+        semester: "Sem 6",
+        avatar: null,
+        initials: "AV",
+        avatarColor: "#10b981",
+        cgpa: 3.88,
+        gradeLetter: "A",
+        attendance: 95,
+        midterm: "93 / 100",
+        labs: "97 / 100",
+        credits: "120 / 128",
+        standing: "Honors",
+        standingLabel: "★ Honors Roll",
+        standingColor: "#4d7c0f",
+        courses: [
+          { code: "DS304", name: "Deep Learning & Computer Vision", midterm: "94%", lab: "98%", att: "96%", grade: "A" },
+          { code: "DS312", name: "Big Data Systems & Hadoop", midterm: "92%", lab: "96%", att: "95%", grade: "A" }
+        ],
+        notes: "Excellent technical writing and benchmark analysis in computer vision Capstone sprint."
+      },
+      {
+        id: "CE2024-022",
+        name: "Rohan Gupta",
+        email: "rohan.gupta@university.edu",
+        dept: "CIVIL",
+        deptLabel: "Civil & Infrastructure",
+        program: "B.Tech Civil Engineering",
+        semester: "Sem 5",
+        avatar: null,
+        initials: "RG",
+        avatarColor: "#64748b",
+        cgpa: 3.52,
+        gradeLetter: "B+",
+        attendance: 89,
+        midterm: "82 / 100",
+        labs: "88 / 100",
+        credits: "100 / 128",
+        standing: "Good",
+        standingLabel: "Good Standing",
+        standingColor: "#4f46e5",
+        courses: [
+          { code: "CE302", name: "Structural Analysis & Design", midterm: "82%", lab: "88%", att: "89%", grade: "B+" },
+          { code: "CE308", name: "Geotechnical & Soil Mechanics", midterm: "80%", lab: "86%", att: "90%", grade: "B" }
+        ],
+        notes: "Sound analytical capabilities; good laboratory survey field work reports."
+      },
+      {
+        id: "CS2024-067",
+        name: "Chloe Dubois",
+        email: "chloe.dubois@university.edu",
+        dept: "CSE",
+        deptLabel: "Computer Science & Eng",
+        program: "B.Tech CSE (Software Systems)",
+        semester: "Sem 6",
+        avatar: null,
+        initials: "CD",
+        avatarColor: "#38b2ac",
+        cgpa: 3.78,
+        gradeLetter: "A-",
+        attendance: 93,
+        midterm: "89 / 100",
+        labs: "92 / 100",
+        credits: "118 / 128",
+        standing: "Good",
+        standingLabel: "Good Standing",
+        standingColor: "#4f46e5",
+        courses: [
+          { code: "CS420", name: "Artificial Intelligence", midterm: "90%", lab: "92%", att: "94%", grade: "A-" },
+          { code: "CS310", name: "Distributed Systems", midterm: "88%", lab: "91%", att: "92%", grade: "B+" }
+        ],
+        notes: "Active contributor to open-source student chapters and peer tutoring programs."
+      }
+    ];
+
+    // Render Student Table
+    function renderStudents(list) {
+      const tbody = document.getElementById('studentTableBody');
+      tbody.innerHTML = '';
+
+      if (list.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" style="text-align:center; padding: 40px; color: #94a3b8; font-weight: 600;">
+              🔍 No students found matching your search and filter criteria.
+            </td>
+          </tr>
+        `;
+        document.getElementById('resultsCount').textContent = 'Showing 0 students';
+        return;
+      }
+
+      document.getElementById('resultsCount').textContent = `Showing ${list.length} of ${studentData.length} Students`;
+
+      list.forEach((s) => {
+        let avatarHtml = '';
+        if (s.avatar) {
+          avatarHtml = `<img src="${s.avatar}" alt="${s.name}" class="student-avatar">`;
+        } else {
+          avatarHtml = `<div class="student-initials-avatar" style="background: ${s.avatarColor || '#6366f1'};">${s.initials}</div>`;
+        }
+
+        // Attendance color
+        let attBarColor = '#10b981';
+        if (s.attendance < 75) attBarColor = '#ef4444';
+        else if (s.attendance < 85) attBarColor = '#f59e0b';
+        else if (s.attendance < 90) attBarColor = '#6366f1';
+
+        // CGPA Pill class
+        let cgpaClass = 'grade-a';
+        if (s.cgpa < 3.0) cgpaClass = 'grade-alert';
+        else if (s.cgpa < 3.5) cgpaClass = 'grade-c';
+        else if (s.cgpa < 3.8) cgpaClass = 'grade-b';
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>
+            <div class="student-info-cell">
+              ${avatarHtml}
+              <div class="student-names">
+                <span class="student-full-name">${s.name}</span>
+                <span class="student-roll-tag">Roll: ${s.id} • ${s.semester}</span>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div style="font-weight: 700; color: #1e293b;">${s.deptLabel}</div>
+            <div style="font-size: 11.5px; color: #94a3b8;">${s.program}</div>
+          </td>
+          <td>
+            <div class="attendance-cell-wrap">
+              <span class="attendance-pct-num">${s.attendance}%</span>
+              <div class="att-mini-bar">
+                <div class="att-mini-fill" style="width: ${s.attendance}%; background: ${attBarColor};"></div>
+              </div>
+            </div>
+          </td>
+          <td>
+            <span class="cgpa-pill ${cgpaClass}">${s.cgpa} (${s.gradeLetter})</span>
+          </td>
+          <td>
+            <div style="font-size: 13px; font-weight: 600; color: #334155;">Mid: ${s.midterm.split('/')[0]}</div>
+            <div style="font-size: 11.5px; color: #64748b;">Lab: ${s.labs.split('/')[0]}</div>
+          </td>
+          <td>
+            <span class="standing-tag" style="color: ${s.standingColor};">
+              <span class="standing-dot" style="background: ${s.standingColor};"></span>
+              ${s.standingLabel}
+            </span>
+          </td>
+          <td>
+            <button type="button" class="btn-view-dossier" onclick="openDossier('${s.id}')">View Dossier</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // Filter Logic
+    function applyFilters() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const dept = document.getElementById('deptFilter').value;
+      const standing = document.getElementById('standingFilter').value;
+      const sem = document.getElementById('semesterFilter').value;
+
+      const filtered = studentData.filter((s) => {
+        const matchesQuery = s.name.toLowerCase().includes(q) || s.id.toLowerCase().includes(q) || s.deptLabel.toLowerCase().includes(q);
+        const matchesDept = dept === 'ALL' || s.dept === dept;
+        const matchesStanding = standing === 'ALL' || s.standing === standing;
+        const matchesSem = sem === 'ALL' || s.year === sem || s.semester === sem || s.semester.startsWith(sem);
+        return matchesQuery && matchesDept && matchesStanding && matchesSem;
+      });
+
+      renderStudents(filtered);
+    }
+
+    // Open Student Dossier
+    function openDossier(studentId) {
+      const s = studentData.find(item => item.id === studentId);
+      if (!s) return;
+
+      document.getElementById('modalName').textContent = s.name;
+      document.getElementById('modalRollAndProgram').textContent = `Roll: ${s.id} • ${s.deptLabel} • ${s.semester}`;
+      document.getElementById('modalEmail').textContent = s.email;
+      document.getElementById('modalCGPA').textContent = `${s.cgpa} / 4.0 (${s.gradeLetter})`;
+      document.getElementById('modalAttendance').textContent = `${s.attendance}%`;
+      document.getElementById('modalCredits').textContent = s.credits;
+      document.getElementById('modalNotes').textContent = s.notes;
+
+      const avatarElem = document.getElementById('modalAvatar');
+      if (s.avatar) {
+        avatarElem.src = s.avatar;
+      } else {
+        avatarElem.src = 'kishor-avatar.jpg';
+      }
+
+      // Coursework rows
+      const tbody = document.getElementById('modalSubjectsBody');
+      tbody.innerHTML = '';
+      s.courses.forEach(c => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${c.code}:</strong> ${c.name}</td>
+          <td>${c.midterm}</td>
+          <td>${c.lab}</td>
+          <td>${c.att}</td>
+          <td><span class="cgpa-pill grade-a" style="padding: 2px 8px; font-size: 11px;">${c.grade}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('dossierModal').classList.add('show');
+    }
+
+    function closeDossierModal() {
+      document.getElementById('dossierModal').classList.remove('show');
+    }
+
+    // Close modal on escape or background click
+    document.getElementById('dossierModal').addEventListener('click', function (e) {
+      if (e.target === this) closeDossierModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeDossierModal();
+    });
+
+    // Toast
+    function showToast(msg) {
+      const toast = document.getElementById('toastBox');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // Export CSV
+    function exportCSVData() {
+      let csv = 'Roll ID,Name,Department,Semester,CGPA,Attendance,Standing\n';
+      studentData.forEach(s => {
+        csv += `"${s.id}","${s.name}","${s.deptLabel}","${s.semester}","${s.cgpa}","${s.attendance}%","${s.standing}"\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Student_Academic_Report_Fall2026.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Downloaded Student_Academic_Report_Fall2026.csv');
+    }
+
+    function printReportSummary() {
+      window.print();
+    }
+
+    // Initialize
+    renderStudents(studentData);
+
+    // Connect dataset students and sync admin identity
+    if (window.CollegeData) {
+      // Sync Admin User Profile in Header
+      const currentAdm = window.CollegeData.getCurrentAdmin ? window.CollegeData.getCurrentAdmin() : null;
+      const adminName = currentAdm?.name || sessionStorage.getItem('adminUserName') || 'Sophia Miller';
+      const adminNameEl = document.querySelector('.header-user-name');
+      if (adminNameEl) adminNameEl.textContent = adminName;
+
+      window.CollegeData.getStudents().then(loadedStudents => {
+        if (Array.isArray(loadedStudents) && loadedStudents.length > 0) {
+          const deptColors = {
+            'CSE': '#6366f1',
+            'IT': '#38b2ac',
+            'ECE': '#3b82f6',
+            'EEE': '#f59e0b',
+            'MECH': '#a855f7',
+            'CIVIL': '#10b981',
+            'AI&DS': '#ec4899',
+            'MBA': '#e11d48',
+            'MCA': '#8b5cf6',
+            'BBA': '#0ea5e9'
+          };
+          const deptNames = {
+            'CSE': 'Computer Science & Eng',
+            'IT': 'Information Technology',
+            'ECE': 'Electronics & Comm.',
+            'EEE': 'Electrical & Electronics',
+            'MECH': 'Mechanical Engineering',
+            'CIVIL': 'Civil & Infrastructure',
+            'AI&DS': 'Artificial Intelligence & DS',
+            'MBA': 'Business Administration',
+            'MCA': 'Computer Applications',
+            'BBA': 'Business Administration'
+          };
+
+          let totalCalculatedCg = 0;
+          let totalCalculatedAtt = 0;
+
+          const mapped = loadedStudents.map(st => {
+            const cg = typeof st.cgpa === 'number' ? st.cgpa : parseFloat(st.cgpa) || 3.5;
+            const normalizedCgpa = (cg > 4.0 ? (cg / 2.5).toFixed(2) : cg.toFixed(2));
+            const numCg = parseFloat(normalizedCgpa);
+            const att = Math.min(99, Math.max(76, Math.floor(82 + (numCg * 4))));
+            totalCalculatedCg += numCg;
+            totalCalculatedAtt += att;
+
+            const coursesList = [];
+            const tt = st.timetable || st.three_months_dept_timetable;
+            if (tt) {
+              const mKey = Object.keys(tt)[0];
+              const mData = tt[mKey];
+              if (mData) {
+                const seen = new Set();
+                Object.values(mData).forEach(slots => {
+                  if (Array.isArray(slots)) {
+                    slots.forEach(s => {
+                      if (s.subject && !seen.has(s.subject)) {
+                        seen.add(s.subject);
+                        coursesList.push({
+                          code: (st.dept + Math.floor(100 + Math.random() * 400)),
+                          name: s.subject,
+                          midterm: `${Math.round(80 + Math.random() * 18)}%`,
+                          lab: `${Math.round(85 + Math.random() * 14)}%`,
+                          att: `${att}%`,
+                          grade: numCg >= 3.8 ? 'A+' : numCg >= 3.5 ? 'A' : numCg >= 3.0 ? 'B+' : 'B'
+                        });
+                      }
+                    });
+                  }
+                });
+              }
+            }
+
+            return {
+              id: st.roll_no,
+              name: st.name,
+              email: st.email_id,
+              dept: st.dept,
+              deptLabel: deptNames[st.dept] || st.dept,
+              program: `${st.dept} Degree Program`,
+              semester: st.year ? (st.year.includes('Year') ? st.year : `${st.year} Year`) : '3rd Year',
+              year: st.year || '3rd',
+              avatar: null,
+              initials: st.name.split(' ').map(n => n[0]).join('').slice(0, 2),
+              avatarColor: deptColors[st.dept] || '#6366f1',
+              cgpa: numCg,
+              gradeLetter: numCg >= 3.8 ? 'A+' : numCg >= 3.5 ? 'A' : numCg >= 3.0 ? 'B+' : 'B',
+              attendance: att,
+              midterm: `${Math.round(numCg * 24)} / 100`,
+              labs: `${Math.min(99, Math.round(numCg * 24.5))} / 100`,
+              credits: "112 / 128",
+              standing: numCg >= 3.8 ? "Honors" : (att < 75 ? "Alert" : "Good"),
+              standingLabel: numCg >= 3.8 ? "★ Honors Roll" : (att < 75 ? "⚠ Needs Advisory" : "Good Standing"),
+              standingColor: numCg >= 3.8 ? "#4d7c0f" : (att < 75 ? "#ef4444" : "#4f46e5"),
+              courses: coursesList.slice(0, 4),
+              notes: `Enrolled in ${deptNames[st.dept] || st.dept}. Registered Address: ${st.address}`
+            };
+          });
+
+          studentData.length = 0;
+          studentData.push(...mapped);
+          applyFilters();
+
+          // Sync KPI metrics
+          const kpiVals = document.querySelectorAll('.metrics-summary-grid .kpi-val');
+          if (kpiVals.length >= 3) {
+            kpiVals[0].textContent = `${loadedStudents.length} Students`;
+            const avgCg = (totalCalculatedCg / loadedStudents.length).toFixed(2);
+            kpiVals[1].innerHTML = `${avgCg} <span style="font-size: 15px; color: var(--ref-text-subtle); font-weight: 600;">/ 4.0</span>`;
+            const avgAtt = (totalCalculatedAtt / loadedStudents.length).toFixed(1);
+            kpiVals[2].textContent = `${avgAtt}%`;
+          }
+        }
+      });
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "aniviox-campus-portal",
+  "version": "1.0.0",
+  "description": "Aniviox Digital Platform and Campus Community Multi-Portal Application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "serve": "node server.js"
+  },
+  "keywords": [
+    "campus-portal",
+    "student-portal",
+    "staff-portal",
+    "admin-portal",
+    "live-server"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "mongodb": "^7.7.0"
+  }
+}

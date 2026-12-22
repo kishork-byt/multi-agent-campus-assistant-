@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>CampusX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-page: #f6f6f6;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-faint: #64748b;
+      --accent-green: #059669;
+      --accent-green-bright: #10b981;
+      --accent-amber: #d97706;
+      --card-border: rgba(0, 0, 0, 0.08);
+      --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    html {
+      width: 100%;
+      background-color: var(--bg-page);
+      font-family: var(--font-main);
+      color: var(--text-main);
+      scroll-behavior: auto;
+      overscroll-behavior: none;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-page);
+      overflow-x: hidden;
+      overscroll-behavior: none;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Minimalist Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #edf2f7;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(5, 150, 105, 0.35);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(5, 150, 105, 0.65);
+    }
+
+    /* Fixed Canvas Background */
+    #canvas-viewport {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+      background-image: url('ezgif-frame-001.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    #scroll-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Main Content Container Layer directly on background */
+    #content-root {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      pointer-events: auto;
+    }
+
+    /* Navigation Bar */
+    header.site-header {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 1640px;
+      padding: 24px clamp(20px, 2.5vw, 40px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+    }
+
+    .brand-logo {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      transition: opacity 0.2s ease;
+    }
+
+    .brand-logo:hover {
+      opacity: 0.85;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      position: relative;
+      transition: color 0.25s ease;
+      padding: 4px 0;
+    }
+
+    .nav-link:hover {
+      color: var(--text-main);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-green);
+      transition: width 0.25s ease;
+      border-radius: 2px;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Action Pill Button */
+    .btn-pill-white {
+      background: var(--text-main);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 8px 8px 8px 24px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.15);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-pill-white:hover {
+      transform: translateY(-1px);
+      background: var(--accent-green);
+      box-shadow: 0 6px 20px rgba(5, 150, 105, 0.25);
+    }
+
+    .btn-pill-white .arrow-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--accent-green-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-pill-white:hover .arrow-circle {
+      transform: rotate(45deg);
+      background: #ffffff;
+    }
+
+    .btn-pill-white .arrow-circle svg {
+      width: 14px;
+      height: 14px;
+      stroke: #ffffff;
+      stroke-width: 2.2;
+      fill: none;
+      transition: stroke 0.2s ease;
+    }
+
+    .btn-pill-white:hover .arrow-circle svg {
+      stroke: var(--accent-green);
+    }
+
+    /* Hero Section */
+    section.hero-section {
+      min-height: 100vh;
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 105px clamp(20px, 2.5vw, 40px) 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-main-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-top: 10px;
+      position: relative;
+    }
+
+    /* Hero Left */
+    .hero-left {
+      max-width: 580px;
+      z-index: 5;
+    }
+
+    .hero-eyebrow {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-title {
+      font-size: 80px;
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      color: var(--text-main);
+    }
+
+    /* Hero Right */
+    .hero-right {
+      max-width: 380px;
+      margin-top: 90px;
+      text-align: left;
+      z-index: 5;
+    }
+
+    .hero-right-title {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-right-desc {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Hero Bottom 4 Pillars */
+    .hero-pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(16px, 2.5vw, 40px);
+      padding-top: 60px;
+      padding-bottom: 30px;
+      z-index: 5;
+    }
+
+    .pillar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pillar-num {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-green);
+      letter-spacing: 0.05em;
+    }
+
+    .pillar-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+    }
+
+    /* Drawer Wrapper: transparent, no blur, directly on background */
+    .dark-drawer-wrapper {
+      width: 100%;
+      background: transparent;
+      margin-top: 0;
+      position: relative;
+    }
+
+    /* Trusted Brands Banner */
+    section.brands-banner {
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 48px clamp(20px, 2.5vw, 40px) 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      gap: 32px;
+    }
+
+    .brands-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.45;
+      max-width: 160px;
+      flex-shrink: 0;
+    }
+
+    .brands-logos-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-grow: 1;
+      gap: clamp(24px, 3.5vw, 60px);
+    }
+
+    .brand-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #475569;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .brand-item:hover {
+      color: var(--text-main);
+      transform: translateY(-1px);
+    }
+
+    .brand-item svg {
+      height: 22px;
+      width: auto;
+      fill: currentColor;
+    }
+
+    /* About / Who Am I Section */
+    section.about-section {
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 100px clamp(20px, 2.5vw, 40px) 110px;
+      position: relative;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .about-header-wrap {
+      text-align: center;
+      position: relative;
+      margin-bottom: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-watermark {
+      font-size: clamp(64px, 10vw, 130px);
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      color: rgba(15, 23, 42, 0.05);
+      user-select: none;
+      pointer-events: none;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .about-eyebrow {
+      position: absolute;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--accent-amber);
+      text-transform: uppercase;
+    }
+
+    .about-content-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(40px, 5vw, 80px);
+      align-items: center;
+    }
+
+    .about-lead-title {
+      font-size: clamp(32px, 3.5vw, 46px);
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      margin-bottom: 24px;
+    }
+
+    .about-lead-desc {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .about-info-card {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 28px;
+      padding: clamp(28px, 3vw, 40px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    }
+
+    .about-info-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .about-info-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+    }
+
+    .about-info-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #64748b;
+      text-transform: capitalize;
+    }
+
+    .about-info-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      text-align: right;
+    }
+
+    .about-actions-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 36px;
+      flex-wrap: wrap;
+    }
+
+    .btn-download-cv {
+      background: var(--text-main);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.15);
+    }
+
+    .btn-download-cv:hover {
+      transform: translateY(-2px);
+      background: var(--accent-green);
+      box-shadow: 0 8px 24px rgba(5, 150, 105, 0.25);
+    }
+
+    .btn-hire-me {
+      background: transparent;
+      color: var(--text-main);
+      border: 1.5px solid rgba(15, 23, 42, 0.3);
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      padding: 13px 28px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-hire-me:hover {
+      border-color: var(--accent-green);
+      color: var(--accent-green);
+      background: rgba(5, 150, 105, 0.06);
+      transform: translateY(-2px);
+    }
+
+    /* Our Approach Section */
+    section.approach-section {
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 96px clamp(20px, 2.5vw, 40px) 90px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: clamp(36px, 4vw, 70px);
+      align-items: flex-start;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .approach-left {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .approach-eyebrow {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent-green);
+      margin-bottom: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .approach-heading {
+      font-size: 54px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+    }
+
+    .approach-heading span {
+      display: block;
+    }
+
+    .approach-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      padding-top: 48px;
+    }
+
+    .approach-desc {
+      font-size: 21px;
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 48px;
+    }
+
+    .approach-cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 24px;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      gap: 24px;
+    }
+
+    .cta-subtext {
+      font-size: 14px;
+      font-weight: 600;
+      color: #64748b;
+      line-height: 1.4;
+    }
+
+    /* Primary Pill Button (Green) */
+    .btn-pill-green {
+      background: var(--accent-green);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 8px 8px 8px 24px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 4px 20px rgba(5, 150, 105, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .btn-pill-green:hover {
+      transform: translateY(-1px);
+      background: var(--accent-green-bright);
+      box-shadow: 0 6px 26px rgba(5, 150, 105, 0.45);
+    }
+
+    .btn-pill-green .arrow-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-pill-green:hover .arrow-circle {
+      transform: rotate(45deg);
+    }
+
+    .btn-pill-green .arrow-circle svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--accent-green);
+      stroke-width: 2.2;
+      fill: none;
+    }
+
+    /* Showcase Cards Grid */
+    section.showcase-section {
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 80px clamp(20px, 2.5vw, 40px) 120px;
+    }
+
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(20px, 2vw, 32px);
+    }
+
+    .showcase-card {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(0, 0, 0, 0.09);
+      border-radius: 28px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 420px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    }
+
+    .showcase-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-green);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-green);
+      background: rgba(5, 150, 105, 0.08);
+      padding: 6px 14px;
+      border-radius: 9999px;
+      width: fit-content;
+      margin-bottom: 20px;
+      border: 1px solid rgba(5, 150, 105, 0.2);
+    }
+
+    .card-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .card-mockup-graphic {
+      margin-top: auto;
+      padding-top: 24px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .metric-badge-box {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 18px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+    }
+
+    .metric-val {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--accent-green);
+      letter-spacing: -0.02em;
+    }
+
+    .metric-sub {
+      font-size: 12px;
+      color: #64748b;
+      text-align: right;
+    }
+
+    /* Connected Footer Section directly on background (No background visual) */
+    footer.connected-footer {
+      width: 100%;
+      max-width: 1640px;
+      margin: 0 auto;
+      padding: 90px clamp(20px, 2.5vw, 40px) 48px;
+      background: transparent;
+      position: relative;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1.15fr 1fr;
+      gap: clamp(24px, 3.5vw, 60px);
+      align-items: flex-start;
+    }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .connected-title {
+      font-size: clamp(32px, 2.8vw, 42px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .connected-desc {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      max-width: 280px;
+      font-weight: 500;
+    }
+
+    .newsletter-form {
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      border-radius: 8px;
+      padding: 4px 6px 4px 14px;
+      max-width: 290px;
+      width: 100%;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .newsletter-form:focus-within {
+      border-color: var(--text-main);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    .newsletter-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-main);
+      padding: 6px 0;
+    }
+
+    .newsletter-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .newsletter-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #0f172a;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .newsletter-btn:hover {
+      background: var(--accent-green);
+      transform: scale(1.05);
+    }
+
+    .newsletter-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: #ffffff;
+      fill: none;
+      stroke-width: 2.2;
+    }
+
+    .footer-heading {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+      margin-bottom: 22px;
+    }
+
+    .footer-links-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .footer-links-list li a {
+      color: var(--text-muted);
+      font-size: 15px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s ease, transform 0.2s ease;
+      display: inline-block;
+    }
+
+    .footer-links-list li a:hover {
+      color: var(--text-main);
+      transform: translateX(2px);
+    }
+
+    .contact-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      font-weight: 500;
+    }
+
+    .contact-info-list a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .contact-info-list a:hover {
+      color: var(--text-main);
+    }
+
+    .social-icons-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .social-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #334155;
+      background: transparent;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .social-icon-btn:hover {
+      border-color: #0f172a;
+      color: #0f172a;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .social-icon-btn svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+    }
+
+    .theme-toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toggle-icon-sun,
+    .toggle-icon-moon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #334155;
+    }
+
+    .toggle-icon-sun svg,
+    .toggle-icon-moon svg {
+      width: 19px;
+      height: 19px;
+      display: block;
+    }
+
+    .theme-switch {
+      width: 44px;
+      height: 24px;
+      background: #0f172a;
+      border-radius: 9999px;
+      position: relative;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.25s ease;
+    }
+
+    .switch-handle {
+      display: block;
+      width: 18px;
+      height: 18px;
+      background: #ffffff;
+      border-radius: 50%;
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      transition: transform 0.25s ease, right 0.25s ease;
+    }
+
+    .theme-switch.theme-light-active {
+      background: #94a3b8;
+    }
+
+    .theme-switch.theme-light-active .switch-handle {
+      transform: translateX(-20px);
+    }
+
+    .footer-divider {
+      width: 100%;
+      height: 1px;
+      background: rgba(0, 0, 0, 0.09);
+      margin-top: 56px;
+      margin-bottom: 28px;
+    }
+
+    .sub-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    .copyright-text {
+      color: #64748b;
+    }
+
+    .legal-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .legal-links a {
+      color: #64748b;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .legal-links a:hover {
+      color: var(--text-main);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1100px) {
+      .hero-title {
+        font-size: 64px;
+      }
+
+      .about-content-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .approach-heading {
+        font-size: 44px;
+      }
+
+      .showcase-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .showcase-card {
+        height: auto;
+        min-height: 360px;
+      }
+
+      .brands-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .brands-logos-row {
+        flex-wrap: wrap;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header.site-header {
+        padding: 20px 24px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      section.hero-section {
+        padding: 20px 24px 40px;
+      }
+
+      .hero-main-row {
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      .hero-title {
+        font-size: 48px;
+      }
+
+      .hero-right {
+        margin-top: 0;
+      }
+
+      .hero-pillars-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        padding-top: 40px;
+      }
+
+      section.approach-section {
+        grid-template-columns: 1fr;
+        padding: 60px 24px;
+        gap: 36px;
+      }
+
+      .approach-right {
+        padding-top: 0;
+      }
+
+      .brands-banner {
+        padding: 36px 24px;
+      }
+
+      section.showcase-section {
+        padding: 40px 24px 80px;
+      }
+
+      footer.site-footer {
+        flex-direction: column;
+        gap: 16px;
+        align-items: flex-start;
+        padding: 30px 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Fixed Scroll Animation Canvas Layer -->
+  <div id="canvas-viewport">
+    <canvas id="scroll-canvas"></canvas>
+  </div>
+
+  <!-- Content Layer Directly on Background (No Dark/Blur Overlays) -->
+  <div id="content-root">
+
+    <!-- Header Navigation -->
+    <header class="site-header">
+      <a href="#" class="brand-logo">CampusX</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#services" class="nav-link">Services</a></li>
+        </ul>
+      </nav>
+      <a href="login.html" class="btn-pill-white">
+        Get in touch
+        <span class="arrow-circle">
+          <svg viewBox="0 0 24 24">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </span>
+      </a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+      <div class="hero-main-row">
+        <!-- Hero Left Column -->
+        <div class="hero-left">
+          <p class="hero-eyebrow">Hey, We're</p>
+          <h1 class="hero-title">
+            Welcome ,<br>
+            The Future <br>
+            Campus
+          </h1>
+        </div>
+
+        <!-- Hero Right Column -->
+        <div class="hero-right">
+          <h2 class="hero-right-title">We turn attention into action.</h2>
+          <p class="hero-right-desc">
+            Data-driven strategies that grow brands, boost visibility, and maximize ROI.
+          </p>
+        </div>
+      </div>
+
+      <!-- Hero Bottom 4 Pillars -->
+      <div class="hero-pillars-grid">
+        <div class="pillar-item">
+          <span class="pillar-num"># 01</span>
+          <span class="pillar-name">Student AI Copilot </span>
+        </div>
+        <div class="pillar-item">
+          <span class="pillar-num"># 02</span>
+          <span class="pillar-name">Faculty AI Assistant</span>
+        </div>
+        <div class="pillar-item">
+          <span class="pillar-num"># 03</span>
+          <span class="pillar-name">Admin Intelligence</span>
+        </div>
+        <div class="pillar-item">
+          <span class="pillar-num"># 04</span>
+          <span class="pillar-name">Anonymous Campus Community</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subsequent Sections directly on background -->
+    <div class="dark-drawer-wrapper">
+
+      <!-- Brands Section -->
+      <section class="brands-banner" id="brands">
+        <p class="brands-label">Trusted by Brands I've Helped Grow</p>
+        <div class="brands-logos-row">
+          <!-- HubSpot -->
+          <div class="brand-item" title="HubSpot">
+            <svg viewBox="0 0 100 30">
+              <path
+                d="M18.8 8.4V4.8C19.7 4.2 20.3 3.2 20.3 2 20.3 0.9 19.4 0 18.3 0s-2 0.9-2 2c0 1.2 0.6 2.2 1.5 2.8v3.6c-1.3 0.4-2.4 1.3-2.9 2.5L7.8 7.3c0.1-0.4 0.2-0.8 0.2-1.3 0-2.2-1.8-4-4-4S0 3.8 0 6s1.8 4 4 4c0.8 0 1.5-0.2 2.1-0.6l7.2 3.6c-0.3 0.8-0.5 1.7-0.5 2.6 0 2.1 0.9 4 2.3 5.3l-2.6 2.6c-0.4-0.1-0.8-0.2-1.3-0.2-2.2 0-4 1.8-4 4s1.8 4 4 4 4-1.8 4-4c0-0.5-0.1-0.9-0.2-1.3l2.6-2.6c1.3 1.4 3.2 2.3 5.3 2.3 4.1 0 7.5-3.4 7.5-7.5 0-3.3-2.2-6.2-5.2-7.1zM4 8c-1.1 0-2-0.9-2-2s0.9-2 2-2 2 0.9 2 2-0.9 2-2 2zm7.2 19.2c-1.1 0-2-0.9-2-2s0.9-2 2-2 2 0.9 2 2-0.9 2-2 2zm7.6-6.4c-2.6 0-4.7-2.1-4.7-4.7s2.1-4.7 4.7-4.7 4.7 2.1 4.7 4.7-2.1 4.7-4.7 4.7z" />
+            </svg>
+            <span>CTT college</span>
+          </div>
+
+          <!-- Meta -->
+          <div class="brand-item" title="Meta">
+            <svg viewBox="0 0 32 20">
+              <path
+                d="M16 11.2c-1.5-2.6-3.4-5.3-5.7-7-2.4-1.8-5-2.2-7.3-1C1 4.4 0 6.8 0 9.8c0 3.6 1.7 6.9 4.3 8.3 2.1 1.2 4.7 0.9 7-0.8 2.2-1.7 4.4-4.8 5.7-7.3zm0 0c1.5-2.6 3.4-5.3 5.7-7 2.4-1.8 5-2.2 7.3-1C31 4.4 32 6.8 32 9.8c0 3.6-1.7 6.9-4.3 8.3-2.1 1.2-4.7 0.9-7-0.8-2.2-1.7-4.4-4.8-5.7-7.3z" />
+            </svg>
+            <span>TTG College</span>
+          </div>
+
+          <!-- Google Ads -->
+          <div class="brand-item" title="Google Ads">
+            <svg viewBox="0 0 28 26">
+              <path
+                d="M4.6 13.3l8.6-13.3c0.9-1.3 2.8-1.7 4.1-0.8l5.2 3.4c1.3 0.9 1.7 2.8 0.8 4.1L14.7 20c-0.9 1.3-2.8 1.7-4.1 0.8L5.4 17.4c-1.3-0.8-1.7-2.7-0.8-4.1z" />
+              <circle cx="21" cy="19" r="4.2" />
+            </svg>
+            <span>PPS College</span>
+          </div>
+
+          <!-- Semrush -->
+          <div class="brand-item" title="Semrush">
+            <svg viewBox="0 0 30 26">
+              <path d="M15 0L19.5 9.1L29.6 10.6L22.3 17.7L24 27.7L15 23L6 27.7L7.7 17.7L0.4 10.6L10.5 9.1L15 0z" />
+            </svg>
+            <span>FFS college</span>
+          </div>
+
+          <!-- Mailchimp -->
+          <div class="brand-item" title="Mailchimp">
+            <svg viewBox="0 0 32 26">
+              <path
+                d="M16 2.5C9.4 2.5 4 7.4 4 13.5c0 4.1 2.4 7.7 6 9.5-0.3-1.4-0.4-2.8-0.3-4.2 1.8 0.6 3.8 0.9 5.8 0.9 2.2 0 4.3-0.4 6.2-1.1 0.1 1.4 0.1 2.9-0.2 4.3 3.8-1.8 6.5-5.5 6.5-9.4 0-6.1-5.4-11-12-11z" />
+            </svg>
+            <span>RKK college</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- About / Who Am I Section -->
+      <section class="about-section" id="about">
+        <div class="about-header-wrap">
+          <div class="about-watermark">ABOUT</div>
+          <span class="about-eyebrow">WE ARE ?</span>
+        </div>
+
+        <div class="about-content-grid">
+          <div class="about-text-col">
+            <h3 class="about-lead-title">Intelligent. Connected. Future-Ready.</h3>
+            <p class="about-lead-desc">
+              CampusX is an AI-powered campus platform designed to make college life smarter and more connected. Our
+              multi-agent AI system helps students with academic guidance, supports faculty with teaching assistance,
+              and empowers administrators with data-driven insights.
+            </p>
+            <p class="about-lead-desc">
+              From personalized learning support to an anonymous campus community, CampusX brings intelligent assistance
+              together in one unified platform.
+            </p>
+
+            <div class="about-actions-row">
+              <a href="#contact" class="btn-download-cv">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download CV
+              </a>
+              <a href="#contact" class="btn-hire-me">
+                Hire Me
+              </a>
+            </div>
+          </div>
+
+          <div class="about-info-col">
+            <div class="about-info-card">
+              <div class="about-info-list">
+                <div class="about-info-row">
+                  <span class="about-info-label">Platform :</span>
+                  <span class="about-info-value">CampusX — Multi-Agent Campus AI</span>
+                </div>
+                <div class="about-info-row">
+                  <span class="about-info-label">Focus :</span>
+                  <span class="about-info-value">AI-Powered Education</span>
+                </div>
+                <div class="about-info-row">
+                  <span class="about-info-label">For :</span>
+                  <span class="about-info-value">Students, Faculty & Administrators</span>
+                </div>
+                <div class="about-info-row">
+                  <span class="about-info-label">Core Features :</span>
+                  <span class="about-info-value">AI Copilots, Academic Insights, Campus Community</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Approach Section -->
+      <section class="approach-section" id="services">
+        <div class="approach-left">
+          <p class="approach-eyebrow">Our Approach</p>
+          <h2 class="approach-heading">
+            <span>Smart Learning.</span>
+            <span>Intelligent Support.</span>
+            <span>Connected Campus.</span>
+          </h2>
+        </div>
+
+        <div class="approach-right">
+          <p class="approach-desc">
+            We combine multi-agent AI, real-time academic data, and intelligent campus services to help students learn
+            smarter, support faculty, and simplify college administration.
+          </p>
+          <div class="approach-cta-row">
+            <p class="cta-subtext">Let's Build a Smarter Campus<br>Together</p>
+            <a href="login.html" class="btn-pill-green">
+              Get in touch
+              <span class="arrow-circle">
+                <svg viewBox="0 0 24 24">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Showcase Cards Section -->
+      <section class="showcase-section">
+        <div class="showcase-grid">
+          <!-- Card 1 -->
+          <div class="showcase-card">
+            <div>
+              <span class="card-badge">✦ Student AI Copilot</span>
+              <h3 class="card-title">Personalized Learning & Academic Guidance</h3>
+              <p class="card-desc">Get intelligent study assistance, personalized academic support, and timetable-based
+                guidance powered by AI and your college data.</p>
+            </div>
+            <div class="card-mockup-graphic">
+              <div class="metric-badge-box">
+                <div>
+                  <div class="metric-val">24/7</div>
+                  <div class="metric-sub" style="text-align: left;">AI Learning Support</div>
+                </div>
+                <div class="metric-sub">Academic Questions<br>Timetable & Study Guidance</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="showcase-card">
+            <div>
+              <span class="card-badge">✦ Faculty AI Assistant</span>
+              <h3 class="card-title">Smarter Teaching & Course Support</h3>
+              <p class="card-desc">Help faculty prepare quizzes, create evaluation rubrics, organize course schedules,
+                and support student learning.</p>
+            </div>
+            <div class="card-mockup-graphic">
+              <div class="metric-badge-box">
+                <div>
+                  <div class="metric-val">3-in-1</div>
+                  <div class="metric-sub" style="text-align: left;">Teaching Assistance</div>
+                </div>
+                <div class="metric-sub">Quiz Generation<br>Course & Assessment Support</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="showcase-card">
+            <div>
+              <span class="card-badge">✦ Admin Intelligence</span>
+              <h3 class="card-title">Data-Driven Campus Management</h3>
+              <p class="card-desc">Give administrators a unified view of academic statistics, department insights, and
+                campus community activity.</p>
+            </div>
+            <div class="card-mockup-graphic">
+              <div class="metric-badge-box">
+                <div>
+                  <div class="metric-val">360°</div>
+                  <div class="metric-sub" style="text-align: left;">Campus Insights</div>
+                </div>
+                <div class="metric-sub">Student & Faculty Reports<br>Community Analytics</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Connected Footer Section directly on background (No background visuals) -->
+      <footer class="connected-footer" id="contact">
+        <div class="footer-grid">
+          <!-- Column 1: Stay Connected -->
+          <div class="footer-col col-stay-connected">
+            <h2 class="connected-title">Stay<br>Connected</h2>
+            <p class="connected-desc">Join our newsletter for the latest updates and exclusive offers.</p>
+            <form class="newsletter-form" id="newsletter-form"
+              onsubmit="event.preventDefault(); this.querySelector('input').value=''; alert('Thank you for subscribing!');">
+              <input type="email" class="newsletter-input" placeholder="Enter your email" required
+                aria-label="Enter your email">
+              <button type="submit" class="newsletter-btn" aria-label="Subscribe">
+                <svg viewBox="0 0 24 24">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </form>
+          </div>
+
+          <!-- Column 2: Quick Links -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Quick Links</h3>
+            <ul class="footer-links-list">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#approach">Products</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Contact Us -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Contact Us</h3>
+            <div class="contact-info-list">
+              <p>123 Innovation Street</p>
+              <p>Tech City, TC 12345</p>
+              <p>Phone: <a href="tel:1234567890">(123) 456-7890</a></p>
+              <p>Email: <a href="mailto:hello@example.com">hello@example.com</a></p>
+            </div>
+          </div>
+
+          <!-- Column 4: Follow Us -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Follow Us</h3>
+            <div class="social-icons-row">
+              <a href="#" class="social-icon-btn" aria-label="Facebook">
+                <svg viewBox="0 0 24 24">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                </svg>
+              </a>
+              <a href="#" class="social-icon-btn" aria-label="Twitter">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+              </a>
+              <a href="#" class="social-icon-btn" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </a>
+              <a href="#" class="social-icon-btn" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.2a1.66 1.66 0 0 0-1.66 1.66c0 .92.74 1.66 1.66 1.66a1.66 1.66 0 0 0 1.66-1.66A1.66 1.66 0 0 0 7.83 6.2z" />
+                </svg>
+              </a>
+            </div>
+
+            <!-- Theme Toggle -->
+            <div class="theme-toggle-row">
+              <span class="toggle-icon-sun" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="5"></circle>
+                  <line x1="12" y1="1" x2="12" y2="3"></line>
+                  <line x1="12" y1="21" x2="12" y2="23"></line>
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                  <line x1="1" y1="12" x2="3" y2="12"></line>
+                  <line x1="21" y1="12" x2="23" y2="12"></line>
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+              </span>
+              <button type="button" class="theme-switch" id="theme-switch-btn" aria-label="Toggle theme">
+                <span class="switch-handle"></span>
+              </button>
+              <span class="toggle-icon-moon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="sub-footer-row">
+          <p class="copyright-text">© 2024 Your Company. All rights reserved.</p>
+          <div class="legal-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Cookie Settings</a>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+
+  </div>
+
+  <!-- Smooth Frame-Scrubbing Canvas Controller -->
+  <script>
+    (function () {
+      'use strict';
+
+      const TOTAL_FRAMES = 300;
+      const LERP_FACTOR = 0.09; // Silky smooth damping factor
+      const BG_COLOR = '#f6f6f6';
+
+      const canvas = document.getElementById('scroll-canvas');
+      const ctx = canvas.getContext('2d', { alpha: false });
+
+      const images = new Array(TOTAL_FRAMES);
+      let targetProgress = 0;
+      let currentProgress = 0;
+      let renderedFrame = -1;
+      let rafId = null;
+      let dpr = 1;
+      let cssWidth = 0;
+      let cssHeight = 0;
+
+      function getFrameUrl(index) {
+        const frameNum = String(index + 1).padStart(3, '0');
+        return `ezgif-frame-${frameNum}.jpg`;
+      }
+
+      function resize() {
+        dpr = window.devicePixelRatio || 1;
+        cssWidth = window.innerWidth;
+        cssHeight = window.innerHeight;
+
+        canvas.width = Math.round(cssWidth * dpr);
+        canvas.height = Math.round(cssHeight * dpr);
+
+        if (renderedFrame >= 0) {
+          drawFrame(renderedFrame);
+        }
+      }
+
+      function drawFrame(index) {
+        let img = images[index];
+
+        // Fallback to nearest loaded frame if current frame is loading
+        if (!img || !img.complete || img.naturalWidth === 0) {
+          for (let offset = 1; offset < TOTAL_FRAMES; offset++) {
+            if (index - offset >= 0 && images[index - offset]?.complete && images[index - offset]?.naturalWidth !== 0) {
+              img = images[index - offset];
+              break;
+            }
+            if (index + offset < TOTAL_FRAMES && images[index + offset]?.complete && images[index + offset]?.naturalWidth !== 0) {
+              img = images[index + offset];
+              break;
+            }
+          }
+        }
+
+        if (!img || !img.complete || img.naturalWidth === 0) return;
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+
+        ctx.fillStyle = BG_COLOR;
+        ctx.fillRect(0, 0, cssWidth, cssHeight);
+
+        const imgW = img.naturalWidth || 1920;
+        const imgH = img.naturalHeight || 1080;
+
+        // background-size: cover, background-position: center (100vw x 100vh without empty spaces or side gaps)
+        const scale = Math.max(cssWidth / imgW, cssHeight / imgH);
+        const drawW = imgW * scale;
+        const drawH = imgH * scale;
+        const drawX = (cssWidth - drawW) / 2;
+        const drawY = (cssHeight - drawH) / 2;
+
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, drawX, drawY, drawW, drawH);
+
+        ctx.restore();
+      }
+
+      function update() {
+        const diff = targetProgress - currentProgress;
+        if (Math.abs(diff) < 0.0001) {
+          currentProgress = targetProgress;
+        } else {
+          currentProgress += diff * LERP_FACTOR;
+        }
+
+        const frameIndex = Math.min(
+          TOTAL_FRAMES - 1,
+          Math.max(0, Math.round(currentProgress * (TOTAL_FRAMES - 1)))
+        );
+
+        if (frameIndex !== renderedFrame) {
+          drawFrame(frameIndex);
+          renderedFrame = frameIndex;
+        }
+
+        if (currentProgress !== targetProgress) {
+          rafId = requestAnimationFrame(update);
+        } else {
+          rafId = null;
+        }
+      }
+
+      function onScroll() {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        targetProgress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+        if (!rafId) {
+          rafId = requestAnimationFrame(update);
+        }
+      }
+
+      window.addEventListener('resize', resize, { passive: true });
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      resize();
+
+      // Priority load first frame
+      const firstImg = new Image();
+      firstImg.src = getFrameUrl(0);
+      images[0] = firstImg;
+      firstImg.onload = () => {
+        if (renderedFrame === -1) {
+          renderedFrame = 0;
+          drawFrame(0);
+        }
+      };
+
+      // Preload all remaining frames
+      for (let i = 1; i < TOTAL_FRAMES; i++) {
+        const img = new Image();
+        img.src = getFrameUrl(i);
+        images[i] = img;
+        if (img.decode) {
+          img.decode().catch(() => { });
+        }
+      }
+
+      // Theme toggle interaction
+      const themeBtn = document.getElementById('theme-switch-btn');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          themeBtn.classList.toggle('theme-light-active');
+        });
+      }
+    })();
+  </script>
+</body>
+
+</html>

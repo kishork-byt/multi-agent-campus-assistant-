@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Portal — AI Agent Copilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap"
+    rel="stylesheet">
+  <script src="college-data.js"></script>
+
+  <style>
+    /* =========================================================
+       STAFF PORTAL — AI AGENT (INSPIRED BY REFERENCE IMAGE)
+       ========================================================= */
+    :root {
+      --primary: #6d28d9;
+      --primary-light: #efeefd;
+      --primary-dark: #5b21b6;
+      --teal: #38b2ac;
+      --orange: #fb7152;
+      --amber: #fbbf24;
+      --emerald: #10b981;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --bg-page: #f8fafc;
+      --card-bg: #ffffff;
+      --border-color: #edf2f7;
+      --capsule-bg: #18191c;
+      --capsule-border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ================= SIDEBAR ================= */
+    aside.sidebar {
+      width: 260px;
+      background: var(--card-bg);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 30px 24px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 10;
+    }
+
+    .brand-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      margin-bottom: 28px;
+    }
+
+    .brand-icon {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 22px;
+    }
+
+    .brand-bar {
+      width: 4px;
+      border-radius: 2px;
+    }
+
+    .bar-1 { height: 14px; background: var(--orange); }
+    .bar-2 { height: 20px; background: var(--amber); }
+    .bar-3 { height: 16px; background: var(--teal); }
+
+    .brand-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #1e293b;
+    }
+
+    /* User Profile */
+    .profile-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      margin-bottom: 10px;
+    }
+
+    .user-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      border: 3px solid #f8fafc;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--emerald);
+      margin-bottom: 4px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--emerald);
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+    }
+
+    .user-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+      margin-bottom: 2px;
+    }
+
+    .user-email {
+      font-size: 12px;
+      color: #94a3b8;
+      font-weight: 500;
+      word-break: break-all;
+    }
+
+    /* Nav Links */
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      z-index: 2;
+    }
+
+    .nav-item a {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      color: #64748b;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .nav-item a:hover {
+      color: #0f172a;
+      background: #f8fafc;
+    }
+
+    .nav-item.active a {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-item svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2.2;
+      stroke: currentColor;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .nav-item.active svg {
+      stroke: var(--primary);
+    }
+
+    .sidebar-wave {
+      position: absolute;
+      bottom: -10px;
+      left: -10px;
+      width: 130px;
+      height: 120px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.55;
+    }
+
+    /* Logout */
+    .logout-box {
+      margin-top: auto;
+      padding-top: 18px;
+      z-index: 2;
+    }
+
+    .btn-logout {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #94a3b8;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      padding: 10px 14px;
+      border-radius: 12px;
+    }
+
+    .btn-logout:hover {
+      color: #ef4444;
+      background: #fef2f2;
+    }
+
+    /* ================= MAIN CONTENT ================= */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      background: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Top bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 36px;
+      border-bottom: 1px solid var(--border-color);
+      background: #ffffff;
+      z-index: 20;
+      flex-shrink: 0;
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: #faf5ff;
+      border: 1px solid #f3e8ff;
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .pill-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.2);
+      animation: pulseAnim 2s infinite;
+    }
+
+    @keyframes pulseAnim {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.15); }
+    }
+
+    .top-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-header-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-header-action:hover {
+      background: #f8fafc;
+      color: #0f172a;
+      border-color: #cbd5e1;
+    }
+
+    /* ================= CHAT WORKSPACE ================= */
+    .agent-workspace {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-y: auto;
+      padding: 0 24px;
+    }
+
+    /* Hero Container: When no messages yet, perfectly centered */
+    .workspace-inner {
+      width: 100%;
+      max-width: 840px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      padding: 24px 0 28px 0;
+      transition: all 0.3s ease;
+    }
+
+    .workspace-inner.is-empty {
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Centered Heading (Exact style from reference image: "What can I help you ship?") */
+    .agent-heading {
+      font-size: 34px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.025em;
+      margin-bottom: 26px;
+      line-height: 1.25;
+      text-align: center;
+      transition: opacity 0.2s;
+    }
+
+    .workspace-inner:not(.is-empty) .agent-heading {
+      display: none !important;
+    }
+
+    /* ================= MESSAGE STREAM ================= */
+    .chat-messages-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+      margin-bottom: 24px;
+    }
+
+    .workspace-inner.is-empty .chat-messages-stream {
+      display: none !important;
+    }
+
+    .msg-row {
+      display: flex;
+      gap: 14px;
+      width: 100%;
+      animation: fadeInMsg 0.25s ease-out;
+    }
+
+    @keyframes fadeInMsg {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg-row.user {
+      justify-content: flex-end;
+    }
+
+    .msg-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .msg-row.ai .msg-avatar {
+      background: #18191c;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .msg-row.user .msg-avatar {
+      background: var(--primary);
+      color: #ffffff;
+      order: 2;
+    }
+
+    .msg-content-card {
+      max-width: 84%;
+      border-radius: 18px;
+      padding: 16px 20px;
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .msg-row.user .msg-content-card {
+      background: #18191c;
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+      order: 1;
+    }
+
+    .msg-row.ai .msg-content-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #1e293b;
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    }
+
+    .msg-header-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .msg-row.user .msg-header-meta {
+      color: #a1a1aa;
+    }
+
+    .msg-content-card p {
+      margin-bottom: 10px;
+    }
+
+    .msg-content-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .msg-content-card ul, .msg-content-card ol {
+      margin: 8px 0 10px 20px;
+    }
+
+    .msg-content-card li {
+      margin-bottom: 6px;
+    }
+
+    .ai-code-snippet {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      margin: 12px 0;
+      overflow-x: auto;
+      border: 1px solid #1e293b;
+    }
+
+    .ai-table-preview {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 13px;
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+
+    .ai-table-preview th {
+      background: #f1f5f9;
+      padding: 9px 12px;
+      text-align: left;
+      font-weight: 700;
+      color: #334155;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .ai-table-preview td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #475569;
+    }
+
+    .ai-action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .btn-action-pill {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #475569;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-action-pill:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: #c4b5fd;
+    }
+
+    /* Typing indicator */
+    .typing-container {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      width: fit-content;
+      margin-left: 50px;
+      margin-bottom: 20px;
+    }
+
+    .typing-container.active {
+      display: flex;
+    }
+
+    .typing-dot {
+      width: 7px;
+      height: 7px;
+      background: #64748b;
+      border-radius: 50%;
+      animation: typingPulse 1.4s infinite ease-in-out both;
+    }
+
+    .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+    .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+    @keyframes typingPulse {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+
+    /* ================= LARGE DARK INPUT CAPSULE (EXACT MATCH TO REFERENCE) ================= */
+    .capsule-form-wrap {
+      width: 100%;
+      max-width: 820px;
+      margin-top: auto;
+      position: relative;
+    }
+
+    .workspace-inner.is-empty .capsule-form-wrap {
+      margin-top: 0;
+    }
+
+    .capsule-box {
+      width: 100%;
+      background: var(--capsule-bg);
+      border-radius: 20px;
+      padding: 16px 20px 14px 20px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--capsule-border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .capsule-box:focus-within {
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 20px 42px rgba(15, 23, 42, 0.24);
+    }
+
+    /* Attachment chip inside capsule */
+    .capsule-attachment-badge {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #e2e8f0;
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      width: fit-content;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .capsule-attachment-badge.active {
+      display: inline-flex;
+    }
+
+    .btn-remove-attachment {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 15px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      padding: 0 2px;
+    }
+
+    .btn-remove-attachment:hover {
+      color: #f87171;
+    }
+
+    /* Textarea / Input field */
+    .capsule-textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 500;
+      line-height: 1.5;
+      resize: none;
+      min-height: 38px;
+      max-height: 140px;
+      padding: 2px 0;
+      font-family: inherit;
+    }
+
+    .capsule-textarea::placeholder {
+      color: #71717a;
+      font-weight: 400;
+    }
+
+    /* Bottom action bar inside capsule */
+    .capsule-bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 4px;
+    }
+
+    /* Left attachment button */
+    .capsule-left-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-tool-icon {
+      background: transparent;
+      border: none;
+      color: #a1a1aa;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-tool-icon:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-tool-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* Right controls: + Project and Send button */
+    .capsule-right-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-project-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px dashed rgba(255, 255, 255, 0.24);
+      color: #d4d4d8;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-project-pill:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.38);
+    }
+
+    .btn-send-capsule {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #a1a1aa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-send-capsule.ready {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-send-capsule.ready:hover {
+      transform: translateY(-1px);
+      background: #f8fafc;
+    }
+
+    .btn-send-capsule svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      stroke-width: 2.4;
+      fill: none;
+    }
+
+    #hiddenFileInput {
+      display: none;
+    }
+
+    /* Quick Suggestion Pills Below Capsule (Hero state) */
+    .hero-prompt-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 24px;
+      max-width: 780px;
+    }
+
+    .workspace-inner:not(.is-empty) .hero-prompt-suggestions {
+      display: none !important;
+    }
+
+    .btn-prompt-chip {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+      padding: 9px 16px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .btn-prompt-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #faf5ff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(109, 40, 217, 0.08);
+    }
+
+    /* ================= PROJECT/COURSE CONTEXT MODAL ================= */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: #ffffff;
+      border-radius: 20px;
+      width: min(92vw, 460px);
+      padding: 26px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-sheet h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .modal-sheet p {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 18px;
+    }
+
+    .context-options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .context-option-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #1e293b;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+
+    .context-option-btn:hover {
+      background: #faf5ff;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      body {
+        flex-direction: column;
+      }
+      aside.sidebar {
+        width: 100%;
+        padding: 20px;
+      }
+      .agent-heading {
+        font-size: 26px;
+        margin-bottom: 20px;
+      }
+      .capsule-box {
+        padding: 14px 16px 12px 16px;
+      }
+      .top-bar {
+        padding: 14px 20px;
+      }
+      .agent-workspace {
+        padding: 0 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= AUTH GUARD SCRIPT ================= -->
+  <script>
+    // Strict Guard: Staff Portal opens ONLY when logged in via the Staff section
+    if (sessionStorage.getItem('portalUserRole') !== 'Staff' || sessionStorage.getItem('staffLoggedIn') !== 'true') {
+      window.location.replace('login.html?role=Staff&authError=required');
+    }
+
+    function logoutStaff(e) {
+      if (e) e.preventDefault();
+      sessionStorage.removeItem('portalUserRole');
+      sessionStorage.removeItem('staffLoggedIn');
+      sessionStorage.removeItem('staffUserName');
+      sessionStorage.removeItem('staffUserEmail');
+      window.location.href = 'login.html?role=Staff';
+    }
+  </script>
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div>
+      <!-- Brand Logo -->
+      <a href="staff-dashboard.html" class="brand-logo-wrap">
+        <div class="brand-icon">
+          <div class="brand-bar bar-1"></div>
+          <div class="brand-bar bar-2"></div>
+          <div class="brand-bar bar-3"></div>
+        </div>
+        <span class="brand-name">Staff Portal</span>
+      </a>
+
+      <!-- Staff Profile -->
+      <div class="profile-card">
+        <div class="avatar-wrapper">
+          <img src="staff-avatar.jpg" alt="Dr. Eleanor Vance" class="user-avatar" id="sidebarAvatar">
+        </div>
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          Faculty Online
+        </div>
+        <h3 class="user-name" id="sidebarName">Dr. Eleanor Vance</h3>
+        <p class="user-email" id="sidebarEmail">eleanor.vance@university.edu</p>
+      </div>
+
+      <!-- Navigation Links -->
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="staff-dashboard.html">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z" />
+            </svg>
+            Dashboard
+          </a>
+        </li>
+        <li class="nav-item active">
+          <a href="staff-ai-agent.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+              <circle cx="12" cy="5" r="2"></circle>
+              <path d="M12 7v4"></path>
+              <line x1="8" y1="16" x2="8.01" y2="16"></line>
+              <line x1="16" y1="16" x2="16.01" y2="16"></line>
+            </svg>
+            AI Agent
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="staff-reports.html">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            Student Report
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="staff-community.html">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            Campus Community
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="staff-timetable.html">
+            <svg viewBox="0 0 24 24">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line>
+              <line x1="3" y1="12" x2="3.01" y2="12"></line>
+              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+            Time Table
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="staff-profile.html">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            Profile
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Decorative Corner Wave -->
+    <svg class="sidebar-wave" viewBox="0 0 100 100" fill="none">
+      <path d="M0 50 C20 40 40 60 60 50 C80 40 100 60 100 50 L100 100 L0 100 Z" fill="#efeefd" />
+    </svg>
+
+    <!-- Logout Box -->
+    <div class="logout-box">
+      <a href="#" class="btn-logout" onclick="logoutStaff(event)">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.2" fill="none">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+        Sign Out
+      </a>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN CHAT PAGE ================= -->
+  <main class="main-content">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <div class="pill-badge">
+          <span class="pill-pulse"></span>
+          <span>Faculty AI Copilot • Online</span>
+        </div>
+      </div>
+      <div class="top-bar-actions">
+        <button type="button" class="btn-header-action" id="btnResetChat" onclick="resetChat()" title="Start a fresh chat">
+          <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.2" fill="none">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          New Chat
+        </button>
+        <a href="staff-dashboard.html" class="btn-header-action">
+          <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.2" fill="none">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          Back to Dashboard
+        </a>
+      </div>
+    </header>
+
+    <!-- Chat Area & Workspace -->
+    <div class="agent-workspace" id="agentWorkspace">
+      <div class="workspace-inner is-empty" id="workspaceInner">
+        <!-- Centered Heading (Exact style & text inspired by reference image) -->
+        <h1 class="agent-heading" id="heroTitle">What can I help you teach today?</h1>
+
+        <!-- Messages Stream (Appears above the capsule when chatting) -->
+        <div class="chat-messages-stream" id="messagesStream"></div>
+
+        <!-- Typing Indicator -->
+        <div class="typing-container" id="typingBox">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <span style="font-size: 12px; font-weight: 600; color: #64748b; margin-left: 6px;">AI Copilot is generating response...</span>
+        </div>
+
+        <!-- Large Dark Message Input Box (Exact visual match to reference image) -->
+        <div class="capsule-form-wrap" id="capsuleWrap">
+          <form class="capsule-box" id="capsuleBox" onsubmit="event.preventDefault(); sendMessage();">
+            <!-- Attached File Badge -->
+            <div class="capsule-attachment-badge" id="attachmentBadge">
+              <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none">
+                <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+              </svg>
+              <span id="attachmentFileName">syllabus_week6.pdf</span>
+              <button type="button" class="btn-remove-attachment" onclick="removeAttachment(event)" title="Remove file">×</button>
+            </div>
+
+            <!-- Textarea / Input -->
+            <textarea class="capsule-textarea" id="capsuleInput" placeholder="Ask AI Agent a question..." rows="1"></textarea>
+
+            <!-- Bottom Row: Attachment Button on left, + Project & Send on right -->
+            <div class="capsule-bottom-bar">
+              <div class="capsule-left-actions">
+                <!-- Attachment Paperclip -->
+                <button type="button" class="btn-tool-icon" id="btnAttach" onclick="triggerAttachmentPicker()" title="Attach document or syllabus">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                  </svg>
+                </button>
+                <input type="file" id="hiddenFileInput" onchange="handleFileSelected(event)">
+              </div>
+
+              <div class="capsule-right-actions">
+                <!-- + Project / Course Pill Button -->
+                <button type="button" class="btn-project-pill" id="btnProjectContext" onclick="openProjectModal()">
+                  <span id="projectPillLabel">+ Project</span>
+                </button>
+
+                <!-- Send Upward Arrow Button -->
+                <button type="submit" class="btn-send-capsule" id="btnSend" title="Send message">
+                  <svg viewBox="0 0 24 24">
+                    <line x1="12" y1="19" x2="12" y2="5"></line>
+                    <polyline points="5 12 12 5 19 12"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Starter Prompt Suggestions (Below input capsule) -->
+          <div class="hero-prompt-suggestions" id="promptSuggestions">
+            <button type="button" class="btn-prompt-chip" id="chipQuiz" onclick="submitQuickPrompt('Draft a 5-question quiz for Database Normalization')">
+              📝 5-Question Quiz on Normalization
+            </button>
+            <button type="button" class="btn-prompt-chip" id="chipRubric" onclick="submitQuickPrompt('Generate a 4-criterion grading rubric for CS420 Capstone Project')">
+              📋 Capstone Project Rubric
+            </button>
+            <button type="button" class="btn-prompt-chip" id="chipAttendance" onclick="submitQuickPrompt('Analyze attendance trends for CS-301 Cloud Computing section')">
+              📊 Attendance Trend Analysis
+            </button>
+            <button type="button" class="btn-prompt-chip" id="chipExam" onclick="submitQuickPrompt('Draft an email announcement for upcoming Midterm Exam schedule')">
+              ✉️ Midterm Exam Notice
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= PROJECT CONTEXT MODAL ================= -->
+  <div class="modal-overlay" id="projectModal" onclick="closeProjectModalOnOverlay(event)">
+    <div class="modal-sheet">
+      <h3>Select Teaching Context</h3>
+      <p>Assign this chat to a specific course module or departmental project:</p>
+
+      <div class="context-options-list">
+        <button type="button" class="context-option-btn" onclick="selectCourseContext('CS420: Cloud Computing')">
+          <span>📚 CS420 — Cloud Computing</span>
+          <span style="font-size: 11.5px; color: #64748b;">Year 3 • 68 Students</span>
+        </button>
+        <button type="button" class="context-option-btn" onclick="selectCourseContext('CS310: Database Systems')">
+          <span>🗄️ CS310 — Database Systems</span>
+          <span style="font-size: 11.5px; color: #64748b;">Year 2 • 54 Students</span>
+        </button>
+        <button type="button" class="context-option-btn" onclick="selectCourseContext('IT205: Web Tech Lab')">
+          <span>💻 IT205 — Web Technology Lab</span>
+          <span style="font-size: 11.5px; color: #64748b;">Year 2 • 64 Students</span>
+        </button>
+        <button type="button" class="context-option-btn" onclick="selectCourseContext('ABET Accreditation 2026')">
+          <span>📑 ABET Accreditation 2026</span>
+          <span style="font-size: 11.5px; color: #64748b;">Faculty Committee</span>
+        </button>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end;">
+        <button type="button" class="btn-header-action" onclick="closeProjectModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CHAT JAVASCRIPT LOGIC ================= -->
+  <script>
+    const capsuleInput = document.getElementById('capsuleInput');
+    const btnSend = document.getElementById('btnSend');
+    const workspaceInner = document.getElementById('workspaceInner');
+    const messagesStream = document.getElementById('messagesStream');
+    const typingBox = document.getElementById('typingBox');
+    const attachmentBadge = document.getElementById('attachmentBadge');
+    const attachmentFileName = document.getElementById('attachmentFileName');
+    const hiddenFileInput = document.getElementById('hiddenFileInput');
+    const projectPillLabel = document.getElementById('projectPillLabel');
+    const projectModal = document.getElementById('projectModal');
+
+    let currentAttachedFile = null;
+    let selectedProjectContext = null;
+
+    // Auto-resize textarea
+    capsuleInput.addEventListener('input', function () {
+      this.style.height = 'auto';
+      this.style.height = Math.min(this.scrollHeight, 140) + 'px';
+      if (this.value.trim().length > 0) {
+        btnSend.classList.add('ready');
+      } else {
+        btnSend.classList.remove('ready');
+      }
+    });
+
+    // Enter key submits (Shift+Enter adds newline)
+    capsuleInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+
+    // Attachment Picker
+    function triggerAttachmentPicker() {
+      hiddenFileInput.click();
+    }
+
+    function handleFileSelected(e) {
+      const file = e.target.files[0];
+      if (file) {
+        currentAttachedFile = file.name;
+        attachmentFileName.textContent = file.name;
+        attachmentBadge.classList.add('active');
+        btnSend.classList.add('ready');
+      }
+    }
+
+    function removeAttachment(e) {
+      if (e) e.stopPropagation();
+      currentAttachedFile = null;
+      attachmentBadge.classList.remove('active');
+      hiddenFileInput.value = '';
+      if (!capsuleInput.value.trim()) {
+        btnSend.classList.remove('ready');
+      }
+    }
+
+    // Project Context Modal
+    function openProjectModal() {
+      projectModal.classList.add('active');
+    }
+
+    function closeProjectModal() {
+      projectModal.classList.remove('active');
+    }
+
+    function closeProjectModalOnOverlay(e) {
+      if (e.target === projectModal) {
+        closeProjectModal();
+      }
+    }
+
+    function selectCourseContext(name) {
+      selectedProjectContext = name;
+      projectPillLabel.textContent = '✓ ' + name.split('—')[0].trim();
+      closeProjectModal();
+      capsuleInput.focus();
+    }
+
+    // Quick starter prompts
+    function submitQuickPrompt(promptText) {
+      capsuleInput.value = promptText;
+      sendMessage();
+    }
+
+    function initPromptChips() {
+      document.getElementById('chipQuiz')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        submitQuickPrompt('Draft a 5-question quiz for Database Normalization');
+      });
+      document.getElementById('chipRubric')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        submitQuickPrompt('Generate a 4-criterion grading rubric for CS420 Capstone Project');
+      });
+      document.getElementById('chipAttendance')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        submitQuickPrompt('Analyze attendance trends for CS-301 Cloud Computing section');
+      });
+      document.getElementById('chipExam')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        submitQuickPrompt('Draft an email announcement for upcoming Midterm Exam schedule');
+      });
+    }
+    initPromptChips();
+
+    let staffChatHistory = [];
+
+    // Send Message
+    async function sendMessage() {
+      const text = capsuleInput.value.trim();
+      if (!text && !currentAttachedFile) return;
+
+      workspaceInner.classList.remove('is-empty');
+
+      let currentFaculty = window.CollegeData ? window.CollegeData.getCurrentFaculty() : null;
+      if (!currentFaculty) {
+        try { currentFaculty = JSON.parse(sessionStorage.getItem('activeFacultyData')); } catch(e) {}
+      }
+      const facultyName = currentFaculty?.name || 'Dr. Eleanor Vance';
+      const facultyInitials = facultyName.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase() || 'EV';
+      const userIdentifier = currentFaculty?.faculty_id || currentFaculty?.email || currentFaculty?.email_id || 'FAC001';
+
+      // Append user message
+      appendUserMessage(text, currentAttachedFile, facultyName, facultyInitials);
+
+      const userQuery = text;
+      const fileContext = currentAttachedFile;
+      capsuleInput.value = '';
+      capsuleInput.style.height = 'auto';
+      removeAttachment();
+      btnSend.classList.remove('ready');
+
+      // Show typing indicator
+      typingBox.classList.add('active');
+      scrollToBottom();
+
+      const fullPrompt = userQuery + (fileContext ? ` [Document Attachment: ${fileContext}]` : '');
+
+      try {
+        const result = await window.CollegeData.sendAiChat({
+          message: fullPrompt,
+          role: 'Staff',
+          userIdentifier: userIdentifier,
+          history: staffChatHistory,
+          projectContext: selectedProjectContext
+        });
+
+        typingBox.classList.remove('active');
+
+        if (result.success && result.response) {
+          staffChatHistory.push(
+            { role: 'user', content: fullPrompt },
+            { role: 'model', content: result.response }
+          );
+
+          const formattedHtml = window.CollegeData.formatAiMarkdown(result.response);
+          appendFacultyAIResponse(formattedHtml, result.model, userQuery);
+        } else {
+          const errorMsg = result.error || 'Failed to generate AI response.';
+          const errorHtml = `
+            <div style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.25); border-radius: 12px; padding: 14px 16px; margin: 4px 0;">
+              <strong style="color: #ef4444;">⚠️ Faculty AI Assistant Notice:</strong>
+              <p style="margin: 4px 0 0; color: #475569; font-size: 13.5px;">${escapeHtml(errorMsg)}</p>
+            </div>
+          `;
+          appendFacultyAIResponse(errorHtml, null, userQuery);
+        }
+      } catch (err) {
+        typingBox.classList.remove('active');
+        appendFacultyAIResponse(`
+          <div style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.25); border-radius: 12px; padding: 14px 16px;">
+            <strong style="color: #ef4444;">⚠️ Connection Error:</strong>
+            <p style="margin: 4px 0 0; color: #475569; font-size: 13.5px;">Could not connect to AI service. Please verify server status.</p>
+          </div>
+        `, null, userQuery);
+      }
+    }
+
+    function appendUserMessage(text, file, facultyName = 'Dr. Eleanor Vance', initials = 'EV') {
+      const row = document.createElement('div');
+      row.className = 'msg-row user';
+
+      let fileHtml = '';
+      if (file) {
+        fileHtml = `<div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.12); padding: 3px 8px; border-radius: 6px; font-size: 11.5px; margin-bottom: 8px;">
+          📎 ${escapeHtml(file)}
+        </div><br>`;
+      }
+
+      row.innerHTML = `
+        <div class="msg-avatar">${escapeHtml(initials)}</div>
+        <div class="msg-content-card">
+          <div class="msg-header-meta">
+            <span>${escapeHtml(facultyName)}</span>
+            <span>Just now</span>
+          </div>
+          ${fileHtml}
+          <p>${escapeHtml(text)}</p>
+        </div>
+      `;
+      messagesStream.appendChild(row);
+      scrollToBottom();
+    }
+
+    function appendFacultyAIResponse(responseHtml, modelName, originalQuery) {
+      const row = document.createElement('div');
+      row.className = 'msg-row ai';
+      row.innerHTML = `
+        <div class="msg-avatar">🤖</div>
+        <div class="msg-content-card">
+          <div class="msg-header-meta">
+            <span>Faculty AI Copilot${modelName ? ` • ${modelName}` : ''}</span>
+            <span>Just now</span>
+          </div>
+          ${responseHtml}
+          <div class="ai-action-buttons">
+            <button class="btn-action-pill" onclick="copySnippet(this, 'AI Generated Response')">📋 Copy Output</button>
+            <button class="btn-action-pill" onclick="alert('Saved to Faculty Workspace')">💾 Save Note</button>
+          </div>
+        </div>
+      `;
+      messagesStream.appendChild(row);
+      scrollToBottom();
+    }
+
+    function copySnippet(btn, title) {
+      const parentCard = btn.closest('.msg-content-card');
+      const textToCopy = parentCard ? parentCard.innerText.replace(/📋 Copy Output|💾 Save Note/g, '').trim() : title;
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        const orig = btn.innerHTML;
+        btn.innerHTML = '✓ Copied!';
+        setTimeout(() => { btn.innerHTML = orig; }, 1800);
+      });
+    }
+
+    function scrollToBottom() {
+      const workspace = document.getElementById('agentWorkspace');
+      workspace.scrollTop = workspace.scrollHeight;
+    }
+
+    function resetChat() {
+      staffChatHistory = [];
+      messagesStream.innerHTML = '';
+      workspaceInner.classList.add('is-empty');
+      removeAttachment();
+      capsuleInput.value = '';
+      capsuleInput.style.height = 'auto';
+      btnSend.classList.remove('ready');
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/[&<>"']/g, function (m) {
+        return {
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#039;'
+        }[m];
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      let fac = null;
+      if (window.CollegeData && typeof window.CollegeData.getCurrentFaculty === 'function') {
+        fac = window.CollegeData.getCurrentFaculty();
+      }
+      if (!fac) {
+        try { fac = JSON.parse(sessionStorage.getItem('activeFacultyData') || localStorage.getItem('activeFacultyData')); } catch (e) {}
+      }
+
+      if (fac) {
+        const nameEl = document.getElementById('sidebarName');
+        const emailEl = document.getElementById('sidebarEmail');
+        if (nameEl && fac.name) nameEl.textContent = fac.name;
+        const email = fac.email_id || fac.email || (fac.faculty_id ? `${fac.faculty_id.toLowerCase()}@skitm.edu` : '');
+        if (emailEl && email) emailEl.textContent = email;
+      }
+    });
+  </script>
+</body>
+
+</html>

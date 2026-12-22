@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal — Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <script src="college-data.js"></script>
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f3f4fa;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      padding: 16px;
+      gap: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ========================================================
+       SIDEBAR
+       ======================================================== */
+    aside.sidebar {
+      width: 250px;
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 28px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.02);
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #0f172a;
+      margin-bottom: 28px;
+    }
+
+    .brand-icon {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 22px;
+    }
+
+    .brand-bar {
+      width: 4px;
+      border-radius: 2px;
+    }
+
+    .bar-1 {
+      height: 14px;
+      background: #fb7152;
+    }
+
+    .bar-2 {
+      height: 20px;
+      background: #fbbf24;
+    }
+
+    .bar-3 {
+      height: 16px;
+      background: #38b2ac;
+    }
+
+    .brand-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #1e293b;
+    }
+
+    /* User Profile */
+    .profile-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      width: 80px;
+      height: 80px;
+      margin-bottom: 8px;
+    }
+
+    .user-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      border: 3px solid #f8fafc;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #10b981;
+      margin-bottom: 4px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background: #10b981;
+      border-radius: 50%;
+    }
+
+    .user-name {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+      margin-bottom: 2px;
+    }
+
+    .user-email {
+      font-size: 12.5px;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    /* Nav Links */
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 2;
+    }
+
+    .nav-item a {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      color: #64748b;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .nav-item a:hover {
+      color: #0f172a;
+      background: #f8fafc;
+    }
+
+    .nav-item.active a {
+      background: #efeefd;
+      color: #6d28d9;
+      font-weight: 700;
+    }
+
+    .nav-item svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2.2;
+      stroke: currentColor;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .nav-item.active svg {
+      fill: currentColor;
+      stroke: none;
+    }
+
+    /* Sidebar Decorative Wave */
+    .sidebar-wave {
+      position: absolute;
+      bottom: -10px;
+      left: -10px;
+      width: 130px;
+      height: 120px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.55;
+    }
+
+    /* Back Link */
+    .logout-box {
+      margin-top: auto;
+      padding-top: 20px;
+      z-index: 2;
+    }
+
+    .btn-logout {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #94a3b8;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s ease;
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .btn-logout:hover {
+      color: #ef4444;
+      background: #fef2f2;
+    }
+
+    /* ========================================================
+       MAIN PROFILE CONTENT
+       ======================================================== */
+    main.main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      padding: 12px 10px;
+      min-width: 0;
+    }
+
+    /* Header Bar */
+    .dashboard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .welcome-header h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .welcome-header p {
+      font-size: 14px;
+      color: #94a3b8;
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-secondary-action {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-secondary-action:hover {
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary-action {
+      background: #1e2433;
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(30, 36, 51, 0.18);
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary-action:hover {
+      background: #0f172a;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(30, 36, 51, 0.25);
+    }
+
+    /* ========================================================
+       HERO BANNER CARD
+       ======================================================== */
+    .profile-hero-card {
+      background: #ffffff;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.03);
+      position: relative;
+    }
+
+    .hero-banner {
+      height: 125px;
+      background: linear-gradient(135deg, #8155ec 0%, #47b9b9 55%, #fb7152 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.2) 1.5px, transparent 1.5px);
+      background-size: 16px 16px;
+      opacity: 0.6;
+    }
+
+    .hero-content-wrap {
+      padding: 0 28px 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: -50px;
+      position: relative;
+    }
+
+    .hero-profile-info {
+      display: flex;
+      align-items: flex-end;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .hero-avatar-box {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 4px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      flex-shrink: 0;
+    }
+
+    .hero-avatar-box img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .hero-avatar-badge {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #10b981;
+      border: 3px solid #ffffff;
+    }
+
+    .hero-text-meta h2 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-enrolled {
+      font-size: 11px;
+      font-weight: 700;
+      background: #ecfdf5;
+      color: #059669;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      letter-spacing: normal;
+    }
+
+    .hero-subtext {
+      font-size: 14px;
+      color: #64748b;
+      font-weight: 600;
+      margin-top: 3px;
+    }
+
+    .hero-id-tags {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .id-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 4px 10px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Hero Quick Stat Badges */
+    .hero-quick-stats {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat-pill {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stat-pill-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-purple {
+      background: #efeefd;
+      color: #8155ec;
+    }
+
+    .icon-teal {
+      background: #e6fffa;
+      color: #38b2ac;
+    }
+
+    .icon-coral {
+      background: #fff1ee;
+      color: #fb7152;
+    }
+
+    .stat-pill-data p {
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-pill-data h4 {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    /* ========================================================
+       GRID CONTENT COLUMNS
+       ======================================================== */
+    .profile-details-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+    }
+
+    .profile-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Card Box */
+    .profile-card-box {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+    }
+
+    .card-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .card-box-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-box-title svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 2.2;
+      stroke: #8155ec;
+      fill: none;
+    }
+
+    .card-action-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: #8155ec;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .card-action-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Information Field Lists */
+    .info-fields-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px 22px;
+    }
+
+    .info-field-item.full-width {
+      grid-column: span 2;
+    }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+
+    .field-value {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-verified {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: #ecfdf5;
+      color: #059669;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 9999px;
+    }
+
+    /* Academic Grades Table / Semester Cards */
+    .semester-sgpa-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .sem-item {
+      background: #f8fafc;
+      border: 1px solid #f1f5f9;
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sem-item:hover {
+      border-color: #8155ec;
+      transform: translateY(-2px);
+    }
+
+    .sem-item.current {
+      background: #efeefd;
+      border-color: #c4b5fd;
+    }
+
+    .sem-name {
+      font-size: 11.5px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .sem-score {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 2px;
+    }
+
+    .sem-item.current .sem-score {
+      color: #6d28d9;
+    }
+
+    /* Skills Badges */
+    .skills-category-group {
+      margin-bottom: 18px;
+    }
+
+    .skills-category-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .category-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .skill-tags-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.2s ease;
+    }
+
+    .skill-tag:hover {
+      transform: translateY(-1px);
+    }
+
+    .tag-purple {
+      background: #efeefd;
+      color: #6d28d9;
+      border: 1px solid #ddd6fe;
+    }
+
+    .tag-teal {
+      background: #e6fffa;
+      color: #0f766e;
+      border: 1px solid #99f6e4;
+    }
+
+    .tag-coral {
+      background: #fff1ee;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+    }
+
+    .tag-slate {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Certifications List */
+    .cert-item-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #f8fafc;
+      margin-bottom: 10px;
+      transition: background 0.2s ease;
+    }
+
+    .cert-item-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .cert-item-row:hover {
+      background: #f1f5f9;
+    }
+
+    .cert-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #8155ec;
+    }
+
+    .cert-icon-box svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 2;
+      stroke: currentColor;
+      fill: none;
+    }
+
+    .cert-text h5 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .cert-text p {
+      font-size: 12px;
+      color: #94a3b8;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* Enrolled Projects Mini Row */
+    .project-mini-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: #f8fafc;
+      margin-bottom: 10px;
+    }
+
+    .project-mini-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .mini-project-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mini-project-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .dot-purple {
+      background: #8155ec;
+    }
+
+    .dot-teal {
+      background: #47b9b9;
+    }
+
+    .dot-coral {
+      background: #fb7152;
+    }
+
+    .mini-project-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .mini-project-meta {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .mini-project-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    /* ========================================================
+       MODAL: EDIT PROFILE
+       ======================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 28px;
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.16);
+      transform: translateY(20px) scale(0.97);
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      padding: 24px 28px 18px;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+
+    .btn-modal-close {
+      background: transparent;
+      border: none;
+      font-size: 22px;
+      line-height: 1;
+      color: #94a3b8;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 8px;
+      transition: color 0.2s;
+    }
+
+    .btn-modal-close:hover {
+      color: #0f172a;
+    }
+
+    .modal-body {
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 11px 15px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      font-family: inherit;
+      font-size: 14px;
+      color: #0f172a;
+      background: #f8fafc;
+      transition: all 0.2s ease;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: #8155ec;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(129, 85, 236, 0.12);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .modal-footer {
+      padding: 18px 28px 24px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .btn-modal-cancel {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      color: #64748b;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 13.5px;
+      transition: all 0.2s;
+    }
+
+    .btn-modal-cancel:hover {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .btn-modal-save {
+      background: #1e2433;
+      color: #ffffff;
+      border: none;
+      font-weight: 700;
+      padding: 11px 22px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 13.5px;
+      box-shadow: 0 4px 12px rgba(30, 36, 51, 0.18);
+      transition: all 0.2s;
+    }
+
+    .btn-modal-save:hover {
+      background: #0f172a;
+      transform: translateY(-1px);
+    }
+
+    /* Toast Notification */
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1000;
+    }
+
+    .toast-msg.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ========================================================
+       RESPONSIVE BREAKPOINTS
+       ======================================================== */
+    @media (max-width: 1024px) {
+      body {
+        flex-direction: column;
+      }
+
+      aside.sidebar {
+        width: 100%;
+      }
+
+      .profile-details-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-content-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-quick-stats {
+        width: 100%;
+      }
+
+      .info-fields-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .info-field-item.full-width {
+        grid-column: span 1;
+      }
+
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div>
+      <!-- Brand Logo -->
+      <a href="dashboard.html" class="brand-logo-wrap">
+        <div class="brand-icon">
+          <div class="brand-bar bar-1"></div>
+          <div class="brand-bar bar-2"></div>
+          <div class="brand-bar bar-3"></div>
+        </div>
+        <span class="brand-name">Student Portal</span>
+      </a>
+
+      <!-- User Profile -->
+      <div class="profile-card">
+        <div class="avatar-wrapper">
+          <img src="kishor-avatar.jpg" alt="Kishor K" class="user-avatar" id="sidebarAvatar">
+        </div>
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          Online
+        </div>
+        <h3 class="user-name" id="sidebarName">Kishor K</h3>
+        <p class="user-email" id="sidebarEmail">kishor.k@gmail.com</p>
+      </div>
+
+      <!-- Navigation Links -->
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="dashboard.html">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z" />
+            </svg>
+            Dashboard
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="ai-agent.html">
+            <svg viewBox="0 0 24 24">
+              <path d="M18 20V10M12 20V4M6 20v-6" />
+            </svg>
+            AI Agent
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="ai-certification.html">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="6"></circle>
+              <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path>
+            </svg>
+            AI Certification Hub
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="timetable.html">
+            <svg viewBox="0 0 24 24">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line>
+              <line x1="3" y1="12" x2="3.01" y2="12"></line>
+              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+            Time Table
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="community.html">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            Campus community
+          </a>
+        </li>
+        <li class="nav-item active">
+          <a href="profile.html">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            Profile
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Decorative Corner Wave -->
+    <svg class="sidebar-wave" viewBox="0 0 100 100" fill="none">
+      <path d="M0 60 C30 40, 60 70, 100 30 L100 100 L0 100 Z" fill="#47b9b9" opacity="0.35" />
+      <path d="M0 80 C40 60, 70 90, 100 60 L100 100 L0 100 Z" fill="#38b2ac" opacity="0.45" />
+    </svg>
+
+    <!-- Logout / Back to Website Link -->
+    <div class="logout-box">
+      <a href="login.html" class="btn-logout" title="Sign out to Login page">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+        Sign Out
+      </a>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="main-content">
+    <!-- Header -->
+    <header class="dashboard-header">
+      <div class="welcome-header">
+        <h1>Student Profile <span>🎓</span></h1>
+        <p>Review and manage your academic credentials, personal info & achievements</p>
+      </div>
+
+      <div class="header-actions">
+        <a href="dashboard.html" class="btn-secondary-action">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.2" fill="none">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          Back to Dashboard
+        </a>
+        <button type="button" class="btn-primary-action" onclick="openEditModal()">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.2" fill="none">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+          </svg>
+          Edit Profile
+        </button>
+      </div>
+    </header>
+
+    <!-- Profile Hero Card -->
+    <section class="profile-hero-card">
+      <div class="hero-banner">
+        <div class="hero-banner-pattern"></div>
+      </div>
+
+      <div class="hero-content-wrap">
+        <div class="hero-profile-info">
+          <div class="hero-avatar-box">
+            <img src="kishor-avatar.jpg" alt="Kishor K" id="mainAvatarImg">
+            <span class="hero-avatar-badge" title="Active Student"></span>
+          </div>
+          <div class="hero-text-meta">
+            <h2>
+              <span id="displayFullName">Kishor Kumar</span>
+              <span class="badge-enrolled">Enrolled</span>
+            </h2>
+            <p class="hero-subtext" id="displayProgram">B.Tech in Computer Science & Engineering</p>
+            <div class="hero-id-tags">
+              <span class="id-tag">
+                <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2" fill="none">
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                  <line x1="7" y1="8" x2="17" y2="8"></line>
+                  <line x1="7" y1="12" x2="13" y2="12"></line>
+                </svg>
+                ID: CS2023-8492
+              </span>
+              <span class="id-tag">
+                <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2" fill="none">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+                Year 3 • Semester 6
+              </span>
+              <span class="id-tag">
+                <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2" fill="none">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                Chennai Campus
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Quick Stat Badges -->
+        <div class="hero-quick-stats">
+          <div class="hero-stat-pill">
+            <div class="stat-pill-icon icon-purple">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </div>
+            <div class="stat-pill-data">
+              <p>CGPA</p>
+              <h4>8.84</h4>
+            </div>
+          </div>
+
+          <div class="hero-stat-pill">
+            <div class="stat-pill-icon icon-teal">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <polyline points="16 11 18 13 22 9"></polyline>
+              </svg>
+            </div>
+            <div class="stat-pill-data">
+              <p>Attendance</p>
+              <h4>92%</h4>
+            </div>
+          </div>
+
+          <div class="hero-stat-pill">
+            <div class="stat-pill-icon icon-coral">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 3z">
+                </path>
+              </svg>
+            </div>
+            <div class="stat-pill-data">
+              <p>Streak</p>
+              <h4>14 Days</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profile Details 2-Column Grid -->
+    <div class="profile-details-grid">
+      <!-- Left Column: Personal Information & Skills -->
+      <div class="profile-col">
+        <!-- Personal Information Card -->
+        <div class="profile-card-box">
+          <div class="card-box-header">
+            <h3 class="card-box-title">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              Personal Information
+            </h3>
+            <span class="card-action-link" onclick="openEditModal()">Edit</span>
+          </div>
+
+          <div class="info-fields-grid">
+            <div class="info-field-item">
+              <p class="field-label">Full Name</p>
+              <p class="field-value" id="valFullName">Kishor Kumar</p>
+            </div>
+            <div class="info-field-item">
+              <p class="field-label">Date of Birth</p>
+              <p class="field-value">14 August 2004</p>
+            </div>
+            <div class="info-field-item">
+              <p class="field-label">Gender</p>
+              <p class="field-value">Male</p>
+            </div>
+            <div class="info-field-item">
+              <p class="field-label">Blood Group</p>
+              <p class="field-value">O+ Positive</p>
+            </div>
+            <div class="info-field-item">
+              <p class="field-label">Email Address</p>
+              <p class="field-value" id="valEmail">
+                kishor.k@gmail.com
+                <span class="badge-verified">✓ Verified</span>
+              </p>
+            </div>
+            <div class="info-field-item">
+              <p class="field-label">Phone Number</p>
+              <p class="field-value" id="valPhone">+91 98765 43210</p>
+            </div>
+            <div class="info-field-item">
+              <p class="field-label">Emergency Contact</p>
+              <p class="field-value">+91 98765 12345 (Father)</p>
+            </div>
+            <div class="info-field-item">
+              <p class="field-label">Nationality</p>
+              <p class="field-value">Indian</p>
+            </div>
+            <div class="info-field-item full-width">
+              <p class="field-label">Residential Address</p>
+              <p class="field-value" id="valAddress">Flat 402, Skyline Residency, Anna Nagar, Chennai, Tamil Nadu — 600040</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skills & Competencies Card -->
+        <div class="profile-card-box">
+          <div class="card-box-header">
+            <h3 class="card-box-title">
+              <svg viewBox="0 0 24 24">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              Technical Skills & Tools
+            </h3>
+            <span class="card-action-link" onclick="openEditModal()">Add Skill</span>
+          </div>
+
+          <div class="skills-category-group">
+            <h4 class="category-title">Programming & Development</h4>
+            <div class="skill-tags-flex" id="skillsContainer">
+              <span class="skill-tag tag-purple">JavaScript (ES6+)</span>
+              <span class="skill-tag tag-purple">TypeScript</span>
+              <span class="skill-tag tag-purple">React.js</span>
+              <span class="skill-tag tag-purple">Node.js</span>
+              <span class="skill-tag tag-purple">Python</span>
+              <span class="skill-tag tag-purple">C++</span>
+            </div>
+          </div>
+
+          <div class="skills-category-group">
+            <h4 class="category-title">Design & Architecture</h4>
+            <div class="skill-tags-flex">
+              <span class="skill-tag tag-teal">Figma</span>
+              <span class="skill-tag tag-teal">UI/UX Prototyping</span>
+              <span class="skill-tag tag-teal">Design Systems</span>
+              <span class="skill-tag tag-teal">Wireframing</span>
+            </div>
+          </div>
+
+          <div class="skills-category-group">
+            <h4 class="category-title">Databases & Cloud</h4>
+            <div class="skill-tags-flex">
+              <span class="skill-tag tag-coral">PostgreSQL</span>
+              <span class="skill-tag tag-coral">MongoDB</span>
+              <span class="skill-tag tag-coral">Docker</span>
+              <span class="skill-tag tag-coral">Git & GitHub</span>
+              <span class="skill-tag tag-coral">AWS Cloud</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Academic Details, Certifications & Projects -->
+      <div class="profile-col">
+        <!-- Academic Details Card -->
+        <div class="profile-card-box">
+          <div class="card-box-header">
+            <h3 class="card-box-title">
+              <svg viewBox="0 0 24 24">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+              Academic Details
+            </h3>
+            <span class="id-tag" id="valBatchTag">Batch 2023–2027</span>
+          </div>
+
+          <div class="info-fields-grid">
+            <div class="info-field-item">
+              <p class="field-label">Institution</p>
+              <p class="field-value" id="valInstitution">Sri Krishna Institute of Technology and Management (SKITM)</p>
+            </div>
+            <div class="info-field-item">
+              <p class="field-label">Degree</p>
+              <p class="field-value" id="valDegree">B.Tech (Honours)</p>
+            </div>
+            <div class="info-field-item">
+              <p class="field-label">Department</p>
+              <p class="field-value" id="valDept">Computer Science & Engg.</p>
+            </div>
+            <div class="info-field-item">
+              <p class="field-label">Faculty Mentor</p>
+              <p class="field-value" id="valMentor">Dr. R. Subramanian</p>
+            </div>
+            <div class="info-field-item">
+              <p class="field-label">Total Credits</p>
+              <p class="field-value">138 / 160 Completed</p>
+            </div>
+            <div class="info-field-item">
+              <p class="field-label">Active Backlogs</p>
+              <p class="field-value" style="color: #059669;">0 (Nil)</p>
+            </div>
+          </div>
+
+          <div style="margin-top: 18px;">
+            <p class="field-label">Semester-wise SGPA Performance</p>
+            <div class="semester-sgpa-grid">
+              <div class="sem-item">
+                <p class="sem-name">Sem 1</p>
+                <p class="sem-score">8.12</p>
+              </div>
+              <div class="sem-item">
+                <p class="sem-name">Sem 2</p>
+                <p class="sem-score">8.35</p>
+              </div>
+              <div class="sem-item">
+                <p class="sem-name">Sem 3</p>
+                <p class="sem-score">8.50</p>
+              </div>
+              <div class="sem-item">
+                <p class="sem-name">Sem 4</p>
+                <p class="sem-score">8.68</p>
+              </div>
+              <div class="sem-item">
+                <p class="sem-name">Sem 5</p>
+                <p class="sem-score">8.76</p>
+              </div>
+              <div class="sem-item current">
+                <p class="sem-name">Sem 6 (Now)</p>
+                <p class="sem-score">8.84</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Projects Mini Card -->
+        <div class="profile-card-box">
+          <div class="card-box-header">
+            <h3 class="card-box-title">
+              <svg viewBox="0 0 24 24">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+              </svg>
+              Active Student Projects
+            </h3>
+            <a href="dashboard.html" class="card-action-link">View All</a>
+          </div>
+
+          <div class="project-mini-row">
+            <div class="mini-project-left">
+              <span class="mini-project-dot dot-purple"></span>
+              <div>
+                <p class="mini-project-title">Web Development</p>
+                <p class="mini-project-meta">10 tasks assigned</p>
+              </div>
+            </div>
+            <span class="mini-project-badge">60% Done</span>
+          </div>
+
+          <div class="project-mini-row">
+            <div class="mini-project-left">
+              <span class="mini-project-dot dot-teal"></span>
+              <div>
+                <p class="mini-project-title">Mobile App Design</p>
+                <p class="mini-project-meta">12 tasks assigned</p>
+              </div>
+            </div>
+            <span class="mini-project-badge">40% Done</span>
+          </div>
+
+          <div class="project-mini-row">
+            <div class="mini-project-left">
+              <span class="mini-project-dot dot-coral"></span>
+              <div>
+                <p class="mini-project-title">Facebook Brand UI Kit</p>
+                <p class="mini-project-meta">24 tasks assigned</p>
+              </div>
+            </div>
+            <span class="mini-project-badge">22% Done</span>
+          </div>
+        </div>
+
+        <!-- Certifications & Awards Card -->
+        <div class="profile-card-box">
+          <div class="card-box-header">
+            <h3 class="card-box-title">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="7"></circle>
+                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+              </svg>
+              Certifications & Honors
+            </h3>
+          </div>
+
+          <div class="cert-item-row">
+            <div class="cert-icon-box">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+              </svg>
+            </div>
+            <div class="cert-text">
+              <h5>AWS Certified Cloud Practitioner</h5>
+              <p>Amazon Web Services • Valid thru Dec 2027</p>
+            </div>
+          </div>
+
+          <div class="cert-item-row">
+            <div class="cert-icon-box">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 14 14"></polyline>
+              </svg>
+            </div>
+            <div class="cert-text">
+              <h5>Meta Front-End Developer Specialization</h5>
+              <p>Coursera / Meta • Verified Certificate</p>
+            </div>
+          </div>
+
+          <div class="cert-item-row">
+            <div class="cert-icon-box">
+              <svg viewBox="0 0 24 24">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                <path d="M4 22h16"></path>
+                <path d="M10 14.66V17c0 .55-.45 1-1 1H7v2h10v-2h-2c-.55 0-1-.45-1-1v-2.34c3.27-.63 6-3.47 6-7.32V4H4v5.34c0 3.85 2.73 6.69 6 7.32z"></path>
+              </svg>
+            </div>
+            <div class="cert-text">
+              <h5>Dean’s Academic Merit Award (2025)</h5>
+              <p>Top 5% CGPA Academic Distinction</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= EDIT PROFILE MODAL ================= -->
+  <div class="modal-overlay" id="editModalOverlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Edit Student Profile</h3>
+        <button type="button" class="btn-modal-close" onclick="closeEditModal()" aria-label="Close modal">×</button>
+      </div>
+
+      <form id="editProfileForm" onsubmit="handleProfileSave(event)">
+        <div class="modal-body">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="inputFullName">Full Name</label>
+              <input type="text" id="inputFullName" class="form-input" value="Kishor Kumar" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="inputPhone">Phone Number</label>
+              <input type="tel" id="inputPhone" class="form-input" value="+91 98765 43210" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputEmail">Email Address</label>
+            <input type="email" id="inputEmail" class="form-input" value="kishor.k@gmail.com" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputProgram">Program / Specialization</label>
+            <input type="text" id="inputProgram" class="form-input" value="B.Tech in Computer Science & Engineering" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputAddress">Residential Address</label>
+            <textarea id="inputAddress" class="form-textarea" rows="2" required>Flat 402, Skyline Residency, Anna Nagar, Chennai, Tamil Nadu — 600040</textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="inputSkills">Add Technical Skill (comma-separated)</label>
+            <input type="text" id="inputSkills" class="form-input" placeholder="e.g. Next.js, GraphQL, Redis">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-modal-cancel" onclick="closeEditModal()">Cancel</button>
+          <button type="submit" class="btn-modal-save">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-msg" id="toastMsg">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#10b981" stroke-width="2.5">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+    </svg>
+    Profile updated successfully!
+  </div>
+
+  <script>
+    function openEditModal() {
+      document.getElementById('editModalOverlay').classList.add('active');
+    }
+
+    function closeEditModal() {
+      document.getElementById('editModalOverlay').classList.remove('active');
+    }
+
+    // Close on overlay click
+    document.getElementById('editModalOverlay').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeEditModal();
+      }
+    });
+
+    function showToast(message) {
+      const toast = document.getElementById('toastMsg');
+      if (message) toast.innerHTML = `
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#10b981" stroke-width="2.5">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        ${message}
+      `;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    async function handleProfileSave(event) {
+      event.preventDefault();
+      const newName = document.getElementById('inputFullName').value.trim();
+      const newEmail = document.getElementById('inputEmail').value.trim();
+      const newPhone = document.getElementById('inputPhone').value.trim();
+      const newAddress = document.getElementById('inputAddress').value.trim();
+      const newProgram = document.getElementById('inputProgram').value.trim();
+      const newSkills = document.getElementById('inputSkills').value.trim();
+
+      if (newName) {
+        document.getElementById('displayFullName').textContent = newName;
+        document.getElementById('valFullName').textContent = newName;
+        document.getElementById('sidebarName').textContent = newName;
+      }
+
+      if (newEmail) {
+        document.getElementById('valEmail').innerHTML = `${newEmail} <span class="badge-verified">✓ Verified</span>`;
+        document.getElementById('sidebarEmail').textContent = newEmail;
+      }
+
+      if (newPhone) {
+        document.getElementById('valPhone').textContent = newPhone;
+      }
+
+      if (newAddress) {
+        document.getElementById('valAddress').textContent = newAddress;
+      }
+
+      if (newProgram) {
+        document.getElementById('displayProgram').textContent = newProgram;
+      }
+
+      if (newSkills) {
+        const skillsContainer = document.getElementById('skillsContainer');
+        const list = newSkills.split(',').map(s => s.trim()).filter(Boolean);
+        list.forEach(skill => {
+          const span = document.createElement('span');
+          span.className = 'skill-tag tag-purple';
+          span.textContent = skill;
+          skillsContainer.appendChild(span);
+        });
+        document.getElementById('inputSkills').value = '';
+      }
+
+      closeEditModal();
+
+      // Persist profile updates to MongoDB / backend API
+      let st = window.CollegeData ? window.CollegeData.getCurrentStudent() : null;
+      if (!st) {
+        try { st = JSON.parse(sessionStorage.getItem('activeStudentData') || localStorage.getItem('activeStudentData')); } catch (e) {}
+      }
+
+      const updatePayload = {};
+      if (newName) updatePayload.name = newName;
+      if (newEmail) updatePayload.email = newEmail;
+      if (newPhone) updatePayload.phone = newPhone;
+      if (newAddress) updatePayload.address = newAddress;
+      if (newSkills) updatePayload.skills = newSkills;
+
+      if (window.CollegeData && st && (st.roll_no || st.rollNo)) {
+        const studentId = st.roll_no || st.rollNo;
+        try {
+          const res = await window.CollegeData.updateStudentProfile(studentId, updatePayload);
+          if (res?.success) {
+            showToast('Profile updated & synchronized to database! ✓');
+            return;
+          } else {
+            console.warn('API update response:', res?.error);
+          }
+        } catch (err) {
+          console.warn('API update failed:', err);
+        }
+      }
+
+      showToast('Profile information saved successfully!');
+    }
+
+    // Populate profile if student data is loaded from dataset
+    document.addEventListener('DOMContentLoaded', () => {
+      let st = null;
+      if (window.CollegeData) {
+        st = window.CollegeData.getCurrentStudent();
+      }
+      if (!st) {
+        const stored = sessionStorage.getItem('activeStudentData') || localStorage.getItem('activeStudentData');
+        if (stored) {
+          try { st = JSON.parse(stored); } catch(e) {}
+        }
+      }
+      if (st) {
+        if (st.name) {
+          const dn = document.getElementById('displayFullName');
+          if (dn) dn.textContent = st.name;
+          const vn = document.getElementById('valFullName');
+          if (vn) vn.textContent = st.name;
+          const sn = document.getElementById('sidebarName');
+          if (sn) sn.textContent = st.name;
+          const inputName = document.getElementById('inputFullName');
+          if (inputName) inputName.value = st.name;
+        }
+        const email = st.email || st.email_id;
+        if (email) {
+          const ve = document.getElementById('valEmail');
+          if (ve) ve.innerHTML = `${email} <span class="badge-verified">✓ Verified</span>`;
+          const se = document.getElementById('sidebarEmail');
+          if (se) se.textContent = email;
+          const inputEmail = document.getElementById('inputEmail');
+          if (inputEmail) inputEmail.value = email;
+        }
+        if (st.roll_no) {
+          const idTag = document.querySelector('.hero-id-tags .id-tag');
+          if (idTag) idTag.innerHTML = `
+            <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2" fill="none">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <line x1="7" y1="8" x2="17" y2="8"></line>
+              <line x1="7" y1="12" x2="13" y2="12"></line>
+            </svg>
+            ID: ${st.roll_no}
+          `;
+        }
+        if (st.dept) {
+          const prog = `B.Tech in ${st.dept}`;
+          const dp = document.getElementById('displayProgram');
+          if (dp) dp.textContent = prog;
+          const inputProg = document.getElementById('inputProgram');
+          if (inputProg) inputProg.value = prog;
+
+          const valDept = document.getElementById('valDept');
+          if (valDept) valDept.textContent = `Department of ${st.dept}`;
+        }
+        if (st.year) {
+          const tags = document.querySelectorAll('.hero-id-tags .id-tag');
+          if (tags.length >= 2) {
+            tags[1].innerHTML = `
+              <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2" fill="none">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+              ${st.year}
+            `;
+          }
+          const batchTag = document.getElementById('valBatchTag');
+          if (batchTag) batchTag.textContent = `${st.year} Batch`;
+        }
+        if (st.cgpa) {
+          const cgpaVal = document.querySelector('.hero-stat-pill .stat-pill-data h4');
+          if (cgpaVal) cgpaVal.textContent = parseFloat(st.cgpa).toFixed(2);
+        }
+        if (st.address) {
+          const va = document.getElementById('valAddress');
+          if (va) va.textContent = st.address;
+          const inputAddr = document.getElementById('inputAddress');
+          if (inputAddr) inputAddr.value = st.address;
+        }
+
+        // Institution
+        const valInst = document.getElementById('valInstitution');
+        if (valInst) {
+          valInst.textContent = 'Sri Krishna Institute of Technology and Management (SKITM)';
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>

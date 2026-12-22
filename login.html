@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Welcome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="college-data.js"></script>
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      width: 100%;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #11081a url('login-bg.jpg') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+      padding: 24px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Back to Home Button */
+    .back-home-link {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255, 255, 255, 0.85);
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 10px 18px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      z-index: 10;
+    }
+    .back-home-link:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      transform: translateX(-2px);
+    }
+    .back-home-link svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+    }
+
+    /* Glassmorphic Login Container */
+    .login-card {
+      width: min(92vw, 440px);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 28px;
+      padding: 44px 38px 36px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Header & Role Navigation */
+    .card-title {
+      font-size: 30px;
+      font-weight: 600;
+      color: #ffffff;
+      text-align: center;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+
+    .role-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .role-btn {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.7);
+      font-family: inherit;
+      font-size: 19px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 4px;
+      transition: color 0.2s ease;
+    }
+    .role-btn:hover {
+      color: #ffffff;
+    }
+    .role-btn.active {
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 6px;
+      text-decoration-thickness: 2.5px;
+    }
+
+    .role-divider {
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 18px;
+      font-weight: 400;
+      user-select: none;
+    }
+
+    /* Form Fields */
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .input-field {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 9999px;
+      padding: 15px 24px;
+      font-family: inherit;
+      font-size: 15px;
+      color: #ffffff;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .input-field::placeholder {
+      color: rgba(255, 255, 255, 0.75);
+    }
+    .input-field:focus {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.6);
+      box-shadow: 0 0 16px rgba(255, 255, 255, 0.12);
+    }
+
+    /* Submit Button (Burgundy / Wine Red matching reference) */
+    .btn-login {
+      width: 100%;
+      background: #6f2641;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      border: none;
+      border-radius: 9999px;
+      padding: 14px 0;
+      margin-top: 4px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(111, 38, 65, 0.45);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn-login:hover {
+      background: #842c4d;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(111, 38, 65, 0.6);
+    }
+    .btn-login:active {
+      transform: translateY(0);
+    }
+
+    /* Links Row */
+    .links-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px;
+      font-size: 13.5px;
+    }
+    .auth-link {
+      color: rgba(255, 255, 255, 0.75);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .auth-link:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+    .auth-link.signup-link {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Divider */
+    .dashed-divider {
+      width: 100%;
+      height: 1px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.25);
+      margin: 28px 0 20px;
+    }
+
+    .or-text {
+      text-align: center;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 18px;
+      user-select: none;
+    }
+
+    /* Social Logins */
+    .social-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .social-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .social-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .social-btn.google-btn {
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    }
+    .social-btn.facebook-btn {
+      background: #1877F2;
+      box-shadow: 0 4px 14px rgba(24, 119, 242, 0.35);
+    }
+
+    @media (max-width: 480px) {
+      .login-card {
+        padding: 36px 24px 28px;
+        border-radius: 22px;
+      }
+      .card-title {
+        font-size: 26px;
+      }
+      .role-btn {
+        font-size: 17px;
+      }
+      .back-home-link {
+        top: 16px;
+        left: 16px;
+        padding: 8px 14px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Back to Home navigation -->
+  <a href="index.html" class="back-home-link" aria-label="Back to main page">
+    <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+    <span>Back to Home</span>
+  </a>
+
+  <!-- Centered Login Card -->
+  <div class="login-card">
+    <h1 class="card-title">Welcome</h1>
+
+    <!-- Notification Banner if redirected -->
+    <div id="authNotice" style="display: none; background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 14px; padding: 10px 14px; margin-bottom: 16px; color: #fecaca; font-size: 13px; text-align: center; line-height: 1.4;">
+      Access Restricted: Please sign in through the Staff section below to access the Staff Portal.
+    </div>
+
+    <!-- Role Tabs -->
+    <div class="role-tabs" role="tablist">
+      <button type="button" class="role-btn active" data-role="Student" role="tab" aria-selected="true" id="tabStudent">Student</button>
+      <span class="role-divider">|</span>
+      <button type="button" class="role-btn" data-role="Staff" role="tab" aria-selected="false" id="tabStaff">Staff</button>
+      <span class="role-divider">|</span>
+      <button type="button" class="role-btn" data-role="Admin" role="tab" aria-selected="false" id="tabAdmin">Admin</button>
+    </div>
+
+    <!-- Login Form -->
+    <form class="login-form" id="loginForm" method="post" onsubmit="handleLoginSubmit(event);">
+      <input type="text" class="input-field" id="email" placeholder="Student Email / Roll Number" required autocomplete="username">
+      <input type="password" class="input-field" id="password" placeholder="Password" required autocomplete="current-password">
+      <button type="submit" class="btn-login" id="loginSubmitBtn">LOGIN</button>
+
+      <div class="links-row">
+        <a href="#" class="auth-link">Forgot Password ?</a>
+        <a href="dashboard.html" class="auth-link signup-link" id="signupLink">Sign Up</a>
+      </div>
+    </form>
+
+    <!-- Dashed Line -->
+    <div class="dashed-divider"></div>
+
+    <p class="or-text">OR LOGIN WITH</p>
+
+    <!-- Social Buttons -->
+    <div class="social-row">
+      <!-- Google -->
+      <button type="button" class="social-btn google-btn" aria-label="Sign in with Google">
+        <svg viewBox="0 0 24 24" width="22" height="22">
+          <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.5 1 3.7 3.6 1.9 7.3l3.7 2.9C6.5 7.4 9 5 12 5z"/>
+          <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.8z"/>
+          <path fill="#FBBC05" d="M5.6 14.8c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3L1.9 7.3C.7 9.7 0 12 0 12s.7 2.3 1.9 4.7l3.7-2.9z"/>
+          <path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3 0-5.5-2.4-6.4-5.2L1.9 16c1.8 3.7 5.6 7 10.1 7z"/>
+        </svg>
+      </button>
+
+      <!-- Facebook -->
+      <button type="button" class="social-btn facebook-btn" aria-label="Sign in with Facebook">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="#ffffff">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Verified Credentials Helper -->
+    <div style="margin-top: 20px; text-align: center; font-size: 11.5px; color: rgba(255,255,255,0.75); background: rgba(0,0,0,0.22); border-radius: 12px; padding: 9px 12px; border: 1px dashed rgba(255,255,255,0.2); line-height: 1.45;">
+      <span style="font-weight: 700; color: #ffffff;">Verified Demo Credentials:</span><br>
+      Student: <code style="color: #fde047; font-weight: 600;">23BBA001</code> / <code style="color: #fde047; font-weight: 600;">Student@123</code><br>
+      Staff: <code style="color: #fde047; font-weight: 600;">FAC001</code> / <code style="color: #fde047; font-weight: 600;">Faculty@123</code>
+    </div>
+  </div>
+
+  <script>
+    let currentRole = 'Student';
+    const roleButtons = document.querySelectorAll('.role-btn');
+    const emailInput = document.getElementById('email');
+    const signupLink = document.getElementById('signupLink');
+    const authNotice = document.getElementById('authNotice');
+
+    function selectRole(role) {
+      currentRole = role;
+      roleButtons.forEach(b => {
+        const isMatch = b.getAttribute('data-role') === role;
+        b.classList.toggle('active', isMatch);
+        b.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+      });
+
+      if (role === 'Staff') {
+        emailInput.placeholder = 'Staff Email / Faculty ID';
+        signupLink.style.display = 'none';
+      } else if (role === 'Student') {
+        emailInput.placeholder = 'Student Email / Roll Number';
+        signupLink.style.display = 'inline';
+        signupLink.href = 'dashboard.html';
+      } else {
+        emailInput.placeholder = 'Admin ID / Email';
+        signupLink.style.display = 'none';
+      }
+    }
+
+    roleButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectRole(btn.getAttribute('data-role'));
+      });
+    });
+
+    // Check URL parameters for direct role or auth notices
+    const urlParams = new URLSearchParams(window.location.search);
+    const requestedRole = urlParams.get('role');
+    const authError = urlParams.get('authError');
+
+    if (requestedRole && ['Student', 'Staff', 'Admin'].includes(requestedRole)) {
+      selectRole(requestedRole);
+    }
+
+    if (authError === 'required') {
+      authNotice.style.display = 'block';
+      if (requestedRole === 'Admin') {
+        authNotice.textContent = 'Access Restricted: Please sign in through the Admin section below to access the Admin Dashboard.';
+        selectRole('Admin');
+      } else if (requestedRole === 'Student') {
+        authNotice.textContent = 'Authentication Required: Valid session token needed. Please sign in with your student credentials to access Student AI Copilot.';
+        selectRole('Student');
+      } else {
+        authNotice.textContent = 'Access Restricted: Please sign in through the Staff section below to access the Staff Portal.';
+        selectRole('Staff');
+      }
+    }
+
+    async function handleLoginSubmit(event) {
+      event.preventDefault();
+      const loginId = emailInput.value.trim();
+      const pass = document.getElementById('password').value;
+      const submitBtn = document.getElementById('loginSubmitBtn');
+      const origBtnText = submitBtn.textContent;
+
+      if (!loginId || !pass) {
+        authNotice.style.display = 'block';
+        authNotice.style.background = 'rgba(239, 68, 68, 0.25)';
+        authNotice.style.color = '#fecaca';
+        authNotice.style.border = '1px solid rgba(239, 68, 68, 0.45)';
+        authNotice.textContent = 'Please enter both your login ID/Roll Number and password.';
+        return;
+      }
+
+      submitBtn.textContent = 'LOGGING IN...';
+      submitBtn.disabled = true;
+
+      let authUser = null;
+      if (window.CollegeData) {
+        try {
+          authUser = await window.CollegeData.authenticate(currentRole, loginId, pass);
+        } catch (e) {
+          console.warn('Authentication check failed:', e);
+        }
+      }
+
+      submitBtn.textContent = origBtnText;
+      submitBtn.disabled = false;
+
+      // Guard: strictly enforce valid authentication
+      if (!authUser) {
+        authNotice.style.display = 'block';
+        authNotice.style.background = 'rgba(239, 68, 68, 0.25)';
+        authNotice.style.color = '#fecaca';
+        authNotice.style.border = '1px solid rgba(239, 68, 68, 0.45)';
+        authNotice.textContent = 'Authentication failed: Invalid credentials. Please check your username/roll number and password.';
+        return;
+      }
+
+      authNotice.style.display = 'none';
+
+      if (currentRole === 'Staff') {
+        // Authenticate into Staff Portal (Dual Storage)
+        sessionStorage.setItem('portalUserRole', 'Staff');
+        localStorage.setItem('portalUserRole', 'Staff');
+        sessionStorage.setItem('staffLoggedIn', 'true');
+        localStorage.setItem('staffLoggedIn', 'true');
+        sessionStorage.setItem('staffUserName', authUser.name);
+        localStorage.setItem('staffUserName', authUser.name);
+        sessionStorage.setItem('staffUserEmail', authUser.email || loginId);
+        localStorage.setItem('staffUserEmail', authUser.email || loginId);
+        sessionStorage.setItem('activeFacultyData', JSON.stringify(authUser));
+        localStorage.setItem('activeFacultyData', JSON.stringify(authUser));
+        window.location.href = 'staff-dashboard.html';
+      } else if (currentRole === 'Student') {
+        // Authenticate into Student Portal (Dual Storage)
+        sessionStorage.setItem('portalUserRole', 'Student');
+        localStorage.setItem('portalUserRole', 'Student');
+        sessionStorage.setItem('staffLoggedIn', 'false');
+        sessionStorage.setItem('adminLoggedIn', 'false');
+        sessionStorage.setItem('studentUserName', authUser.name);
+        localStorage.setItem('studentUserName', authUser.name);
+        sessionStorage.setItem('studentUserEmail', authUser.email || loginId);
+        localStorage.setItem('studentUserEmail', authUser.email || loginId);
+        if (window.CollegeData) {
+          window.CollegeData.setCurrentStudent(authUser);
+        } else {
+          sessionStorage.setItem('activeStudentData', JSON.stringify(authUser));
+          localStorage.setItem('activeStudentData', JSON.stringify(authUser));
+        }
+        window.location.href = 'dashboard.html';
+      } else if (currentRole === 'Admin') {
+        // Authenticate into Admin Dashboard (Dual Storage)
+        sessionStorage.setItem('portalUserRole', 'Admin');
+        localStorage.setItem('portalUserRole', 'Admin');
+        sessionStorage.setItem('adminLoggedIn', 'true');
+        localStorage.setItem('adminLoggedIn', 'true');
+        sessionStorage.setItem('adminUserName', authUser.name);
+        localStorage.setItem('adminUserName', authUser.name);
+        sessionStorage.setItem('adminUserEmail', authUser.email || loginId);
+        localStorage.setItem('adminUserEmail', authUser.email || loginId);
+        sessionStorage.setItem('activeAdminData', JSON.stringify(authUser));
+        localStorage.setItem('activeAdminData', JSON.stringify(authUser));
+        window.location.href = 'admin-dashboard.html';
+      }
+    }
+  </script>
+</body>
+</html>

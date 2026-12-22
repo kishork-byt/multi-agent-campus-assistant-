@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal — Timetable</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <script src="college-data.js"></script>
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f3f4fa;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      padding: 16px;
+      gap: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ========================================================
+       SIDEBAR (MATCHING DASHBOARD & PROFILE)
+       ======================================================== */
+    aside.sidebar {
+      width: 250px;
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 28px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.02);
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #0f172a;
+      margin-bottom: 28px;
+    }
+
+    .brand-icon {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 22px;
+    }
+
+    .brand-bar {
+      width: 4px;
+      border-radius: 2px;
+    }
+
+    .bar-1 {
+      height: 14px;
+      background: #fb7152;
+    }
+
+    .bar-2 {
+      height: 20px;
+      background: #fbbf24;
+    }
+
+    .bar-3 {
+      height: 16px;
+      background: #38b2ac;
+    }
+
+    .brand-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #1e293b;
+    }
+
+    /* User Profile */
+    .profile-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      width: 80px;
+      height: 80px;
+      margin-bottom: 8px;
+    }
+
+    .user-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      border: 3px solid #f8fafc;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #10b981;
+      margin-bottom: 4px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background: #10b981;
+      border-radius: 50%;
+    }
+
+    .user-name {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+      margin-bottom: 2px;
+    }
+
+    .user-email {
+      font-size: 12.5px;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    /* Nav Links */
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 2;
+    }
+
+    .nav-item a {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      color: #64748b;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .nav-item a:hover {
+      color: #0f172a;
+      background: #f8fafc;
+    }
+
+    .nav-item.active a {
+      background: #efeefd;
+      color: #6d28d9;
+      font-weight: 700;
+    }
+
+    .nav-item svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2.2;
+      stroke: currentColor;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .nav-item.active svg {
+      fill: currentColor;
+      stroke: none;
+    }
+
+    /* Sidebar Decorative Wave */
+    .sidebar-wave {
+      position: absolute;
+      bottom: -10px;
+      left: -10px;
+      width: 130px;
+      height: 120px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.55;
+    }
+
+    /* Logout Box */
+    .logout-box {
+      margin-top: auto;
+      padding-top: 20px;
+      z-index: 2;
+    }
+
+    .btn-logout {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #94a3b8;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.2s ease;
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .btn-logout:hover {
+      color: #ef4444;
+      background: #fef2f2;
+    }
+
+    /* ========================================================
+       MAIN TIMETABLE CONTENT
+       ======================================================== */
+    main.main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 12px 10px;
+      min-width: 0;
+    }
+
+    /* Header Bar */
+    .dashboard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .welcome-header h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .welcome-header p {
+      font-size: 14px;
+      color: #94a3b8;
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-action-outline {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-action-outline:hover {
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+    }
+
+    .btn-action-primary {
+      background: #1e2433;
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(30, 36, 51, 0.18);
+      transition: all 0.2s ease;
+    }
+
+    .btn-action-primary:hover {
+      background: #0f172a;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(30, 36, 51, 0.25);
+    }
+
+    /* Filter Bar */
+    .timetable-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 12px 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+    }
+
+    .filter-chips-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      border: none;
+      background: #f8fafc;
+      color: #64748b;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .filter-chip:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .filter-chip.active {
+      background: #1e2433;
+      color: #ffffff;
+    }
+
+    .chip-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .indicator-blue {
+      background: #60a5fa;
+    }
+
+    .indicator-purple {
+      background: #c084fc;
+    }
+
+    .indicator-orange {
+      background: #fb923c;
+    }
+
+    .week-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-nav-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #64748b;
+      transition: all 0.2s;
+    }
+
+    .btn-nav-arrow:hover {
+      color: #0f172a;
+      border-color: #cbd5e1;
+      background: #f8fafc;
+    }
+
+    .week-label {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+
+    /* ========================================================
+       WEEKLY CALENDAR MODEL (BASED ON REFERENCE IMAGE)
+       ======================================================== */
+    .timetable-board-card {
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 22px 24px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.02);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      overflow: hidden;
+    }
+
+    /* Top Date Pills Row (Sun 7, Mon 8, Tue 9 ...) */
+    .week-days-pills-row {
+      display: grid;
+      grid-template-columns: 60px repeat(7, 1fr);
+      gap: 12px;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .cal-icon-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cal-icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cal-icon-btn:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .day-pill-btn {
+      background: #f8fafc;
+      border: 1px solid #f1f5f9;
+      border-radius: 18px;
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: #64748b;
+    }
+
+    .day-pill-btn:hover {
+      background: #f1f5f9;
+      transform: translateY(-2px);
+    }
+
+    .day-pill-btn.active {
+      background: #181c26;
+      border-color: #181c26;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(24, 28, 38, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .day-pill-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: inherit;
+    }
+
+    .day-pill-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: inherit;
+      line-height: 1;
+    }
+
+    /* Timetable Grid View */
+    .timetable-grid-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .timetable-grid-layout {
+      min-width: 860px;
+      display: grid;
+      grid-template-columns: 60px repeat(7, 1fr);
+      gap: 12px;
+      position: relative;
+    }
+
+    /* Time Axis Column */
+    .time-axis-col {
+      display: flex;
+      flex-direction: column;
+      padding-top: 10px;
+    }
+
+    .time-slot-label {
+      height: 90px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #94a3b8;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    /* Day Columns */
+    .day-schedule-col {
+      position: relative;
+      background: #fafafc;
+      border-radius: 18px;
+      min-height: 540px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border: 1px dashed rgba(226, 232, 240, 0.8);
+      transition: background 0.2s ease;
+    }
+
+    .day-schedule-col.highlighted-day {
+      background: #f5f4fc;
+      border-color: #ddd6fe;
+    }
+
+    /* Class Cards matching Reference Model */
+    .class-card {
+      border-radius: 18px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+    }
+
+    .class-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Height variants based on duration */
+    .card-h-1hr {
+      min-height: 90px;
+    }
+
+    .card-h-1-5hr {
+      min-height: 125px;
+    }
+
+    .card-h-2hr {
+      min-height: 165px;
+    }
+
+    /* Card Themes directly matching the reference photo */
+    /* 1. Lecture: Periwinkle / Light Blue */
+    .card-lecture {
+      background: #dbeafe;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+    }
+
+    .card-lecture .card-time-slot {
+      color: #3b82f6;
+    }
+
+    .card-lecture .class-menu-btn {
+      color: #60a5fa;
+    }
+
+    /* 2. Discussion: Soft Lavender / Purple */
+    .card-discussion {
+      background: #f3e8ff;
+      border: 1px solid #e9d5ff;
+      color: #581c87;
+    }
+
+    .card-discussion .card-time-slot {
+      color: #9333ea;
+    }
+
+    .card-discussion .class-menu-btn {
+      color: #c084fc;
+    }
+
+    /* 3. Practice / Lab: Soft Warm Peach / Orange */
+    .card-practice {
+      background: #ffedd5;
+      border: 1px solid #fed7aa;
+      color: #7c2d12;
+    }
+
+    .card-practice .card-time-slot {
+      color: #ea580c;
+    }
+
+    .card-practice .class-menu-btn {
+      color: #fb923c;
+    }
+
+    /* Card Inner Elements */
+    .card-top-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .class-type-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .class-menu-btn {
+      background: transparent;
+      border: none;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 0.8;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+
+    .card-time-slot {
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .class-subject-name {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .card-faculty-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .faculty-avatar-img {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .faculty-avatar-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.8);
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .faculty-name-text {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Empty Slot Spacer */
+    .slot-spacer-1hr {
+      height: 75px;
+    }
+
+    .slot-spacer-half {
+      height: 40px;
+    }
+
+    /* Quick Today Summary Bar */
+    .timetable-today-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .summary-stat-box {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.02);
+    }
+
+    .summary-stat-box h4 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .summary-stat-box p {
+      font-size: 12px;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .stat-badge-round {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Modal for Class Details */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 28px;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.16);
+      transform: translateY(20px) scale(0.97);
+      transition: all 0.25s ease;
+      overflow: hidden;
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header-banner {
+      padding: 24px 28px 18px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .modal-body {
+      padding: 22px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-detail-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #f8fafc;
+    }
+
+    .modal-detail-row:last-child {
+      border-bottom: none;
+    }
+
+    .modal-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+
+    .modal-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .modal-footer {
+      padding: 18px 28px 24px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    /* Toast */
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1000;
+    }
+
+    .toast-msg.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ========================================================
+       RESPONSIVE BREAKPOINTS
+       ======================================================== */
+    @media (max-width: 1024px) {
+      body {
+        flex-direction: column;
+      }
+
+      aside.sidebar {
+        width: 100%;
+      }
+
+      .timetable-today-summary {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .timetable-filter-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <div>
+      <!-- Brand Logo -->
+      <a href="dashboard.html" class="brand-logo-wrap">
+        <div class="brand-icon">
+          <div class="brand-bar bar-1"></div>
+          <div class="brand-bar bar-2"></div>
+          <div class="brand-bar bar-3"></div>
+        </div>
+        <span class="brand-name">Student Portal</span>
+      </a>
+
+      <!-- User Profile -->
+      <div class="profile-card">
+        <div class="avatar-wrapper">
+          <img src="kishor-avatar.jpg" alt="Kishor K" class="user-avatar">
+        </div>
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          Online
+        </div>
+        <h3 class="user-name">Kishor K</h3>
+        <p class="user-email">kishor.k@gmail.com</p>
+      </div>
+
+      <!-- Navigation Links -->
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="dashboard.html">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z" />
+            </svg>
+            Dashboard
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="ai-agent.html">
+            <svg viewBox="0 0 24 24">
+              <path d="M18 20V10M12 20V4M6 20v-6" />
+            </svg>
+            AI Agent
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="ai-certification.html">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="6"></circle>
+              <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path>
+            </svg>
+            AI Certification Hub
+          </a>
+        </li>
+        <li class="nav-item active">
+          <a href="timetable.html">
+            <svg viewBox="0 0 24 24">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line>
+              <line x1="3" y1="12" x2="3.01" y2="12"></line>
+              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+            Time Table
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="community.html">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            Campus community
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="profile.html">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            Profile
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Decorative Corner Wave -->
+    <svg class="sidebar-wave" viewBox="0 0 100 100" fill="none">
+      <path d="M0 60 C30 40, 60 70, 100 30 L100 100 L0 100 Z" fill="#47b9b9" opacity="0.35" />
+      <path d="M0 80 C40 60, 70 90, 100 60 L100 100 L0 100 Z" fill="#38b2ac" opacity="0.45" />
+    </svg>
+
+    <!-- Logout / Back to Website Link -->
+    <div class="logout-box">
+      <a href="login.html" class="btn-logout" title="Sign out to Login page">
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+        Sign Out
+      </a>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="main-content">
+    <!-- Header -->
+    <header class="dashboard-header">
+      <div class="welcome-header">
+        <h1>Weekly Timetable <span>📅</span></h1>
+        <p>Semester 6 • B.Tech Computer Science & Engineering (Fall 2026)</p>
+      </div>
+
+      <div class="header-actions">
+        <a href="dashboard.html" class="btn-action-outline">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.2" fill="none">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          Back to Dashboard
+        </a>
+        <button type="button" class="btn-action-primary" onclick="showToast('Schedule exported to Google Calendar!')">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.2" fill="none">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Export Calendar
+        </button>
+      </div>
+    </header>
+
+    <!-- Timetable Filter & Navigation Bar -->
+    <section class="timetable-filter-bar">
+      <!-- Category Filter Chips -->
+      <div class="filter-chips-wrap">
+        <button type="button" class="filter-chip active" onclick="filterClasses('all', this)">
+          All Sessions
+        </button>
+        <button type="button" class="filter-chip" onclick="filterClasses('lecture', this)">
+          <span class="chip-indicator indicator-blue"></span>
+          Lecture (Blue)
+        </button>
+        <button type="button" class="filter-chip" onclick="filterClasses('discussion', this)">
+          <span class="chip-indicator indicator-purple"></span>
+          Discussion (Purple)
+        </button>
+        <button type="button" class="filter-chip" onclick="filterClasses('practice', this)">
+          <span class="chip-indicator indicator-orange"></span>
+          Practice / Lab (Orange)
+        </button>
+      </div>
+
+      <!-- Week Date Navigation -->
+      <div class="week-nav-group">
+        <button type="button" class="btn-nav-arrow" onclick="prevWeek()" title="Previous Week">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <span class="week-label" id="currentWeekRange">Oct 7 – Oct 13, 2026</span>
+        <button type="button" class="btn-nav-arrow" onclick="nextWeek()" title="Next Week">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Timetable Board Card (Designed exactly as model reference) -->
+    <section class="timetable-board-card">
+      <!-- 7 Days Pills Header Row -->
+      <div class="week-days-pills-row">
+        <!-- Calendar Action Icon -->
+        <div class="cal-icon-cell">
+          <button type="button" class="cal-icon-btn" title="Jump to Today" onclick="selectDay(2)">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Sun 7 -->
+        <button type="button" class="day-pill-btn" onclick="selectDay(0)">
+          <span class="day-pill-name">Sun</span>
+          <span class="day-pill-num">7</span>
+        </button>
+
+        <!-- Mon 8 -->
+        <button type="button" class="day-pill-btn" onclick="selectDay(1)">
+          <span class="day-pill-name">Mon</span>
+          <span class="day-pill-num">8</span>
+        </button>
+
+        <!-- Tue 9 (Selected / Active exactly like reference image) -->
+        <button type="button" class="day-pill-btn active" onclick="selectDay(2)">
+          <span class="day-pill-name">Tue</span>
+          <span class="day-pill-num">9</span>
+        </button>
+
+        <!-- Wed 10 -->
+        <button type="button" class="day-pill-btn" onclick="selectDay(3)">
+          <span class="day-pill-name">Wed</span>
+          <span class="day-pill-num">10</span>
+        </button>
+
+        <!-- Thu 11 -->
+        <button type="button" class="day-pill-btn" onclick="selectDay(4)">
+          <span class="day-pill-name">Thu</span>
+          <span class="day-pill-num">11</span>
+        </button>
+
+        <!-- Fri 12 -->
+        <button type="button" class="day-pill-btn" onclick="selectDay(5)">
+          <span class="day-pill-name">Fri</span>
+          <span class="day-pill-num">12</span>
+        </button>
+
+        <!-- Sat 13 -->
+        <button type="button" class="day-pill-btn" onclick="selectDay(6)">
+          <span class="day-pill-name">Sat</span>
+          <span class="day-pill-num">13</span>
+        </button>
+      </div>
+
+      <!-- Timetable Scroll Grid -->
+      <div class="timetable-grid-scroll">
+        <div class="timetable-grid-layout">
+          <!-- Time Slots Axis Column -->
+          <div class="time-axis-col">
+            <div class="time-slot-label">8:00</div>
+            <div class="time-slot-label">9:00</div>
+            <div class="time-slot-label">10:00</div>
+            <div class="time-slot-label">11:00</div>
+            <div class="time-slot-label">12:00</div>
+            <div class="time-slot-label">13:00</div>
+          </div>
+
+          <!-- COLUMN 1: Sun 7 -->
+          <div class="day-schedule-col" data-day="0">
+            <!-- 8:00 - 9:30 Lecture (Adam S.) -->
+            <div class="class-card card-lecture card-h-1-5hr" onclick="openClassModal('Lecture', 'Cloud Computing & Virtualization', '8:00 - 9:30', 'Adam S.', 'Hall A-102', 'CS301')">
+              <div>
+                <div class="card-top-header">
+                  <span class="class-type-title">Lecture</span>
+                  <button type="button" class="class-menu-btn" title="Options">···</button>
+                </div>
+                <div class="card-time-slot">8:00–9:30</div>
+                <div class="class-subject-name">Cloud Computing</div>
+              </div>
+              <div class="card-faculty-row">
+                <img src="ezgif-frame-001.jpg" alt="Adam S." class="faculty-avatar-img">
+                <span class="faculty-name-text">Adam S.</span>
+              </div>
+            </div>
+
+            <!-- Spacer from 9:30 to 11:30 -->
+            <div class="slot-spacer-1hr"></div>
+
+            <!-- 11:30 - 13:30 Lecture -->
+            <div class="class-card card-lecture card-h-2hr" onclick="openClassModal('Lecture', 'Applied Computer Networks', '11:30 - 13:30', 'Prof. Vance L.', 'Lab C-201', 'CS304')">
+              <div>
+                <div class="card-top-header">
+                  <span class="class-type-title">Lecture</span>
+                  <button type="button" class="class-menu-btn" title="Options">···</button>
+                </div>
+                <div class="card-time-slot">11:30–13:30</div>
+                <div class="class-subject-name">Computer Networks</div>
+              </div>
+              <div class="card-faculty-row">
+                <img src="ezgif-frame-002.jpg" alt="Faculty" class="faculty-avatar-img">
+                <span class="faculty-name-text">Vance L.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMN 2: Mon 8 -->
+          <div class="day-schedule-col" data-day="1">
+            <!-- Spacer 8:00 to 9:00 -->
+            <div class="slot-spacer-half"></div>
+
+            <!-- 9:00 - 10:30 Practice (Kristopher H.) -->
+            <div class="class-card card-practice card-h-1-5hr" onclick="openClassModal('Practice', 'Mobile App Development Lab', '9:00 - 10:30', 'Kristopher H.', 'iOS Lab - 302', 'CS308')">
+              <div>
+                <div class="card-top-header">
+                  <span class="class-type-title">Practice</span>
+                  <button type="button" class="class-menu-btn" title="Options">···</button>
+                </div>
+                <div class="card-time-slot">9:00–10:30</div>
+                <div class="class-subject-name">Mobile App Lab</div>
+              </div>
+              <div class="card-faculty-row">
+                <img src="ezgif-frame-003.jpg" alt="Kristopher H." class="faculty-avatar-img">
+                <span class="faculty-name-text">Kristopher H.</span>
+              </div>
+            </div>
+
+            <!-- Spacer -->
+            <div class="slot-spacer-1hr"></div>
+
+            <!-- 12:30 - 13:30 Practice -->
+            <div class="class-card card-practice card-h-1hr" onclick="openClassModal('Practice', 'Database Management Lab', '12:30 - 13:30', 'Sarah M.', 'Data Lab 1', 'CS302')">
+              <div>
+                <div class="card-top-header">
+                  <span class="class-type-title">Practice</span>
+                  <button type="button" class="class-menu-btn" title="Options">···</button>
+                </div>
+                <div class="card-time-slot">12:30–13:30</div>
+                <div class="class-subject-name">SQL Database Lab</div>
+              </div>
+              <div class="card-faculty-row">
+                <span class="faculty-avatar-circle">SM</span>
+                <span class="faculty-name-text">Sarah M.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMN 3: Tue 9 (Selected Active Day in Model) -->
+          <div class="day-schedule-col highlighted-day" data-day="2">
+            <!-- 7:30 - 8:30 Lecture (Anya K.) -->
+            <div class="class-card card-lecture card-h-1hr" onclick="openClassModal('Lecture', 'Artificial Intelligence & ML', '7:30 - 8:30', 'Anya K.', 'Hall 204', 'CS309')">
+              <div>
+                <div class="card-top-header">
+                  <span class="class-type-title">Lecture</span>
+                  <button type="button" class="class-menu-btn" title="Options">···</button>
+                </div>
+                <div class="card-time-slot">7:30–8:30</div>
+                <div class="class-subject-name">AI & Machine Learning</div>
+              </div>
+              <div class="card-faculty-row">
+                <img src="ezgif-frame-004.jpg" alt="Anya K." class="faculty-avatar-img">
+                <span class="faculty-name-text">Anya K.</span>
+              </div>
+            </div>
+
+            <!-- 9:00 - 11:00 Discussion (Danny H.) -->
+            <div class="class-card card-discussion card-h-2hr" onclick="openClassModal('Discussion', 'Software System Architecture Discussion', '9:00 - 11:00', 'Danny H.', 'Conference Room 4', 'CS312')">
+              <div>
+                <div class="card-top-header">
+                  <span class="class-type-title">Discussion</span>
+                  <button type="button" class="class-menu-btn" title="Options">···</button>
+                </div>
+                <div class="card-time-slot">9:00–11:00</div>
+                <div class="class-subject-name">System Architecture</div>
+              </div>
+              <div class="card-faculty-row">
+                <img src="ezgif-frame-005.jpg" alt="Danny H." class="faculty-avatar-img">
+                <span class="faculty-name-text">Danny H.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMN 4: Wed 10 -->
+          <div class="day-schedule-col" data-day="3">
+            <!-- 7:30 - 8:30 Discussion (Stuart S.) -->
+            <div class="class-card card-discussion card-h-1hr" onclick="openClassModal('Discussion', 'Computer Ethics & Open Source Forum', '7:30 - 8:30', 'Stuart S.', 'Auditorium B', 'CS290')">
+              <div>
+                <div class="card-top-header">
+                  <span class="class-type-title">Discussion</span>
+                  <button type="button" class="class-menu-btn" title="Options">···</button>
+                </div>
+                <div class="card-time-slot">7:30–8:30</div>
+                <div class="class-subject-name">Ethics & Tech Forum</div>
+              </div>
+              <div class="card-faculty-row">
+                <img src="ezgif-frame-006.jpg" alt="Stuart S." class="faculty-avatar-img">
+                <span class="faculty-name-text">Stuart S.</span>
+              </div>
+            </div>
+
+            <!-- Spacer -->
+            <div class="slot-spacer-1hr"></div>
+
+            <!-- 11:00 - 12:30 Lecture (Robert C.) -->
+            <div class="class-card card-lecture card-h-1-5hr" onclick="openClassModal('Lecture', 'Design Patterns & Clean Code', '11:00 - 12:30', 'Robert C.', 'Hall 105', 'CS315')">
+              <div>
+                <div class="card-top-header">
+                  <span class="class-type-title">Lecture</span>
+                  <button type="button" class="class-menu-btn" title="Options">···</button>
+                </div>
+                <div class="card-time-slot">11:00–12:30</div>
+                <div class="class-subject-name">Design Patterns</div>
+              </div>
+              <div class="card-faculty-row">
+                <span class="faculty-avatar-circle">RC</span>
+                <span class="faculty-name-text">Robert C.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMN 5: Thu 11 -->
+          <div class="day-schedule-col" data-day="4">
+            <!-- 8:00 - 9:30 Lecture (Tracy B.) -->
+            <div class="class-card card-lecture card-h-1-5hr" onclick="openClassModal('Lecture', 'UI/UX Design Systems & Microinteractions', '8:00 - 9:30', 'Tracy B.', 'Design Studio 1', 'CS240')">
+              <div>
+                <div class="card-top-header">
+                  <span class="class-type-title">Lecture</span>
+                  <button type="button" class="class-menu-btn" title="Options">···</button>
+                </div>
+                <div class="card-time-slot">8:00–9:30</div>
+                <div class="class-subject-name">UI/UX Design Systems</div>
+              </div>
+              <div class="card-faculty-row">
+                <img src="ezgif-frame-001.jpg" alt="Tracy B." class="faculty-avatar-img">
+                <span class="faculty-name-text">Tracy B.</span>
+              </div>
+            </div>
+
+            <!-- 10:00 - 11:00 Practice (Kathy A.) -->
+            <div class="class-card card-practice card-h-1-5hr" onclick="openClassModal('Practice', 'Figma Prototyping Workshop Lab', '10:00 - 11:00', 'Kathy A.', 'Design Lab 2', 'CS242')">
+              <div>
+                <div class="card-top-header">
+                  <span class="class-type-title">Practice</span>
+                  <button type="button" class="class-menu-btn" title="Options">···</button>
+                </div>
+                <div class="card-time-slot">10:00–11:00</div>
+                <div class="class-subject-name">Figma Prototyping</div>
+              </div>
+              <div class="card-faculty-row">
+                <img src="ezgif-frame-002.jpg" alt="Kathy A." class="faculty-avatar-img">
+                <span class="faculty-name-text">Kathy A.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMN 6: Fri 12 -->
+          <div class="day-schedule-col" data-day="5">
+            <!-- 9:00 - 10:00 Lecture (Sofia S.) -->
+            <div class="class-card card-lecture card-h-1hr" onclick="openClassModal('Lecture', 'Compiler Design & Automata', '9:00 - 10:00', 'Sofia S.', 'Hall 303', 'CS330')">
+              <div>
+                <div class="card-top-header">
+                  <span class="class-type-title">Lecture</span>
+                  <button type="button" class="class-menu-btn" title="Options">···</button>
+                </div>
+                <div class="card-time-slot">9:00–10:00</div>
+                <div class="class-subject-name">Compiler Design</div>
+              </div>
+              <div class="card-faculty-row">
+                <img src="ezgif-frame-003.jpg" alt="Sofia S." class="faculty-avatar-img">
+                <span class="faculty-name-text">Sofia S.</span>
+              </div>
+            </div>
+
+            <!-- 11:30 - 12:30 Discussion (Olivia M.) -->
+            <div class="class-card card-discussion card-h-1-5hr" onclick="openClassModal('Discussion', 'Distributed Systems Roundtable', '11:30 - 12:30', 'Olivia M.', 'Seminar Hall A', 'CS350')">
+              <div>
+                <div class="card-top-header">
+                  <span class="class-type-title">Discussion</span>
+                  <button type="button" class="class-menu-btn" title="Options">···</button>
+                </div>
+                <div class="card-time-slot">11:30–12:30</div>
+                <div class="class-subject-name">Distributed Systems</div>
+              </div>
+              <div class="card-faculty-row">
+                <img src="ezgif-frame-004.jpg" alt="Olivia M." class="faculty-avatar-img">
+                <span class="faculty-name-text">Olivia M.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMN 7: Sat 13 -->
+          <div class="day-schedule-col" data-day="6">
+            <!-- 8:00 - 9:30 Practice (Marie K.) -->
+            <div class="class-card card-practice card-h-1-5hr" onclick="openClassModal('Practice', 'Web Stack Code Sprint', '8:00 - 9:30', 'Marie K.', 'Innovation Hub', 'CS360')">
+              <div>
+                <div class="card-top-header">
+                  <span class="class-type-title">Practice</span>
+                  <button type="button" class="class-menu-btn" title="Options">···</button>
+                </div>
+                <div class="card-time-slot">8:00–9:30</div>
+                <div class="class-subject-name">Web Stack Sprint</div>
+              </div>
+              <div class="card-faculty-row">
+                <img src="ezgif-frame-005.jpg" alt="Marie K." class="faculty-avatar-img">
+                <span class="faculty-name-text">Marie K.</span>
+              </div>
+            </div>
+
+            <!-- 9:30 - 11:00 Discussion (Corey M.) -->
+            <div class="class-card card-discussion card-h-1-5hr" onclick="openClassModal('Discussion', 'Capstone Project Evaluation & Review', '9:30 - 11:00', 'Corey M.', 'Meeting Room 2', 'CS400')">
+              <div>
+                <div class="card-top-header">
+                  <span class="class-type-title">Discussion</span>
+                  <button type="button" class="class-menu-btn" title="Options">···</button>
+                </div>
+                <div class="card-time-slot">9:30–11:00</div>
+                <div class="class-subject-name">Capstone Project Review</div>
+              </div>
+              <div class="card-faculty-row">
+                <img src="ezgif-frame-006.jpg" alt="Corey M." class="faculty-avatar-img">
+                <span class="faculty-name-text">Corey M.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Today's Highlights & Overview -->
+    <section class="timetable-today-summary">
+      <div class="summary-stat-box">
+        <div>
+          <h4>Today (Tue 9)</h4>
+          <p>2 scheduled academic sessions</p>
+        </div>
+        <div class="stat-badge-round" style="background: #efeefd; color: #8155ec;">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+      </div>
+
+      <div class="summary-stat-box">
+        <div>
+          <h4>Next Up: 9:00 AM</h4>
+          <p>Discussion with Danny H. • Room 4</p>
+        </div>
+        <div class="stat-badge-round" style="background: #e6fffa; color: #0d9488;">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+        </div>
+      </div>
+
+      <div class="summary-stat-box">
+        <div>
+          <h4>Weekly Total</h4>
+          <p>14 Classes • 22 Credit Hours</p>
+        </div>
+        <div class="stat-badge-round" style="background: #fff1ee; color: #ea580c;">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= CLASS DETAILS MODAL ================= -->
+  <div class="modal-overlay" id="classModalOverlay">
+    <div class="modal-card">
+      <div class="modal-header-banner" id="modalHeaderBanner">
+        <div>
+          <span id="modalClassTypeBadge" style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 8px; border-radius: 6px; background: rgba(0,0,0,0.06);">Lecture</span>
+          <h3 id="modalSubjectTitle" style="font-size: 18px; font-weight: 800; color: #0f172a; margin-top: 6px;">Course Name</h3>
+          <p id="modalCourseCode" style="font-size: 12px; color: #64748b; font-weight: 600;">CS301 • 3 Credits</p>
+        </div>
+        <button type="button" onclick="closeClassModal()" style="background: transparent; border: none; font-size: 24px; color: #94a3b8; cursor: pointer; line-height: 1;">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-detail-row">
+          <span class="modal-label">Time & Schedule</span>
+          <span class="modal-val" id="modalTimeVal">8:00 - 9:30 AM</span>
+        </div>
+        <div class="modal-detail-row">
+          <span class="modal-label">Faculty In-Charge</span>
+          <span class="modal-val" id="modalFacultyVal">Adam S.</span>
+        </div>
+        <div class="modal-detail-row">
+          <span class="modal-label">Classroom / Location</span>
+          <span class="modal-val" id="modalVenueVal">Hall A-102</span>
+        </div>
+        <div class="modal-detail-row">
+          <span class="modal-label">Current Attendance</span>
+          <span class="modal-val" style="color: #059669;">94% (Eligible for Exams)</span>
+        </div>
+        <div class="modal-detail-row">
+          <span class="modal-label">Session Mode</span>
+          <span class="modal-val">In-Person Classroom</span>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-action-outline" onclick="closeClassModal()" style="padding: 9px 16px;">Close</button>
+        <button type="button" class="btn-action-primary" onclick="showToast('Class reminder set 15 minutes before!'); closeClassModal();" style="padding: 9px 18px;">
+          Set Reminder 🔔
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-msg" id="toastMsg">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#10b981" stroke-width="2.5">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+    </svg>
+    <span id="toastText">Action completed successfully!</span>
+  </div>
+
+  <script>
+    // Day Selection Pill interaction
+    function selectDay(dayIndex) {
+      const pills = document.querySelectorAll('.day-pill-btn');
+      pills.forEach((pill, idx) => {
+        if (idx === dayIndex) {
+          pill.classList.add('active');
+        } else {
+          pill.classList.remove('active');
+        }
+      });
+
+      const dayCols = document.querySelectorAll('.day-schedule-col');
+      dayCols.forEach((col, idx) => {
+        if (idx === dayIndex) {
+          col.classList.add('highlighted-day');
+          col.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        } else {
+          col.classList.remove('highlighted-day');
+        }
+      });
+    }
+
+    // Filter by Class Type
+    function filterClasses(type, btn) {
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+
+      const allCards = document.querySelectorAll('.class-card');
+      allCards.forEach(card => {
+        if (type === 'all') {
+          card.style.display = 'flex';
+          card.style.opacity = '1';
+        } else if (type === 'lecture') {
+          if (card.classList.contains('card-lecture')) {
+            card.style.display = 'flex';
+            card.style.opacity = '1';
+          } else {
+            card.style.display = 'none';
+          }
+        } else if (type === 'discussion') {
+          if (card.classList.contains('card-discussion')) {
+            card.style.display = 'flex';
+            card.style.opacity = '1';
+          } else {
+            card.style.display = 'none';
+          }
+        } else if (type === 'practice') {
+          if (card.classList.contains('card-practice')) {
+            card.style.display = 'flex';
+            card.style.opacity = '1';
+          } else {
+            card.style.display = 'none';
+          }
+        }
+      });
+    }
+
+    // Week Nav
+    let weekOffset = 0;
+    function prevWeek() {
+      weekOffset--;
+      updateWeekRange();
+      showToast('Viewing previous week schedule');
+    }
+
+    function nextWeek() {
+      weekOffset++;
+      updateWeekRange();
+      showToast('Viewing next week schedule');
+    }
+
+    function updateWeekRange() {
+      const label = document.getElementById('currentWeekRange');
+      if (weekOffset === 0) {
+        label.textContent = 'Oct 7 – Oct 13, 2026';
+      } else if (weekOffset === -1) {
+        label.textContent = 'Sep 30 – Oct 6, 2026';
+      } else if (weekOffset === 1) {
+        label.textContent = 'Oct 14 – Oct 20, 2026';
+      } else {
+        label.textContent = `Week ${weekOffset > 0 ? '+' : ''}${weekOffset} • Fall 2026`;
+      }
+    }
+
+    // Modal Handling
+    function openClassModal(type, subject, time, faculty, venue, code) {
+      document.getElementById('modalClassTypeBadge').textContent = type;
+      document.getElementById('modalSubjectTitle').textContent = subject;
+      document.getElementById('modalCourseCode').textContent = `${code} • 3 Credits`;
+      document.getElementById('modalTimeVal').textContent = time;
+      document.getElementById('modalFacultyVal').textContent = faculty;
+      document.getElementById('modalVenueVal').textContent = venue;
+
+      const overlay = document.getElementById('classModalOverlay');
+      overlay.classList.add('active');
+    }
+
+    function closeClassModal() {
+      document.getElementById('classModalOverlay').classList.remove('active');
+    }
+
+    document.getElementById('classModalOverlay').addEventListener('click', function(e) {
+      if (e.target === this) closeClassModal();
+    });
+
+    // Toast Notification
+    function showToast(msg) {
+      const toast = document.getElementById('toastMsg');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // Connect dataset timetable if student is logged in
+    document.addEventListener('DOMContentLoaded', () => {
+      let st = null;
+      if (window.CollegeData) {
+        st = window.CollegeData.getCurrentStudent();
+      }
+      if (!st) {
+        const stored = sessionStorage.getItem('activeStudentData') || localStorage.getItem('activeStudentData');
+        if (stored) {
+          try { st = JSON.parse(stored); } catch(e) {}
+        }
+      }
+      if (st) {
+        if (st.name) {
+          const sn = document.getElementById('sidebarName');
+          if (sn) sn.textContent = st.name;
+        }
+        const email = st.email || st.email_id;
+        if (email) {
+          const se = document.getElementById('sidebarEmail');
+          if (se) se.textContent = email;
+        }
+        const timetable = st.timetable || st.three_months_dept_timetable;
+        if (timetable) {
+          const monthKey = Object.keys(timetable)[0] || 'October 2025';
+          const monthSchedule = timetable[monthKey];
+          if (monthSchedule) {
+            const dayMap = {
+              'Monday': 1,
+              'Tuesday': 2,
+              'Wednesday': 3,
+              'Thursday': 4,
+              'Friday': 5
+            };
+
+            let totalWeekClasses = 0;
+            let firstTodaySession = null;
+
+            Object.entries(dayMap).forEach(([dayName, dayIndex]) => {
+              const col = document.querySelector(`.day-schedule-col[data-day="${dayIndex}"]`);
+              const classes = monthSchedule[dayName];
+              if (Array.isArray(classes)) {
+                totalWeekClasses += classes.length;
+                if (!firstTodaySession && classes.length > 0) {
+                  firstTodaySession = classes[0];
+                }
+              }
+              if (col && Array.isArray(classes) && classes.length > 0) {
+                col.innerHTML = '';
+                classes.forEach(c => {
+                  const card = document.createElement('div');
+                  const isLab = (c.type || '').toLowerCase().includes('lab');
+                  card.className = `class-card ${isLab ? 'card-practice' : 'card-lecture'} card-h-1hr`;
+                  card.style.cursor = 'pointer';
+                  card.onclick = () => openClassModal(
+                    c.type || 'Lecture',
+                    c.subject,
+                    c.time,
+                    c.faculty || 'Assigned Faculty',
+                    c.room || 'Hall A-101',
+                    (c.subject || 'CS').slice(0, 5).toUpperCase()
+                  );
+                  card.innerHTML = `
+                    <div>
+                      <div class="card-top-header">
+                        <span class="class-type-title">${c.type || 'Class'}</span>
+                        <button type="button" class="class-menu-btn" title="Options">···</button>
+                      </div>
+                      <div class="card-time-slot">${c.time}</div>
+                      <div class="class-subject-name">${c.subject}</div>
+                    </div>
+                    <div class="card-faculty-row">
+                      <span class="faculty-avatar-circle">${(c.faculty || 'FA').split(' ').map(n=>n[0]).join('').slice(0,2)}</span>
+                      <span class="faculty-name-text">${c.faculty || c.room || 'Campus Hall'}</span>
+                    </div>
+                  `;
+                  col.appendChild(card);
+                });
+              }
+            });
+
+            // Update bottom summary highlights dynamically
+            const summaryBoxes = document.querySelectorAll('.timetable-today-summary .summary-stat-box');
+            if (summaryBoxes.length >= 3) {
+              const mondayClasses = monthSchedule['Monday'] || [];
+              const todayCount = mondayClasses.length;
+              summaryBoxes[0].querySelector('h4').textContent = 'Today (Monday)';
+              summaryBoxes[0].querySelector('p').textContent = `${todayCount} scheduled academic sessions`;
+
+              if (firstTodaySession) {
+                summaryBoxes[1].querySelector('h4').textContent = `Next Up: ${firstTodaySession.time.split('-')[0].trim()}`;
+                summaryBoxes[1].querySelector('p').textContent = `${firstTodaySession.subject} • ${firstTodaySession.room}`;
+              }
+
+              summaryBoxes[2].querySelector('h4').textContent = 'Weekly Total';
+              summaryBoxes[2].querySelector('p').textContent = `${totalWeekClasses} Classes • Dept of ${st.dept || 'Engineering'}`;
+            }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>

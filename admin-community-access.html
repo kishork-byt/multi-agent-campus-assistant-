@@ -1,0 +1,2540 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maintain Community Access — Admin Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <script src="college-data.js"></script>
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f3f4fa;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      padding: 18px;
+      gap: 18px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ========================================================
+       DARK SLEEK ADMIN SIDEBAR (CAMPUSX CORE / FOXHR)
+       ======================================================== */
+    aside.sidebar {
+      width: 250px;
+      background: #181920;
+      border-radius: 28px;
+      padding: 28px 20px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      flex-shrink: 0;
+      color: #ffffff;
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #ffffff;
+      margin-bottom: 34px;
+      padding-left: 6px;
+    }
+
+    .brand-fox-icon {
+      width: 32px;
+      height: 32px;
+      background: #ffffff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
+    }
+
+    .brand-fox-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 2;
+    }
+
+    .nav-item a {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      color: #8c8ea0;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .nav-item a:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-item.active a {
+      color: #e58e26;
+      background: rgba(229, 142, 38, 0.1);
+      font-weight: 700;
+    }
+
+    .nav-item.active a::before {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 15%;
+      height: 70%;
+      width: 4px;
+      background: #e58e26;
+      border-radius: 4px 0 0 4px;
+    }
+
+    .nav-item svg {
+      width: 19px;
+      height: 19px;
+      stroke-width: 2.2;
+      stroke: currentColor;
+      fill: none;
+      flex-shrink: 0;
+    }
+
+    .nav-item.active svg {
+      stroke: #e58e26;
+    }
+
+    .sidebar-logout-item {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .sidebar-logout-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      color: #ef4444;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .sidebar-logout-link:hover {
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .sidebar-bottom-promo {
+      margin-top: auto;
+      margin-left: -20px;
+      margin-right: -20px;
+      padding: 18px 20px 0;
+      position: relative;
+      background: #181920;
+      z-index: 2;
+    }
+
+    .promo-text-wrap {
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+
+    .promo-headline {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.35;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+    }
+
+    .promo-headline:hover {
+      color: #e58e26;
+    }
+
+    .promo-arrow-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(229, 142, 38, 0.2);
+      color: #e58e26;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      margin-left: 6px;
+    }
+
+    .promo-illustration-box {
+      width: 100%;
+      height: 110px;
+      overflow: hidden;
+      border-radius: 20px 20px 0 0;
+      position: relative;
+    }
+
+    .promo-illustration-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: bottom;
+      display: block;
+      filter: saturate(1.1);
+    }
+
+    /* ========================================================
+       MAIN DASHBOARD AREA
+       ======================================================== */
+    main.main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 4px 6px;
+      min-width: 0;
+      overflow-y: auto;
+    }
+
+    /* Header Bar */
+    .dashboard-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 2px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .header-page-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .header-page-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+
+    .header-breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .header-breadcrumbs a {
+      color: #64748b;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .header-breadcrumbs a:hover {
+      color: #2563eb;
+    }
+
+    .header-right-tools {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-header-icon {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .btn-header-icon:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .btn-header-icon svg {
+      width: 17px;
+      height: 17px;
+      stroke-width: 2.2;
+      stroke: currentColor;
+      fill: none;
+    }
+
+    .btn-header-icon .dot-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 7px;
+      height: 7px;
+      background: #e58e26;
+      border-radius: 50%;
+      border: 1.5px solid #ffffff;
+    }
+
+    .header-user-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      padding: 4px 8px 4px 12px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      transition: all 0.2s;
+    }
+
+    .header-user-profile:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .header-user-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .header-avatar-wrap {
+      position: relative;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+
+    .header-avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .header-status-indicator {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 9px;
+      height: 9px;
+      background: #10b981;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+    }
+
+    /* ========================================================
+       EXACT REFERENCE DESIGN COMPONENT WRAPPER
+       ======================================================== */
+    .reference-section-wrap {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      position: relative;
+    }
+
+    /* Top Folder Tabs: All Posts / Pending / Approved / Hidden / Deleted */
+    .ref-tabs-bar {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      padding-left: 2px;
+      z-index: 2;
+      position: relative;
+    }
+
+    .ref-tab {
+      border: none;
+      outline: none;
+      padding: 12px 24px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border-radius: 16px 16px 0 0;
+      cursor: pointer;
+      font-family: inherit;
+      color: #516279;
+      background: #dbe4f0;
+      transition: all 0.18s ease;
+      position: relative;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .ref-tab:hover {
+      background: #e3ecf7;
+      color: #1e293b;
+    }
+
+    /* Active Tab: Pure white, seamless into card */
+    .ref-tab.active {
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 700;
+      padding-top: 14px;
+      padding-bottom: 12px;
+      z-index: 3;
+    }
+
+    .ref-tab:nth-child(2) {
+      background: #dde6f2;
+    }
+
+    .ref-tab:nth-child(3) {
+      background: #d6e1ee;
+    }
+
+    .ref-tab:nth-child(4) {
+      background: #cfdcea;
+    }
+
+    .ref-tab:nth-child(5) {
+      background: #c8d7e6;
+    }
+
+    .ref-tab.active:nth-child(2),
+    .ref-tab.active:nth-child(3),
+    .ref-tab.active:nth-child(4),
+    .ref-tab.active:nth-child(5) {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    /* Main White Card matching reference screenshot */
+    .reference-card-container {
+      background: #ffffff;
+      border-radius: 20px;
+      border-top-left-radius: 0;
+      padding: 24px 26px 20px;
+      box-shadow: 0 10px 40px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+
+    /* Exact Reference Search & Filter Bar (Single Horizontal Flex Row) */
+    .reference-filter-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: nowrap;
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .ref-search-input {
+      height: 38px;
+      padding: 0 14px;
+      border: 1px solid #dce2ea;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: #0f172a;
+      min-width: 150px;
+      max-width: 230px;
+      flex: 1 1 auto;
+      background: #ffffff;
+      transition: all 0.2s;
+    }
+
+    .ref-search-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .ref-search-input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+    }
+
+    .ref-select-status {
+      height: 38px;
+      padding: 0 28px 0 12px;
+      border: 1px solid #dce2ea;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-family: inherit;
+      font-weight: 500;
+      color: #0f172a;
+      width: 120px;
+      flex-shrink: 0;
+      background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E") no-repeat right 10px center / 14px;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .ref-select-status:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+    }
+
+    .ref-select-dept {
+      height: 38px;
+      padding: 0 28px 0 12px;
+      border: 1px solid #dce2ea;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-family: inherit;
+      font-weight: 500;
+      color: #0f172a;
+      width: 160px;
+      flex-shrink: 0;
+      background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E") no-repeat right 10px center / 14px;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .ref-select-dept:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+    }
+
+    /* Search Button: Outline blue */
+    .btn-ref-search {
+      height: 38px;
+      padding: 0 20px;
+      background: #ffffff;
+      border: 1.5px solid #2563eb;
+      color: #2563eb;
+      font-size: 13.5px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.18s;
+      flex-shrink: 0;
+    }
+
+    .btn-ref-search:hover {
+      background: #eff6ff;
+      border-color: #1d4ed8;
+      color: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    /* Export Button: Solid blue aligned right */
+    .btn-ref-export {
+      margin-left: auto;
+      height: 38px;
+      padding: 0 18px;
+      background: #1d6ff2;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 2px 8px rgba(29, 111, 242, 0.25);
+      transition: all 0.18s;
+      flex-shrink: 0;
+    }
+
+    .btn-ref-export:hover {
+      background: #1558c7;
+      box-shadow: 0 4px 12px rgba(29, 111, 242, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .btn-ref-export svg {
+      width: 14px;
+      height: 14px;
+      stroke-width: 2.2;
+      stroke: currentColor;
+      fill: none;
+    }
+
+    /* Table Structure */
+    .reference-table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 10px;
+    }
+
+    table.reference-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: left;
+    }
+
+    /* Header Bar: Soft light periwinkle/gray strip */
+    table.reference-table thead tr {
+      background-color: #edf2f8;
+    }
+
+    table.reference-table th {
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #7b8ba1;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      border: none;
+    }
+
+    table.reference-table th:first-child {
+      border-top-left-radius: 10px;
+      border-bottom-left-radius: 10px;
+      padding-left: 18px;
+    }
+
+    table.reference-table th:last-child {
+      border-top-right-radius: 10px;
+      border-bottom-right-radius: 10px;
+      padding-right: 18px;
+    }
+
+    /* Table Rows */
+    table.reference-table tbody tr {
+      transition: background-color 0.15s ease;
+    }
+
+    table.reference-table tbody tr:hover {
+      background-color: #fafbfd;
+    }
+
+    table.reference-table td {
+      padding: 16px 14px;
+      border-bottom: 1px solid #f1f4f8;
+      vertical-align: middle;
+      font-size: 13.5px;
+    }
+
+    table.reference-table td:first-child {
+      padding-left: 18px;
+    }
+
+    table.reference-table td:last-child {
+      padding-right: 18px;
+    }
+
+    /* Column 1: Post Title (Bold black) */
+    .cell-post-title {
+      font-weight: 700;
+      color: #111827;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+    }
+
+    .cell-post-title:hover {
+      color: #2563eb;
+    }
+
+    /* Column 2: Category (Bold black) */
+    .cell-category {
+      font-weight: 700;
+      color: #111827;
+      font-size: 13.5px;
+    }
+
+    /* Column 3: Posted On (Medium dark) */
+    .cell-posted-on {
+      font-weight: 600;
+      color: #1e293b;
+      font-size: 13px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Column 4: Status Badges (Exact Reference Colors) */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 12px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      min-width: 72px;
+    }
+
+    .status-badge.pending {
+      background: #fef3c7;
+      color: #d97706;
+    }
+
+    .status-badge.approved {
+      background: #dcfce7;
+      color: #16a34a;
+    }
+
+    .status-badge.hidden {
+      background: #fee2e2;
+      color: #ef4444;
+    }
+
+    .status-badge.deleted {
+      background: #f1f5f9;
+      color: #64748b;
+    }
+
+    /* Column 5: Action Button Group (4 Outline Buttons) */
+    .action-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    /* Blue outline buttons: View, Approve, Hide, Restore */
+    .btn-act-blue {
+      background-color: #ffffff;
+      border: 1.5px solid #2563eb;
+      color: #2563eb;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+      min-width: 50px;
+    }
+
+    .btn-act-blue:hover {
+      background-color: #eff6ff;
+      border-color: #1d4ed8;
+      color: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    /* Red outline button: Delete */
+    .btn-act-red {
+      background-color: #ffffff;
+      border: 1.5px solid #ef4444;
+      color: #ef4444;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+      min-width: 50px;
+    }
+
+    .btn-act-red:hover {
+      background-color: #fef2f2;
+      border-color: #dc2626;
+      color: #dc2626;
+      transform: translateY(-1px);
+    }
+
+    /* Muted disabled button (for Row 6: Deleted item Approve & Delete) */
+    .btn-act-disabled {
+      background-color: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      color: #cbd5e1;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: not-allowed;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 50px;
+    }
+
+    /* Exact Reference Pagination (< [ 1 ] 2 3 4 5 ... 17 >) */
+    .reference-pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .ref-page-arrow {
+      width: 30px;
+      height: 30px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      color: #94a3b8;
+      font-size: 15px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .ref-page-arrow:hover:not(:disabled) {
+      border-color: #cbd5e1;
+      color: #2563eb;
+    }
+
+    .ref-page-arrow:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .ref-page-num {
+      min-width: 30px;
+      height: 30px;
+      padding: 0 4px;
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      color: #94a3b8;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .ref-page-num:hover {
+      color: #2563eb;
+      background: #f8fafc;
+    }
+
+    /* Active Page 1: Blue outline box */
+    .ref-page-num.active {
+      border: 1.5px solid #2563eb;
+      color: #2563eb;
+      font-weight: 600;
+      background: #ffffff;
+    }
+
+    .ref-page-dots {
+      color: #94a3b8;
+      font-size: 13px;
+      padding: 0 4px;
+    }
+
+    /* Table Uploader Subtitle & Badges */
+    .title-main-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+
+    .table-uploader-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    .uploader-name {
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .uploader-role-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .uploader-role-badge.student {
+      background: #eff6ff;
+      color: #2563eb;
+    }
+
+    .uploader-role-badge.staff,
+    .uploader-role-badge.faculty {
+      background: #f5f3ff;
+      color: #7c3aed;
+    }
+
+    .uploader-role-badge.others {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    /* Detection Warning Tag in Table */
+    .detection-table-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 6px;
+      padding: 3px 8px;
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-radius: 6px;
+      color: #be123c;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .detection-table-pill strong {
+      color: #9f1239;
+      font-weight: 800;
+    }
+
+    /* Tab Count Badges */
+    .tab-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 10px;
+      background: #e2e8f0;
+      color: #475569;
+      margin-left: 6px;
+      transition: all 0.2s;
+    }
+
+    .ref-tab.active .tab-badge {
+      background: #eff6ff;
+      color: #2563eb;
+    }
+
+    /* Modal Detection Callout Box */
+    .modal-detection-callout {
+      background: #fff1f2;
+      border: 1.5px solid #fecdd3;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .modal-det-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .modal-det-badge {
+      background: #e11d48;
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .modal-det-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #9f1239;
+    }
+
+    .modal-det-reason {
+      font-size: 13.5px;
+      color: #881337;
+      font-weight: 600;
+      line-height: 1.45;
+      background: #ffffff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #ffe4e6;
+      margin-top: 6px;
+    }
+
+    .modal-det-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 12px;
+      color: #9f1239;
+    }
+
+    /* ========================================================
+       MODAL STYLES (VIEW & CONFIRM DELETE)
+       ======================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 620px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+      transform: scale(0.96) translateY(8px);
+      transition: all 0.2s ease;
+      overflow: hidden;
+    }
+
+    .modal-backdrop.active .modal-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-card-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+    }
+
+    .modal-card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .modal-close-x {
+      background: transparent;
+      border: none;
+      color: #64748b;
+      font-size: 24px;
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px;
+      border-radius: 6px;
+      transition: all 0.15s;
+    }
+
+    .modal-close-x:hover {
+      color: #0f172a;
+      background: #e2e8f0;
+    }
+
+    .modal-card-body {
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .modal-card-footer {
+      padding: 16px 24px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      background: #f8fafc;
+    }
+
+    /* Modal User Box */
+    .modal-user-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+    }
+
+    .modal-user-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #2563eb;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .modal-user-details {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+    }
+
+    .modal-user-name-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-user-name {
+      font-weight: 700;
+      font-size: 15px;
+      color: #0f172a;
+    }
+
+    .modal-badge-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 9999px;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .modal-badge-tag.student {
+      background: #eff6ff;
+      color: #2563eb;
+      border: 1px solid #bfdbfe;
+    }
+
+    .modal-badge-tag.staff {
+      background: #f5f3ff;
+      color: #7c3aed;
+      border: 1px solid #ddd6fe;
+    }
+
+    .modal-user-sub {
+      font-size: 12.5px;
+      color: #64748b;
+    }
+
+    /* Post Content Section */
+    .modal-post-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-section-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .modal-post-caption {
+      font-size: 14.5px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+
+    .modal-post-img-box {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      max-height: 240px;
+    }
+
+    .modal-post-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-engagement-stats {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 10px 14px;
+      background: #f1f5f9;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    /* Modal Comments List */
+    .modal-comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 180px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .modal-comment-item {
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px solid #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .comment-header-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .comment-author {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .comment-time {
+      color: #94a3b8;
+    }
+
+    .comment-text {
+      font-size: 13px;
+      color: #334155;
+      line-height: 1.4;
+    }
+
+    /* Delete Confirmation Dialog */
+    .delete-confirm-box {
+      background: #ffffff;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 440px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      text-align: center;
+      transform: scale(0.96);
+      transition: all 0.2s ease;
+    }
+
+    .modal-backdrop.active .delete-confirm-box {
+      transform: scale(1);
+    }
+
+    .delete-warning-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #fee2e2;
+      color: #dc2626;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    .delete-warning-icon svg {
+      width: 26px;
+      height: 26px;
+      stroke-width: 2.2;
+      stroke: currentColor;
+      fill: none;
+    }
+
+    /* Toast Container */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 10000;
+      pointer-events: none;
+    }
+
+    .toast-msg {
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      animation: slideInToast 0.25s ease-out;
+      pointer-events: auto;
+    }
+
+    .toast-msg.success {
+      background: #065f46;
+    }
+
+    .toast-msg.warning {
+      background: #92400e;
+    }
+
+    .toast-msg.danger {
+      background: #991b1b;
+    }
+
+    .toast-msg.info {
+      background: #1e293b;
+    }
+
+    @keyframes slideInToast {
+      from {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================= SIDEBAR (CAMPUSX CORE / FOXHR) ================= -->
+  <aside class="sidebar">
+    <div>
+      <!-- Brand Logo -->
+      <a href="admin-dashboard.html" class="brand-header">
+        <div class="brand-fox-icon">
+          <!-- Geometric Fox Silhouette Icon matching FoxHR -->
+          <svg viewBox="0 0 24 24" fill="#181920">
+            <path
+              d="M12 2L4 7v10l8 5 8-5V7L12 2zm0 2.2l6 3.75v7.8L12 19.5 6 15.75V7.95L12 4.2zM8 9l4 2.5L16 9l-4 5-4-5z" />
+          </svg>
+        </div>
+        <span class="brand-title">CampusX </span>
+      </a>
+
+      <!-- Navigation Menu -->
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="admin-dashboard.html">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7" rx="2"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="2"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="2"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="2"></rect>
+            </svg>
+            Dashboard
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="admin-student-reports.html">
+            <svg viewBox="0 0 24 24">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            Student Report
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="admin-staff-reports.html">
+            <svg viewBox="0 0 24 24">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            Staff Report
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="admin-community.html">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            Campus community
+          </a>
+        </li>
+        <!-- Active Nav Item: Maintain Community Access -->
+        <li class="nav-item active">
+          <a href="admin-community-access.html">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            Maintain Community Access
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="admin-ai-agent.html">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            AI Agent
+          </a>
+        </li>
+      </ul>
+
+      <!-- Logout Option -->
+      <div class="sidebar-logout-item">
+        <a href="#" onclick="logoutAdmin(event);" class="sidebar-logout-link">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          Sign Out
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Promo Banner (Matching Admin Portal) -->
+    <div class="sidebar-bottom-promo">
+      <div class="promo-text-wrap">
+        <a href="#" class="promo-headline"
+          onclick="alert('FoxHR Pro features: Automated payroll, AI candidate screening, SIS integration.'); return false;">
+          <span>Use our Premium<br>Features Now!</span>
+          <span class="promo-arrow-icon">➔</span>
+        </a>
+      </div>
+      <div class="promo-illustration-box">
+        <img src="pro-plan-illustration.jpg" alt="Team celebrating" class="promo-illustration-img">
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN CONTENT AREA ================= -->
+  <main class="main-content">
+
+    <!-- Top Admin Header Bar -->
+    <header class="dashboard-header">
+      <div class="header-page-title-wrap">
+        <h1 class="header-page-title">Maintain Community Access</h1>
+        <div class="header-breadcrumbs">
+          <a href="admin-dashboard.html">Admin Portal</a>
+          <span>/</span>
+          <span>Community Governance</span>
+          <span>/</span>
+          <span style="color: #0f172a; font-weight: 600;">Maintain Community Access</span>
+        </div>
+      </div>
+
+      <div class="header-right-tools">
+        <!-- Search icon -->
+        <button type="button" class="btn-header-icon" title="Search"
+          onclick="document.getElementById('keywordInput').focus();">
+          <svg viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <!-- Message icon -->
+        <button type="button" class="btn-header-icon" title="Messages"
+          onclick="showToast('Campus Community: 2 moderation reports pending review.', 'info');">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <span class="dot-badge"></span>
+        </button>
+
+        <!-- Notification Bell -->
+        <button type="button" class="btn-header-icon" title="Notifications"
+          onclick="showToast('Community access permissions synchronized across all departments.', 'info');">
+          <svg viewBox="0 0 24 24">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="dot-badge" style="background: #10b981;"></span>
+        </button>
+
+        <!-- User Profile Pill -->
+        <div class="header-user-profile" onclick="alert('Administrator: Sophia Miller (Campus Director)');">
+          <span class="header-user-name">Sophia Miller</span>
+          <div class="header-avatar-wrap">
+            <img src="admin-avatar.jpg" alt="Sophia Miller" class="header-avatar-img">
+            <span class="header-status-indicator"></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========================================================
+         EXACT REFERENCE DESIGN COMPONENT (MATCHING REFERENCE SCREENSHOT)
+         ======================================================== -->
+    <div class="reference-section-wrap">
+
+      <!-- Top Folder Tabs: All Posts / Pending / Approved / Hidden / Deleted -->
+      <div class="ref-tabs-bar">
+        <button type="button" class="ref-tab active" onclick="switchRefTab('ALL', this)">
+          All Posts <span class="tab-badge" id="tabCountAll">6</span>
+        </button>
+        <button type="button" class="ref-tab" onclick="switchRefTab('Pending', this)">
+          Pending <span class="tab-badge" id="tabCountPending">2</span>
+        </button>
+        <button type="button" class="ref-tab" onclick="switchRefTab('Approved', this)">
+          Approved <span class="tab-badge" id="tabCountApproved">2</span>
+        </button>
+        <button type="button" class="ref-tab" onclick="switchRefTab('Hidden', this)">
+          Hidden <span class="tab-badge" id="tabCountHidden">1</span>
+        </button>
+        <button type="button" class="ref-tab" onclick="switchRefTab('Deleted', this)">
+          Deleted <span class="tab-badge" id="tabCountDeleted">1</span>
+        </button>
+      </div>
+
+      <!-- Main White Card matching reference screenshot -->
+      <section class="reference-card-container">
+
+        <!-- Exact Reference Search & Filter Bar (Single Horizontal Flex Row) -->
+        <div class="reference-filter-row">
+          <!-- Keyword Input -->
+          <input type="text" id="keywordInput" class="ref-search-input" placeholder="Search by keyword..."
+            onkeydown="if(event.key==='Enter') executeRefSearch();">
+
+          <!-- All Status Dropdown -->
+          <select id="statusSelect" class="ref-select-status" onchange="executeRefSearch();">
+            <option value="">All Status</option>
+            <option value="Pending">Pending</option>
+            <option value="Approved">Approved</option>
+            <option value="Hidden">Hidden</option>
+            <option value="Deleted">Deleted</option>
+          </select>
+
+          <!-- All Departments Dropdown -->
+          <select id="deptSelect" class="ref-select-dept" onchange="executeRefSearch();">
+            <option value="">All Departments</option>
+            <option value="General">General</option>
+            <option value="Event">Event</option>
+            <option value="Facilities">Facilities</option>
+            <option value="Lost & Found">Lost & Found</option>
+            <option value="Transportation">Transportation</option>
+            <option value="Others">Others</option>
+          </select>
+
+          <!-- Search Button (Blue outline button) -->
+          <button type="button" class="btn-ref-search" onclick="executeRefSearch();">
+            Search
+          </button>
+
+          <!-- Export Button (Solid blue button aligned right) -->
+          <button type="button" class="btn-ref-export" onclick="exportRefData();">
+            <svg viewBox="0 0 24 24">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Export
+          </button>
+        </div>
+
+        <!-- Exact Reference Table Structure -->
+        <div class="reference-table-wrapper">
+          <table class="reference-table">
+            <thead>
+              <tr>
+                <th style="width: 25%;">Post Title</th>
+                <th style="width: 15%;">Category</th>
+                <th style="width: 18%;">Posted On</th>
+                <th style="width: 13%;">Status</th>
+                <th style="width: 29%;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="refTableBody">
+              <!-- Rendered dynamically matching uploaded reference screenshot -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Exact Reference Pagination (< [ 1 ] 2 3 4 5 ... 17 >) -->
+        <div class="reference-pagination-bar">
+          <button type="button" class="ref-page-arrow" id="btnPrevPage" onclick="changeRefPage(-1)">‹</button>
+          <div id="pageNumbersWrap" style="display: flex; align-items: center; gap: 4px;"></div>
+          <button type="button" class="ref-page-arrow" id="btnNextPage" onclick="changeRefPage(1)">›</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ========================================================
+       MODAL 1: VIEW DETAILS (POST DETAILS, USER INFO, COMMENTS)
+       ======================================================== -->
+  <div class="modal-backdrop" id="viewPostModal">
+    <div class="modal-card">
+      <div class="modal-card-header">
+        <h3 class="modal-card-title" id="viewModalTitle">Post Details & Moderation</h3>
+        <button type="button" class="modal-close-x" onclick="closeModal('viewPostModal')">&times;</button>
+      </div>
+      <div class="modal-card-body">
+        <!-- Automated Moderation Alert Banner (Shown if Flagged) -->
+        <div id="modalDetectionBanner" class="modal-detection-callout" style="display: none;">
+          <div class="modal-det-head">
+            <span style="font-size: 16px;">⚠️</span>
+            <span class="modal-det-title">Automated Moderation Detection Alert</span>
+            <span class="modal-det-badge" id="modalDetCategoryBadge">VIOLATION DETECTED</span>
+          </div>
+          <div class="modal-det-reason">
+            <strong>Detection Reason:</strong> <span id="modalDetReasonText">Violates campus safety guidelines</span>
+          </div>
+          <div class="modal-det-footer">
+            <span><strong>Moderation Status:</strong> <span id="modalDetStatusText"
+                style="font-weight: 700; color: #b91c1c;">Pending Review</span></span>
+            <span style="font-size: 11.5px; color: #64748b;">Review post details and choose an action below</span>
+          </div>
+        </div>
+
+        <!-- Author Role Section (Privacy-Compliant: Shows only Role Tag) -->
+        <div class="modal-post-section">
+          <div class="modal-section-title">Author Role</div>
+          <div class="modal-user-box">
+            <span class="modal-badge-tag student" id="modalAnonBadge">Student</span>
+          </div>
+        </div>
+
+        <!-- Post Content Section -->
+        <div class="modal-post-section">
+          <div class="modal-section-title">Post Content</div>
+          <div class="modal-post-caption" id="modalCaptionText"></div>
+          <div id="modalHashtagsText" style="font-size: 13px; color: #2563eb; font-weight: 600;"></div>
+
+          <div class="modal-post-img-box" id="modalImgContainer" style="display: none;">
+            <img id="modalPostImage" class="modal-post-img" src="" alt="Post image attachment">
+          </div>
+
+          <!-- Engagement Counts -->
+          <div class="modal-engagement-stats">
+            <span>❤️ <span id="modalLikesCount">0</span> Likes</span>
+            <span>💬 <span id="modalCommentsCount">0</span> Comments</span>
+            <span>🔖 <span id="modalBookmarksCount">0</span> Bookmarks</span>
+            <span style="margin-left: auto; color: #64748b;" id="modalTimestampText"></span>
+          </div>
+        </div>
+
+        <!-- Comments Section -->
+        <div class="modal-post-section">
+          <div class="modal-section-title">Post Comments (<span id="modalCommentsTotal">0</span>)</div>
+          <div class="modal-comments-list" id="modalCommentsList">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+      <div class="modal-card-footer">
+        <button type="button" class="btn-act-blue" onclick="closeModal('viewPostModal')">Close</button>
+        <button type="button" class="btn-act-blue" id="btnModalApprove"
+          style="background: #16a34a; color: #ffffff; border-color: #16a34a;" onclick="handleModalApprove()">
+          ✓ Approve
+        </button>
+        <button type="button" class="btn-act-blue" id="btnModalToggleHide" onclick="handleModalToggleHide()">
+          Hide
+        </button>
+        <button type="button" class="btn-act-red" id="btnModalDelete" onclick="handleModalDelete()">
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 2: DELETE CONFIRMATION DIALOG (ASK FOR CONFIRMATION)
+       ======================================================== -->
+  <div class="modal-backdrop" id="deleteConfirmModal">
+    <div class="delete-confirm-box">
+      <div class="delete-warning-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <h3 style="font-size: 18px; font-weight: 800; color: #0f172a;">Confirm Deletion</h3>
+        <p style="font-size: 14px; color: #475569; line-height: 1.5;">
+          Are you sure you want to permanently delete this community post?
+        </p>
+      </div>
+
+      <div
+        style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; text-align: left;">
+        <div style="font-size: 12px; font-weight: 700; color: #64748b;">Post Title:</div>
+        <div id="deleteItemSnippet" style="font-size: 14.5px; font-weight: 700; color: #0f172a; margin-top: 2px;">
+          Library timing extended?
+        </div>
+      </div>
+
+      <p style="font-size: 12.5px; color: #dc2626; font-weight: 600; text-align: left;">
+        ⚠️ This action cannot be undone and will permanently remove this post and all associated student comments.
+      </p>
+
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px;">
+        <button type="button" class="btn-act-blue" onclick="closeModal('deleteConfirmModal')">Cancel</button>
+        <button type="button" class="btn-act-red" style="background: #dc2626; color: #ffffff; border-color: #dc2626;"
+          onclick="confirmDeleteExecution()">
+          Delete Permanently
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ========================================================
+       DATA & CONTROLLER SCRIPT
+       ======================================================== -->
+  <script>
+    function logoutAdmin(e) {
+      if (e) e.preventDefault();
+      sessionStorage.removeItem('portalUserRole');
+      sessionStorage.removeItem('adminLoggedIn');
+      sessionStorage.removeItem('adminUserName');
+      sessionStorage.removeItem('adminUserEmail');
+      window.location.href = 'login.html?role=Admin';
+    }
+
+    // Exact posts matching the uploaded reference image rows + integrated comments and user metadata
+    let postsDataset = [
+      {
+        id: 'post-101',
+        title: "Library timing extended?",
+        category: "General",
+        postedOn: "2026-10-12 14:30",
+        status: "Pending",
+        author: "Aravind Sharma",
+        anonBadge: "Anonymous #402",
+        role: "Student",
+        caption: "Can the central library hours be extended till 11:00 PM during upcoming mid-term examinations?",
+        hashtags: "#library #academics #studyhours #studentcouncil",
+        image: "campus-architecture.jpg",
+        likesCount: 142,
+        commentsCount: 3,
+        bookmarksCount: 28,
+        comments: [
+          { author: "Kavya Patel", text: "Strongly agree! Reading rooms get packed after 8 PM.", time: "1h ago" },
+          { author: "Rahul Verma", text: "Chief Librarian mentioned they might extend if staff permits.", time: "30m ago" },
+          { author: "Anonymous Student #119", text: "Submitted request to academic affairs committee as well.", time: "10m ago" }
+        ]
+      },
+      {
+        id: 'post-102',
+        title: "Technical Workshop on AI",
+        category: "Event",
+        postedOn: "2026-10-11 10:20",
+        status: "Approved",
+        author: "Dr. Rajeshwari K.",
+        anonBadge: "Faculty Organizer",
+        role: "Faculty",
+        caption: "Hands-on Deep Learning & LLM Agent workshop happening this Friday at East Auditorium. Free certificates for attendees.",
+        hashtags: "#ai #workshop #computerscience #deeplearning #tech",
+        image: "admin-campus-building.jpg",
+        likesCount: 320,
+        commentsCount: 2,
+        bookmarksCount: 184,
+        comments: [
+          { author: "Dev Kishor", text: "Are prerequisites required for first year CSE students?", time: "2h ago" },
+          { author: "Faculty Coordinator", text: "Basic Python knowledge is sufficient. Laptops with Python 3.10 required.", time: "1h ago" }
+        ]
+      },
+      {
+        id: 'post-103',
+        title: "Mess food quality",
+        category: "Facilities",
+        postedOn: "2026-10-10 18:45",
+        status: "Hidden",
+        author: "Hostel Committee",
+        anonBadge: "Anonymous #814",
+        role: "Student",
+        caption: "South block dining hall committee inspected catering vendors. Hygiene audit report published.",
+        hashtags: "#hostel #foodquality #campuslife #audit",
+        image: "",
+        likesCount: 95,
+        commentsCount: 1,
+        bookmarksCount: 12,
+        comments: [
+          { author: "Hostel Warden", text: "Inspection team meeting scheduled with contractor tomorrow.", time: "1d ago" }
+        ]
+      },
+      {
+        id: 'post-104',
+        title: "Lost and Found - ID Card",
+        category: "Lost & Found",
+        postedOn: "2026-10-09 09:15",
+        status: "Approved",
+        author: "Siddharth Rao",
+        anonBadge: "Student #532",
+        role: "Student",
+        caption: "Found a blue lanyard student ID card near Mechanical Lab block. Handed over to security desk gate 2.",
+        hashtags: "#lostandfound #idcard #campussecurity",
+        image: "admin-campus-courtyard.jpg",
+        likesCount: 64,
+        commentsCount: 2,
+        bookmarksCount: 8,
+        comments: [
+          { author: "Security Officer Kumar", text: "Verified. Owner can collect during 9 AM to 5 PM with receipt.", time: "2d ago" }
+        ]
+      },
+      {
+        id: 'post-105',
+        title: "Request for more buses",
+        category: "Transportation",
+        postedOn: "2026-10-08 16:05",
+        status: "Pending",
+        author: "Commuter Forum",
+        anonBadge: "Anonymous #309",
+        role: "Student",
+        caption: "Route 4 & Route 7 buses are overcrowded during morning 8:30 AM peak shift. Additional shuttle requested.",
+        hashtags: "#transport #campusbus #commute #studentaffairs",
+        image: "",
+        likesCount: 215,
+        commentsCount: 4,
+        bookmarksCount: 43,
+        comments: [
+          { author: "Transport Supervisor", text: "Checking vehicle allocation for additional 8:15 AM bus run.", time: "3d ago" }
+        ]
+      },
+      {
+        id: 'post-106',
+        title: "Inappropriate content",
+        category: "Others",
+        postedOn: "2026-10-07 12:10",
+        status: "Deleted",
+        author: "System Moderation",
+        anonBadge: "Flagged Account",
+        role: "Others",
+        caption: "Post automatically revoked following community guidelines violation and moderator review.",
+        hashtags: "#moderation #removed",
+        image: "",
+        likesCount: 4,
+        commentsCount: 0,
+        bookmarksCount: 0,
+        comments: []
+      }
+    ];
+
+    let currentTab = 'ALL';
+    let currentKeyword = '';
+    let currentStatus = '';
+    let currentDept = '';
+    let currentPage = 1;
+    const pageSize = 6; // 6 rows matching exact reference image
+
+    let activeModalItem = null;
+    let pendingDeleteItem = null;
+
+    // Update count badges on top tabs
+    function updateTabBadges() {
+      const allCount = postsDataset.length;
+      const pendingCount = postsDataset.filter(p => p.status === 'Pending').length;
+      const approvedCount = postsDataset.filter(p => p.status === 'Approved').length;
+      const hiddenCount = postsDataset.filter(p => p.status === 'Hidden').length;
+      const deletedCount = postsDataset.filter(p => p.status === 'Deleted').length;
+
+      const elAll = document.getElementById('tabCountAll');
+      const elPending = document.getElementById('tabCountPending');
+      const elApproved = document.getElementById('tabCountApproved');
+      const elHidden = document.getElementById('tabCountHidden');
+      const elDeleted = document.getElementById('tabCountDeleted');
+
+      if (elAll) elAll.textContent = allCount;
+      if (elPending) elPending.textContent = pendingCount;
+      if (elApproved) elApproved.textContent = approvedCount;
+      if (elHidden) elHidden.textContent = hiddenCount;
+      if (elDeleted) elDeleted.textContent = deletedCount;
+    }
+
+    // Load active community posts from MongoDB/API with real-time detection & moderation sync
+    async function syncCommunityPosts() {
+      try {
+        const res = await fetch('/api/community/posts?admin=true', {
+          headers: {
+            'x-admin-portal': 'true',
+            'x-portal-role': 'Admin'
+          }
+        });
+        if (res.ok) {
+          const json = await res.json();
+          if (json.success && Array.isArray(json.data)) {
+            const existingIds = new Set(postsDataset.map(p => String(p.id)));
+            const newPostsToAdd = [];
+
+            json.data.forEach(p => {
+              const pId = String(p.id);
+              if (existingIds.has(pId)) {
+                // Update live status and comments for existing records
+                const target = postsDataset.find(x => String(x.id) === pId);
+                if (target) {
+                  if (p.status) target.status = p.status;
+                  if (p.moderationStatus) target.moderationStatus = p.moderationStatus;
+                  if (p.likesCount !== undefined) target.likesCount = p.likesCount;
+                  if (Array.isArray(p.comments)) {
+                    target.comments = p.comments;
+                    target.commentsCount = p.comments.length;
+                  }
+                  if (p.detectionReason) target.detectionReason = p.detectionReason;
+                  if (p.detectionCategory) target.detectionCategory = p.detectionCategory;
+                  if (p.uploader) target.uploader = p.uploader;
+                }
+              } else {
+                // Newly created community post from student or staff
+                const isFlagged = Boolean(p.isFlagged);
+                const status = p.status || (isFlagged ? 'Pending' : (p.moderationStatus === 'hidden' ? 'Hidden' : 'Approved'));
+                const title = p.title || (p.caption ? p.caption.split(/[\r\n]+/)[0].substring(0, 48) : 'Campus Community Post');
+                const uploader = p.uploader || {
+                  name: p.author || 'Student User',
+                  role: p.role || 'Student',
+                  email: 'user@campus.edu',
+                  dept: p.category || 'General'
+                };
+
+                newPostsToAdd.push({
+                  id: p.id,
+                  title: title,
+                  category: p.category || uploader.dept || 'General',
+                  postedOn: p.postedOn || (p.createdAt ? p.createdAt.replace('T', ' ').substring(0, 16) : 'Just now'),
+                  status: status,
+                  author: uploader.name || p.author || 'Student User',
+                  anonBadge: p.anonBadge || 'Anonymous Member',
+                  role: uploader.role || 'Student',
+                  uploader: uploader,
+                  caption: p.caption,
+                  hashtags: p.hashtags || '',
+                  image: p.image || null,
+                  likesCount: p.likesCount || 0,
+                  commentsCount: p.commentsCount || (p.comments ? p.comments.length : 0),
+                  bookmarksCount: p.bookmarksCount || 0,
+                  comments: p.comments || [],
+                  isFlagged: isFlagged,
+                  detectionReason: p.detectionReason || null,
+                  detectionCategory: p.detectionCategory || (isFlagged ? 'Flagged Content' : null)
+                });
+              }
+            });
+
+            if (newPostsToAdd.length > 0) {
+              // Prepend newly submitted flagged posts right at the top for immediate review
+              postsDataset.unshift(...newPostsToAdd);
+            }
+          }
+        }
+      } catch (e) {
+        console.warn('API sync warning:', e);
+      }
+      updateTabBadges();
+      renderRefTable();
+    }
+
+    // Filter and Render Table
+    function renderRefTable() {
+      const tbody = document.getElementById('refTableBody');
+      tbody.innerHTML = '';
+
+      const filtered = postsDataset.filter(item => {
+        // Tab Filter: All Posts, Pending, Approved, Hidden, Deleted
+        if (currentTab !== 'ALL' && item.status.toLowerCase() !== currentTab.toLowerCase()) {
+          return false;
+        }
+
+        // Dropdown Status Filter
+        if (currentStatus && item.status.toLowerCase() !== currentStatus.toLowerCase()) {
+          return false;
+        }
+
+        // Dropdown Department Filter
+        if (currentDept && item.category.toLowerCase() !== currentDept.toLowerCase()) {
+          return false;
+        }
+
+        // Keyword Search Filter
+        if (currentKeyword) {
+          const q = currentKeyword.toLowerCase();
+          const matchTitle = (item.title || '').toLowerCase().includes(q);
+          const matchCat = (item.category || '').toLowerCase().includes(q);
+          const matchCaption = (item.caption || '').toLowerCase().includes(q);
+          const matchAuthor = (item.author || '').toLowerCase().includes(q);
+          const matchUploader = (item.uploader?.name || '').toLowerCase().includes(q);
+          const matchReason = (item.detectionReason || '').toLowerCase().includes(q);
+          if (!matchTitle && !matchCat && !matchCaption && !matchAuthor && !matchUploader && !matchReason) return false;
+        }
+
+        return true;
+      });
+
+      const totalItems = filtered.length;
+      let totalPages = Math.ceil(totalItems / pageSize) || 1;
+      if (currentTab === 'ALL' && !currentKeyword && !currentStatus && !currentDept) {
+        totalPages = Math.max(17, totalPages);
+      }
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const startIndex = (currentPage - 1) * pageSize;
+      const endIndex = Math.min(startIndex + pageSize, totalItems);
+      const slice = (currentTab === 'ALL' && !currentKeyword && !currentStatus && !currentDept && currentPage > 1 && totalItems <= pageSize)
+        ? filtered.slice(0, pageSize)
+        : filtered.slice(startIndex, endIndex);
+
+      if (slice.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" style="text-align: center; padding: 48px; color: #64748b;">
+              <div style="font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 4px;">No matching records found</div>
+              <div style="font-size: 13px;">Clear search or filter criteria to see all community posts.</div>
+            </td>
+          </tr>
+        `;
+        renderRefPagination(1);
+        return;
+      }
+
+      slice.forEach(item => {
+        const tr = document.createElement('tr');
+        tr.id = `row-${item.id}`;
+
+        // Status badge class
+        const statusClass = item.status.toLowerCase();
+        const statusBadgeHtml = `<span class="status-badge ${statusClass}">${escapeHtml(item.status)}</span>`;
+
+        // Actions: View, Approve, Delete, Hide/Restore
+        const isDeleted = item.status === 'Deleted';
+        const isHidden = item.status === 'Hidden';
+
+        let approveBtnHtml = '';
+        let deleteBtnHtml = '';
+        let hideRestoreBtnHtml = '';
+
+        if (isDeleted) {
+          approveBtnHtml = `<button type="button" class="btn-act-disabled" disabled>Approve</button>`;
+          deleteBtnHtml = `<button type="button" class="btn-act-disabled" disabled>Delete</button>`;
+          hideRestoreBtnHtml = `<button type="button" class="btn-act-blue" onclick="handleRestoreClick('${item.id}')">Restore</button>`;
+        } else if (isHidden) {
+          approveBtnHtml = `<button type="button" class="btn-act-blue" onclick="handleApproveClick('${item.id}')">Approve</button>`;
+          deleteBtnHtml = `<button type="button" class="btn-act-red" onclick="handleDeleteClick('${item.id}')">Delete</button>`;
+          hideRestoreBtnHtml = `<button type="button" class="btn-act-blue" onclick="handleRestoreClick('${item.id}')">Restore</button>`;
+        } else {
+          approveBtnHtml = `<button type="button" class="btn-act-blue" onclick="handleApproveClick('${item.id}')">Approve</button>`;
+          deleteBtnHtml = `<button type="button" class="btn-act-red" onclick="handleDeleteClick('${item.id}')">Delete</button>`;
+          hideRestoreBtnHtml = `<button type="button" class="btn-act-blue" onclick="handleHideClick('${item.id}')">Hide</button>`;
+        }
+
+        // Author role tag (STUDENT or STAFF) and category (author name removed)
+        const rawRole = String(item.uploader?.role || item.role || '').trim().toLowerCase();
+        const isStaff = rawRole.includes('staff') || rawRole.includes('faculty') || rawRole.includes('teacher') || rawRole.includes('admin') || rawRole.includes('prof') || rawRole.includes('instructor');
+        const roleTag = isStaff ? 'STAFF' : 'STUDENT';
+        const roleClass = isStaff ? 'staff' : 'student';
+        const category = item.category || item.uploader?.dept || 'General';
+
+        const uploaderMetaHtml = `
+          <div class="table-uploader-meta">
+            <span class="uploader-role-badge ${roleClass}">${escapeHtml(roleTag)}</span>
+            <span>•</span>
+            <span>${escapeHtml(category)}</span>
+          </div>
+        `;
+
+        // Detection reason tag if flagged
+        let detectionPillHtml = '';
+        if (item.detectionReason || item.status === 'Pending') {
+          const cat = item.detectionCategory || 'Violation Detected';
+          const reason = item.detectionReason || 'Flagged for moderation review';
+          detectionPillHtml = `
+            <div class="detection-table-pill" title="${escapeHtml(reason)}">
+              <span>⚠️</span>
+              <strong>${escapeHtml(cat)}:</strong>
+              <span>${escapeHtml(reason)}</span>
+            </div>
+          `;
+        }
+
+        tr.innerHTML = `
+          <td class="cell-post-title" onclick="handleViewClick('${item.id}')">
+            <div class="title-main-text">${escapeHtml(item.title)}</div>
+            ${uploaderMetaHtml}
+            ${detectionPillHtml}
+          </td>
+          <td class="cell-category">
+            ${escapeHtml(item.category)}
+          </td>
+          <td class="cell-posted-on">
+            ${escapeHtml(item.postedOn)}
+          </td>
+          <td>
+            ${statusBadgeHtml}
+          </td>
+          <td>
+            <div class="action-btn-group">
+              <button type="button" class="btn-act-blue" onclick="handleViewClick('${item.id}')">View</button>
+              ${approveBtnHtml}
+              ${deleteBtnHtml}
+              ${hideRestoreBtnHtml}
+            </div>
+          </td>
+        `;
+
+        tbody.appendChild(tr);
+      });
+
+      renderRefPagination(totalPages);
+    }
+
+    // Render Pagination Controls matching screenshot (< [ 1 ] 2 3 4 5 ... 17 >)
+    function renderRefPagination(totalPages) {
+      const wrap = document.getElementById('pageNumbersWrap');
+      wrap.innerHTML = '';
+
+      document.getElementById('btnPrevPage').disabled = currentPage <= 1;
+      document.getElementById('btnNextPage').disabled = currentPage >= totalPages;
+
+      function createPageBtn(num) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `ref-page-num ${num === currentPage ? 'active' : ''}`;
+        btn.textContent = num;
+        btn.onclick = () => {
+          currentPage = num;
+          renderRefTable();
+        };
+        return btn;
+      }
+
+      const maxDisplay = Math.min(totalPages, 5);
+      for (let i = 1; i <= maxDisplay; i++) {
+        wrap.appendChild(createPageBtn(i));
+      }
+
+      if (totalPages > 5) {
+        const dots = document.createElement('span');
+        dots.className = 'ref-page-dots';
+        dots.textContent = '...';
+        wrap.appendChild(dots);
+
+        wrap.appendChild(createPageBtn(Math.max(totalPages, 17)));
+      }
+    }
+
+    function changeRefPage(delta) {
+      const totalPages = (currentTab === 'ALL' && !currentKeyword && !currentStatus && !currentDept)
+        ? 17
+        : (Math.ceil(postsDataset.length / pageSize) || 1);
+      const target = currentPage + delta;
+      if (target >= 1 && target <= totalPages) {
+        currentPage = target;
+        renderRefTable();
+      }
+    }
+
+    // Switch Top Folder Tabs: All Posts / Pending / Approved / Hidden / Deleted
+    function switchRefTab(tabKey, element) {
+      currentTab = tabKey;
+      document.querySelectorAll('.ref-tab').forEach(t => t.classList.remove('active'));
+      if (element) element.classList.add('active');
+      currentPage = 1;
+      renderRefTable();
+    }
+
+    // Search & Filter Execution
+    function executeRefSearch() {
+      currentKeyword = document.getElementById('keywordInput').value.trim();
+      currentStatus = document.getElementById('statusSelect').value;
+      currentDept = document.getElementById('deptSelect').value;
+      currentPage = 1;
+      renderRefTable();
+      showToast('Search & filters applied.', 'info');
+    }
+
+    // ========================================================
+    // ACTION 1: VIEW (POST DETAILS, COMMENTS & USER INFORMATION)
+    // ========================================================
+    function handleViewClick(itemId) {
+      const item = postsDataset.find(x => String(x.id) === String(itemId));
+      if (!item) return;
+      activeModalItem = item;
+
+      // Author Role Tag: strictly show only 'Student' or 'Staff' (hide all author-identifying details)
+      const rawRole = String(item.uploader?.role || item.role || '').trim().toLowerCase();
+      const isStaff = rawRole.includes('staff') || rawRole.includes('faculty') || rawRole.includes('teacher') || rawRole.includes('admin') || rawRole.includes('prof') || rawRole.includes('instructor');
+      const authorRoleTag = isStaff ? 'Staff' : 'Student';
+
+      const badgeEl = document.getElementById('modalAnonBadge');
+      if (badgeEl) {
+        badgeEl.textContent = authorRoleTag;
+        badgeEl.className = 'modal-badge-tag ' + (isStaff ? 'staff' : 'student');
+      }
+      if (document.getElementById('modalAuthorName')) document.getElementById('modalAuthorName').textContent = '';
+      if (document.getElementById('modalUserInitial')) document.getElementById('modalUserInitial').textContent = '';
+      if (document.getElementById('modalUserRoleSub')) document.getElementById('modalUserRoleSub').textContent = '';
+
+      // Populate automated detection reason
+      const detBanner = document.getElementById('modalDetectionBanner');
+      if (item.detectionReason || item.status === 'Pending') {
+        detBanner.style.display = 'block';
+        document.getElementById('modalDetCategoryBadge').textContent = item.detectionCategory || 'COMMUNITY VIOLATION';
+        document.getElementById('modalDetReasonText').textContent = item.detectionReason || 'Held for administrator moderation review.';
+        document.getElementById('modalDetStatusText').textContent = item.status;
+      } else {
+        detBanner.style.display = 'none';
+      }
+
+      // Populate post details
+      document.getElementById('viewModalTitle').textContent = item.title;
+      document.getElementById('modalCaptionText').textContent = item.caption || item.title;
+      document.getElementById('modalHashtagsText').textContent = item.hashtags || '#community #campus';
+      document.getElementById('modalLikesCount').textContent = item.likesCount || 0;
+      document.getElementById('modalCommentsCount').textContent = item.commentsCount || (item.comments ? item.comments.length : 0);
+      document.getElementById('modalBookmarksCount').textContent = item.bookmarksCount || 0;
+      document.getElementById('modalTimestampText').textContent = item.postedOn;
+
+      const imgBox = document.getElementById('modalImgContainer');
+      const imgEl = document.getElementById('modalPostImage');
+      if (item.image) {
+        imgBox.style.display = 'block';
+        imgEl.src = item.image;
+      } else {
+        imgBox.style.display = 'none';
+        imgEl.src = '';
+      }
+
+      // Populate comments
+      const listEl = document.getElementById('modalCommentsList');
+      listEl.innerHTML = '';
+      const comments = Array.isArray(item.comments) ? item.comments : [];
+      document.getElementById('modalCommentsTotal').textContent = comments.length;
+
+      if (comments.length === 0) {
+        listEl.innerHTML = `<div style="font-size: 13px; color: #94a3b8; font-style: italic;">No comments on this post yet.</div>`;
+      } else {
+        comments.forEach(c => {
+          const div = document.createElement('div');
+          div.className = 'modal-comment-item';
+          div.innerHTML = `
+            <div class="comment-header-row">
+              <span class="comment-author">${escapeHtml(c.author || 'Anonymous Colleague')}</span>
+              <span class="comment-time">${escapeHtml(c.time || 'recently')}</span>
+            </div>
+            <div class="comment-text">${escapeHtml(c.text || '')}</div>
+          `;
+          listEl.appendChild(div);
+        });
+      }
+
+      // Modal buttons state
+      const isHidden = item.status === 'Hidden';
+      document.getElementById('btnModalToggleHide').textContent = isHidden ? 'Restore' : 'Hide';
+      document.getElementById('btnModalApprove').style.display = item.status === 'Approved' ? 'none' : 'inline-flex';
+      document.getElementById('btnModalDelete').style.display = item.status === 'Deleted' ? 'none' : 'inline-flex';
+
+      openModal('viewPostModal');
+    }
+
+    function handleModalApprove() {
+      if (activeModalItem) {
+        handleApproveClick(activeModalItem.id);
+        closeModal('viewPostModal');
+      }
+    }
+
+    function handleModalToggleHide() {
+      if (activeModalItem) {
+        if (activeModalItem.status === 'Hidden') {
+          handleRestoreClick(activeModalItem.id);
+        } else {
+          handleHideClick(activeModalItem.id);
+        }
+        closeModal('viewPostModal');
+      }
+    }
+
+    function handleModalDelete() {
+      if (activeModalItem) {
+        closeModal('viewPostModal');
+        handleDeleteClick(activeModalItem.id);
+      }
+    }
+
+    // ========================================================
+    // ACTION 2: APPROVE
+    // ========================================================
+    function handleApproveClick(itemId) {
+      const item = postsDataset.find(x => String(x.id) === String(itemId));
+      if (!item) return;
+
+      item.status = 'Approved';
+      item.isFlagged = false;
+      renderRefTable();
+      updateTabBadges();
+      showToast(`Post "${item.title}" successfully approved and published to community feed.`, 'success');
+
+      // Persist to backend
+      fetch(`/api/community/posts/${encodeURIComponent(item.id)}/moderate`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-portal': 'true',
+          'x-portal-role': 'Admin'
+        },
+        body: JSON.stringify({ status: 'approved' })
+      }).catch(err => console.error('Approve error:', err));
+    }
+
+    // ========================================================
+    // ACTION 3: HIDE & RESTORE
+    // ========================================================
+    function handleHideClick(itemId) {
+      const item = postsDataset.find(x => String(x.id) === String(itemId));
+      if (!item) return;
+
+      item.status = 'Hidden';
+      item.isFlagged = true;
+      renderRefTable();
+      updateTabBadges();
+      showToast(`Post "${item.title}" is now hidden from public community feed.`, 'warning');
+
+      fetch(`/api/community/posts/${encodeURIComponent(item.id)}/moderate`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-portal': 'true',
+          'x-portal-role': 'Admin'
+        },
+        body: JSON.stringify({ status: 'hidden' })
+      }).catch(err => console.error('Hide error:', err));
+    }
+
+    function handleRestoreClick(itemId) {
+      const item = postsDataset.find(x => String(x.id) === String(itemId));
+      if (!item) return;
+
+      item.status = 'Approved';
+      item.isFlagged = false;
+      renderRefTable();
+      updateTabBadges();
+      showToast(`Post "${item.title}" restored to active community feed.`, 'success');
+
+      fetch(`/api/community/posts/${encodeURIComponent(item.id)}/moderate`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-portal': 'true',
+          'x-portal-role': 'Admin'
+        },
+        body: JSON.stringify({ status: 'approved' })
+      }).catch(err => console.error('Restore error:', err));
+    }
+
+    // ========================================================
+    // ACTION 4: DELETE (ASK FOR CONFIRMATION BEFORE DELETING)
+    // ========================================================
+    function handleDeleteClick(itemId) {
+      const item = postsDataset.find(x => String(x.id) === String(itemId));
+      if (!item) return;
+      pendingDeleteItem = item;
+
+      // Ask for confirmation before deleting
+      const rawRole = String(item.uploader?.role || item.role || '').trim().toLowerCase();
+      const isStaff = rawRole.includes('staff') || rawRole.includes('faculty') || rawRole.includes('teacher') || rawRole.includes('admin') || rawRole.includes('prof') || rawRole.includes('instructor');
+      const roleTag = isStaff ? 'STAFF' : 'STUDENT';
+      document.getElementById('deleteItemSnippet').textContent = `${item.title} (${item.category} • ${roleTag})`;
+      openModal('deleteConfirmModal');
+    }
+
+    function confirmDeleteExecution() {
+      if (!pendingDeleteItem) return;
+      const target = pendingDeleteItem;
+      pendingDeleteItem = null;
+      closeModal('deleteConfirmModal');
+
+      // Set status to Deleted for table and tab categorization
+      target.status = 'Deleted';
+      target.isFlagged = true;
+      renderRefTable();
+      updateTabBadges();
+      showToast(`Post "${target.title}" permanently deleted.`, 'danger');
+
+      // Trigger backend delete
+      fetch(`/api/community/posts/${encodeURIComponent(target.id)}`, {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-portal': 'true',
+          'x-portal-role': 'Admin'
+        }
+      }).catch(err => console.error('Delete error:', err));
+    }
+
+    // Export Data CSV
+    function exportRefData() {
+      let csv = "Post Title,Category,Posted On,Status,Uploader,Role,Detection Reason\n";
+      postsDataset.forEach(r => {
+        const cleanTitle = (r.title || '').replace(/"/g, '""');
+        const uploaderName = (r.uploader?.name || r.author || '').replace(/"/g, '""');
+        const reason = (r.detectionReason || 'None').replace(/"/g, '""');
+        csv += `"${cleanTitle}","${r.category}","${r.postedOn}","${r.status}","${uploaderName}","${r.role}","${reason}"\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.setAttribute("href", url);
+      link.setAttribute("download", `community_posts_export_${Date.now()}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Exported community post records to CSV.', 'info');
+    }
+
+    // Modal Helpers
+    function openModal(id) {
+      const m = document.getElementById(id);
+      if (m) m.classList.add('active');
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      if (m) m.classList.remove('active');
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('active'));
+      }
+    });
+
+    document.querySelectorAll('.modal-backdrop').forEach(overlay => {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) overlay.classList.remove('active');
+      });
+    });
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast-msg ${type}`;
+
+      let icon = 'ℹ️';
+      if (type === 'success') icon = '✓';
+      if (type === 'warning') icon = '⚠️';
+      if (type === 'danger') icon = '🗑️';
+
+      toast.innerHTML = `<span>${icon}</span> <span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(12px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Initial load & real-time live sync polling
+    document.addEventListener('DOMContentLoaded', () => {
+      syncCommunityPosts();
+      // Real-time synchronization every 3 seconds
+      setInterval(syncCommunityPosts, 3000);
+
+      const stored = sessionStorage.getItem('activeAdminData');
+      if (stored) {
+        try {
+          const adm = JSON.parse(stored);
+          if (adm.name) {
+            const un = document.querySelector('.header-user-name');
+            if (un) un.textContent = adm.name;
+          }
+        } catch (e) { }
+      }
+    });
+  </script>
+</body>
+
+</html>
